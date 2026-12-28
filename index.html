@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>こげの学び図解 簿記2級問題集アプリ</title>
+<meta name="description" content="具体的な場面と解説で学ぶ日商簿記2級の問題集。基礎編100問は無料、全章セット1,500円（税込・買い切り）。">
+<style>
+:root{--indigo:#3730a3;--bg:#f7f7fa;--card:#fff;--text:#1f2430;--muted:#6b7280;--ok:#15803d;--ng:#b91c1c;--line:#e5e7eb}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+header{background:var(--indigo);color:#fff;padding:16px}header h1{margin:0;font-size:20px}header p{margin:4px 0 0;font-size:13px;opacity:.92}
+main{max-width:760px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+.chapter{display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer}
+.chapter.locked{opacity:.72}
+.badge{font-size:12px;padding:2px 10px;border-radius:999px;background:#eef2ff;color:var(--indigo);white-space:nowrap}
+.badge.free{background:#dcfce7;color:var(--ok)}
+button{font-size:16px;padding:12px 16px;border-radius:10px;border:1px solid #d1d5db;background:#fff;cursor:pointer;width:100%;text-align:left;margin-bottom:8px;line-height:1.6}
+button:hover{border-color:var(--indigo)}
+button.correct{background:#dcfce7;border-color:var(--ok)}
+button.wrong{background:#fee2e2;border-color:var(--ng)}
+button.primary{background:var(--indigo);color:#fff;text-align:center;border:none;font-weight:700}
+input[type=text]{font-size:16px;padding:12px;border-radius:10px;border:1px solid #d1d5db;width:100%;margin-bottom:8px;text-transform:uppercase}
+.scene{background:#eef2ff;border-radius:8px;padding:10px 12px;font-size:14px;margin:10px 0}
+.expl{font-size:15px}
+.meta{color:var(--muted);font-size:13px}
+.progress{height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin:8px 0}
+.progress>div{height:100%;background:var(--indigo)}
+footer{max-width:760px;margin:0 auto;padding:8px 16px 32px;font-size:13px;color:var(--muted)}
+footer a{color:var(--muted)}
+.builder{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.side{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fbfbfe}
+.side h3{margin:0 0 8px;font-size:15px;text-align:center;color:var(--indigo)}
+.jrow{display:grid;grid-template-columns:1fr;gap:6px;margin-bottom:10px;position:relative}
+.slot{min-height:52px;margin:0;padding:10px 8px;text-align:center;font-size:16px;font-weight:600;background:#fff}
+.slot.amount{font-variant-numeric:tabular-nums}
+.slot.empty{color:var(--muted);font-weight:400;border-style:dashed}
+.slot.active{border:2px solid var(--indigo);background:#eef2ff;box-shadow:0 0 0 3px #e0e7ff}
+.slot.ok{border-color:var(--ok);background:#dcfce7}
+.slot.ng{border-color:var(--ng);background:#fee2e2}
+.rowdel{position:absolute;top:-8px;right:-4px;width:32px;height:32px;min-height:32px;padding:0;margin:0;border-radius:999px;text-align:center;font-size:16px;line-height:1;background:#fff;color:var(--muted);z-index:1}
+.addrow{min-height:48px;margin:2px 0 4px;text-align:center;color:var(--indigo);font-weight:700;border-style:dashed}
+.total{text-align:center;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.balance{text-align:center;font-weight:700;margin:4px 0 10px}
+.balance.ok{color:var(--ok)} .balance.ng{color:var(--ng)}
+.candidates{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:#fff}
+.candidates h3{margin:0 0 10px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{width:auto;min-height:52px;margin:0;padding:10px 16px;border-radius:999px;text-align:center;font-size:16px;font-weight:600}
+.chip:active{background:#eef2ff;border-color:var(--indigo)}
+.chip:disabled,.slot:disabled{opacity:.65;cursor:default}
+.builder-actions{display:grid;grid-template-columns:1fr 2fr;gap:8px}
+.builder-actions button{min-height:56px;margin:0;text-align:center}
+button.primary:disabled{background:#a5b4fc;cursor:default}
+.correct-entry{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:10px 12px;margin:10px 0;font-size:15px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;margin:14px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#f3f4f6;position:sticky;top:8px;z-index:5}
+.tab{margin:0;border:none;border-radius:0;min-height:56px;text-align:center;font-weight:700;color:var(--muted);background:transparent}
+.tab:hover{border:none}
+.tab[aria-selected="true"]{background:var(--indigo);color:#fff}
+.tab small{display:block;font-size:12px;font-weight:400;opacity:.85}
+.qitem{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:56px}
+.qitem .qmain{min-width:0}
+.qstatus{font-size:12px;padding:2px 10px;border-radius:999px;white-space:nowrap;background:#f3f4f6;color:var(--muted)}
+.qstatus.ok{background:#dcfce7;color:var(--ok)}
+.qstatus.ng{background:#fee2e2;color:var(--ng)}
+@media(max-width:480px){.builder{gap:6px}.side{padding:8px 6px}.slot{font-size:15px;padding:10px 4px}.chip{padding:10px 13px}}
+</style></head><body>
+<header><h1>こげの学び図解 簿記2級問題集</h1>
+<p>基礎編の教材と100問は無料。各章とも「教材」「問題」タブで切り替えて、解説と演習を行き来できます。仕訳は科目と金額をタップして組み立てます。商業・工業の全章教材＋問題は有料パック（全章セット1,500円・税込・買い切り）。現在1,090問収録、5,000問目標で追加中。</p></header>
+<main id="app"></main>
+<footer>
+<a href="sales-page.html">販売ページ</a> ／ <a href="tokushoho.html">特定商取引法に基づく表記</a> ／
+<a href="https://note.com/koge_manabi" target="_blank" rel="noopener">note</a> ／
+<a href="https://www.youtube.com/channel/UCD0-5NC5da5bxJit6p1VXHg" target="_blank" rel="noopener">YouTube</a>
+</footer>
+<script>
+// 無料問題（基礎編100問）のみ。有料問題データはこのファイルに含まれていません。
+const FREE_QUESTIONS = [{"id":"basic-001","chapter":"基礎編","chapter_id":"basic","topic":"出資","difficulty":1,"type":"journal","question":"次の取引について仕訳しなさい。現金30,000円を出資して会社を始めた。","scene":"自分の現金を会社に入れた場面","choices":["借方：資本金 30,000 ／ 貸方：現金 30,000","借方：現金 30,000 ／ 貸方：資本金 30,000","借方：当座預金 30,000 ／ 貸方：資本金 30,000","借方：現金 33,000 ／ 貸方：資本金 33,000"],"answer_index":1,"journal_entry":{"debits":[{"account":"現金","amount":30000}],"credits":[{"account":"資本金","amount":30000}]},"explanation":"現金（資産）が増えたので左、資本金（純資産）が増えたので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-002","chapter":"基礎編","chapter_id":"basic","topic":"借入","difficulty":1,"type":"journal","question":"次の取引について仕訳しなさい。銀行から現金100,000円を借り入れた。","scene":"銀行から現金を受け取り、返す義務が生まれた場面","choices":["借方：現金 100,000 ／ 貸方：借入金 100,000","借方：借入金 100,000 ／ 貸方：現金 100,000","借方：当座預金 100,000 ／ 貸方：借入金 100,000","借方：現金 110,000 ／ 貸方：借入金 110,000"],"answer_index":0,"journal_entry":{"debits":[{"account":"現金","amount":100000}],"credits":[{"account":"借入金","amount":100000}]},"explanation":"現金（資産）が増えたので左、借入金（負債）が増えたので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-003","chapter":"基礎編","chapter_id":"basic","topic":"借入金返済","difficulty":1,"type":"journal","question":"次の取引について仕訳しなさい。借入金200,000円を現金で返済した。","scene":"借りていたお金を現金で返した場面","choices":["借方：現金 200,000 ／ 貸方：借入金 200,000","借方：当座借越 200,000 ／ 貸方：現金 200,000","借方：借入金 200,000 ／ 貸方：現金 200,000","借方：借入金 220,000 ／ 貸方：現金 220,000"],"answer_index":2,"journal_entry":{"debits":[{"account":"借入金","amount":200000}],"credits":[{"account":"現金","amount":200000}]},"explanation":"借入金（負債）が減ったので左、現金（資産）が減ったので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-004","chapter":"基礎編","chapter_id":"basic","topic":"掛け仕入","difficulty":1,"type":"journal","question":"次の取引について仕訳しなさい。商品30,000円を掛けで仕入れた。","scene":"商品を受け取り、代金は後払いにした場面。現金は動いていない","choices":["借方：買掛金 30,000 ／ 貸方：仕入 30,000","借方：仕入 30,000 ／ 貸方：買掛金 30,000","借方：商品 30,000 ／ 貸方：買掛金 30,000","借方：仕入 33,000 ／ 貸方：買掛金 33,000"],"answer_index":1,"journal_entry":{"debits":[{"account":"仕入","amount":30000}],"credits":[{"account":"買掛金","amount":30000}]},"explanation":"仕入（費用）が増えたので左、買掛金（負債）が増えたので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-005","chapter":"基礎編","chapter_id":"basic","topic":"現金仕入","difficulty":1,"type":"journal","question":"次の取引について仕訳しなさい。商品100,000円を現金で仕入れた。","scene":"商品と引き換えに現金を払った場面","choices":["借方：現金 100,000 ／ 貸方：仕入 100,000","借方：商品 100,000 ／ 貸方：現金 100,000","借方：仕入 100,000 ／ 貸方：現金 100,000","借方：仕入 110,000 ／ 貸方：現金 110,000"],"answer_index":2,"journal_entry":{"debits":[{"account":"仕入","amount":100000}],"credits":[{"account":"現金","amount":100000}]},"explanation":"仕入（費用）が増えたので左、現金（資産）が減ったので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-006","chapter":"基礎編","chapter_id":"basic","topic":"買掛金支払い","difficulty":1,"type":"journal","question":"次の取引について仕訳しなさい。買掛金200,000円を現金で支払った。","scene":"後払いにしていた仕入代金を現金で払った場面","choices":["借方：現金 200,000 ／ 貸方：買掛金 200,000","借方：支払手形 200,000 ／ 貸方：現金 200,000","借方：買掛金 220,000 ／ 貸方：現金 220,000","借方：買掛金 200,000 ／ 貸方：現金 200,000"],"answer_index":3,"journal_entry":{"debits":[{"account":"買掛金","amount":200000}],"credits":[{"account":"現金","amount":200000}]},"explanation":"買掛金（負債）が減ったので左、現金（資産）が減ったので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-007","chapter":"基礎編","chapter_id":"basic","topic":"現金売上","difficulty":1,"type":"journal","question":"次の取引について仕訳しなさい。商品30,000円を売り、代金は現金で受け取った。","scene":"商品を渡して現金をその場でもらった場面","choices":["借方：売上 30,000 ／ 貸方：現金 30,000","借方：現金 30,000 ／ 貸方：売上 30,000","借方：当座預金 30,000 ／ 貸方：売上 30,000","借方：現金 33,000 ／ 貸方：売上 33,000"],"answer_index":1,"journal_entry":{"debits":[{"account":"現金","amount":30000}],"credits":[{"account":"売上","amount":30000}]},"explanation":"現金（資産）が増えたので左、売上（収益）が増えたので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-008","chapter":"基礎編","chapter_id":"basic","topic":"掛け売上","difficulty":1,"type":"journal","question":"次の取引について仕訳しなさい。商品100,000円を掛けで売った。","scene":"商品を渡し、代金は後でもらう約束をした場面","choices":["借方：売上 100,000 ／ 貸方：売掛金 100,000","借方：受取手形 100,000 ／ 貸方：売上 100,000","借方：売掛金 110,000 ／ 貸方：売上 110,000","借方：売掛金 100,000 ／ 貸方：売上 100,000"],"answer_index":3,"journal_entry":{"debits":[{"account":"売掛金","amount":100000}],"credits":[{"account":"売上","amount":100000}]},"explanation":"売掛金（資産＝もらえる権利）が増えたので左、売上（収益）が増えたので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-009","chapter":"基礎編","chapter_id":"basic","topic":"売掛金回収","difficulty":1,"type":"journal","question":"次の取引について仕訳しなさい。売掛金200,000円を現金で回収した。","scene":"後払いだった売上代金を現金でもらった場面","choices":["借方：売掛金 200,000 ／ 貸方：現金 200,000","借方：当座預金 200,000 ／ 貸方：売掛金 200,000","借方：現金 200,000 ／ 貸方：売掛金 200,000","借方：現金 220,000 ／ 貸方：売掛金 220,000"],"answer_index":2,"journal_entry":{"debits":[{"account":"現金","amount":200000}],"credits":[{"account":"売掛金","amount":200000}]},"explanation":"現金（資産）が増えたので左、売掛金（資産）が減ったので右に書く。資産同士の入れ替え。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-010","chapter":"基礎編","chapter_id":"basic","topic":"給料支払い","difficulty":1,"type":"journal","question":"次の取引について仕訳しなさい。従業員に給料30,000円を現金で支払った。","scene":"働いてもらった対価を現金で払った場面","choices":["借方：現金 30,000 ／ 貸方：給料 30,000","借方：賃金 30,000 ／ 貸方：現金 30,000","借方：給料 33,000 ／ 貸方：現金 33,000","借方：給料 30,000 ／ 貸方：現金 30,000"],"answer_index":3,"journal_entry":{"debits":[{"account":"給料","amount":30000}],"credits":[{"account":"現金","amount":30000}]},"explanation":"給料（費用）が増えたので左、現金（資産）が減ったので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-011","chapter":"基礎編","chapter_id":"basic","topic":"家賃支払い","difficulty":1,"type":"journal","question":"次の取引について仕訳しなさい。店舗の家賃100,000円を現金で支払った。","scene":"店を借りている対価を現金で払った場面","choices":["借方：現金 100,000 ／ 貸方：支払家賃 100,000","借方：前払家賃 100,000 ／ 貸方：現金 100,000","借方：支払家賃 110,000 ／ 貸方：現金 110,000","借方：支払家賃 100,000 ／ 貸方：現金 100,000"],"answer_index":3,"journal_entry":{"debits":[{"account":"支払家賃","amount":100000}],"credits":[{"account":"現金","amount":100000}]},"explanation":"支払家賃（費用）が増えたので左、現金（資産）が減ったので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-012","chapter":"基礎編","chapter_id":"basic","topic":"水道光熱費","difficulty":1,"type":"journal","question":"次の取引について仕訳しなさい。電気料金200,000円を現金で支払った。","scene":"使った電気の料金を現金で払った場面","choices":["借方：現金 200,000 ／ 貸方：水道光熱費 200,000","借方：水道光熱費 200,000 ／ 貸方：現金 200,000","借方：通信費 200,000 ／ 貸方：現金 200,000","借方：水道光熱費 220,000 ／ 貸方：現金 220,000"],"answer_index":1,"journal_entry":{"debits":[{"account":"水道光熱費","amount":200000}],"credits":[{"account":"現金","amount":200000}]},"explanation":"水道光熱費（費用）が増えたので左、現金（資産）が減ったので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-013","chapter":"基礎編","chapter_id":"basic","topic":"通信費","difficulty":1,"type":"journal","question":"次の取引について仕訳しなさい。電話料金30,000円を現金で支払った。","scene":"電話代を現金で払った場面","choices":["借方：現金 30,000 ／ 貸方：通信費 30,000","借方：旅費交通費 30,000 ／ 貸方：現金 30,000","借方：通信費 33,000 ／ 貸方：現金 33,000","借方：通信費 30,000 ／ 貸方：現金 30,000"],"answer_index":3,"journal_entry":{"debits":[{"account":"通信費","amount":30000}],"credits":[{"account":"現金","amount":30000}]},"explanation":"通信費（費用）が増えたので左、現金（資産）が減ったので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-014","chapter":"基礎編","chapter_id":"basic","topic":"広告宣伝費","difficulty":1,"type":"journal","question":"次の取引について仕訳しなさい。広告料100,000円を現金で支払った。","scene":"広告を出した対価を現金で払った場面","choices":["借方：現金 100,000 ／ 貸方：広告宣伝費 100,000","借方：広告宣伝費 100,000 ／ 貸方：現金 100,000","借方：支払手数料 100,000 ／ 貸方：現金 100,000","借方：広告宣伝費 110,000 ／ 貸方：現金 110,000"],"answer_index":1,"journal_entry":{"debits":[{"account":"広告宣伝費","amount":100000}],"credits":[{"account":"現金","amount":100000}]},"explanation":"広告宣伝費（費用）が増えたので左、現金（資産）が減ったので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-015","chapter":"基礎編","chapter_id":"basic","topic":"消耗品購入","difficulty":1,"type":"journal","question":"次の取引について仕訳しなさい。文房具200,000円を現金で購入し、消耗品費として処理した。","scene":"文房具を買ってすぐ使うものとして費用にした場面","choices":["借方：消耗品費 200,000 ／ 貸方：現金 200,000","借方：現金 200,000 ／ 貸方：消耗品費 200,000","借方：消耗品 200,000 ／ 貸方：現金 200,000","借方：消耗品費 220,000 ／ 貸方：現金 220,000"],"answer_index":0,"journal_entry":{"debits":[{"account":"消耗品費","amount":200000}],"credits":[{"account":"現金","amount":200000}]},"explanation":"消耗品費（費用）が増えたので左、現金（資産）が減ったので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-016","chapter":"基礎編","chapter_id":"basic","topic":"備品現金購入","difficulty":1,"type":"journal","question":"次の取引について仕訳しなさい。備品30,000円を現金で購入した。","scene":"長く使う備品を現金で買った場面","choices":["借方：現金 30,000 ／ 貸方：備品 30,000","借方：備品 30,000 ／ 貸方：現金 30,000","借方：消耗品費 30,000 ／ 貸方：現金 30,000","借方：備品 33,000 ／ 貸方：現金 33,000"],"answer_index":1,"journal_entry":{"debits":[{"account":"備品","amount":30000}],"credits":[{"account":"現金","amount":30000}]},"explanation":"備品（資産）が増えたので左、現金（資産）が減ったので右に書く。資産同士の入れ替え。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-017","chapter":"基礎編","chapter_id":"basic","topic":"備品掛け購入","difficulty":1,"type":"journal","question":"次の取引について仕訳しなさい。備品100,000円を購入し、代金は後払いにした。","scene":"備品を受け取り、代金は後で払う約束をした場面","choices":["借方：備品 100,000 ／ 貸方：未払金 100,000","借方：未払金 100,000 ／ 貸方：備品 100,000","借方：消耗品費 100,000 ／ 貸方：未払金 100,000","借方：備品 110,000 ／ 貸方：未払金 110,000"],"answer_index":0,"journal_entry":{"debits":[{"account":"備品","amount":100000}],"credits":[{"account":"未払金","amount":100000}]},"explanation":"備品（資産）が増えたので左、未払金（負債）が増えたので右に書く。商品以外のため買掛金ではない。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-018","chapter":"基礎編","chapter_id":"basic","topic":"未払金支払い","difficulty":1,"type":"journal","question":"次の取引について仕訳しなさい。未払金200,000円を現金で支払った。","scene":"後払いにしていた備品代金を現金で払った場面","choices":["借方：現金 200,000 ／ 貸方：未払金 200,000","借方：未払金 200,000 ／ 貸方：現金 200,000","借方：買掛金 200,000 ／ 貸方：現金 200,000","借方：未払金 220,000 ／ 貸方：現金 220,000"],"answer_index":1,"journal_entry":{"debits":[{"account":"未払金","amount":200000}],"credits":[{"account":"現金","amount":200000}]},"explanation":"未払金（負債）が減ったので左、現金（資産）が減ったので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-019","chapter":"基礎編","chapter_id":"basic","topic":"支払利息","difficulty":1,"type":"journal","question":"次の取引について仕訳しなさい。借入金の利息30,000円を現金で支払った。","scene":"お金を借りている対価として利息を払った場面","choices":["借方：現金 30,000 ／ 貸方：支払利息 30,000","借方：支払利息 30,000 ／ 貸方：現金 30,000","借方：受取利息 30,000 ／ 貸方：現金 30,000","借方：支払利息 33,000 ／ 貸方：現金 33,000"],"answer_index":1,"journal_entry":{"debits":[{"account":"支払利息","amount":30000}],"credits":[{"account":"現金","amount":30000}]},"explanation":"支払利息（費用）が増えたので左、現金（資産）が減ったので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-020","chapter":"基礎編","chapter_id":"basic","topic":"受取利息","difficulty":1,"type":"journal","question":"次の取引について仕訳しなさい。預金の利息100,000円を現金で受け取った。","scene":"預けていたお金に利息がついて受け取った場面","choices":["借方：受取利息 100,000 ／ 貸方：現金 100,000","借方：現金 100,000 ／ 貸方：受取利息 100,000","借方：当座預金 100,000 ／ 貸方：受取利息 100,000","借方：現金 110,000 ／ 貸方：受取利息 110,000"],"answer_index":1,"journal_entry":{"debits":[{"account":"現金","amount":100000}],"credits":[{"account":"受取利息","amount":100000}]},"explanation":"現金（資産）が増えたので左、受取利息（収益）が増えたので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-021","chapter":"基礎編","chapter_id":"basic","topic":"支払手数料","difficulty":1,"type":"journal","question":"次の取引について仕訳しなさい。振込手数料200,000円を現金で支払った。","scene":"振込の手数料を現金で払った場面","choices":["借方：現金 200,000 ／ 貸方：支払手数料 200,000","借方：支払手数料 200,000 ／ 貸方：現金 200,000","借方：手形売却損 200,000 ／ 貸方：現金 200,000","借方：支払手数料 220,000 ／ 貸方：現金 220,000"],"answer_index":1,"journal_entry":{"debits":[{"account":"支払手数料","amount":200000}],"credits":[{"account":"現金","amount":200000}]},"explanation":"支払手数料（費用）が増えたので左、現金（資産）が減ったので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-022","chapter":"基礎編","chapter_id":"basic","topic":"保険料","difficulty":1,"type":"journal","question":"次の取引について仕訳しなさい。保険料30,000円を現金で支払った。","scene":"保険の掛け金を現金で払った場面","choices":["借方：保険料 30,000 ／ 貸方：現金 30,000","借方：現金 30,000 ／ 貸方：保険料 30,000","借方：前払保険料 30,000 ／ 貸方：現金 30,000","借方：保険料 33,000 ／ 貸方：現金 33,000"],"answer_index":0,"journal_entry":{"debits":[{"account":"保険料","amount":30000}],"credits":[{"account":"現金","amount":30000}]},"explanation":"保険料（費用）が増えたので左、現金（資産）が減ったので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-023","chapter":"基礎編","chapter_id":"basic","topic":"旅費交通費","difficulty":1,"type":"journal","question":"次の取引について仕訳しなさい。電車代100,000円を現金で支払った。","scene":"移動のための電車代を現金で払った場面","choices":["借方：現金 100,000 ／ 貸方：旅費交通費 100,000","借方：旅費交通費 100,000 ／ 貸方：現金 100,000","借方：通信費 100,000 ／ 貸方：現金 100,000","借方：旅費交通費 110,000 ／ 貸方：現金 110,000"],"answer_index":1,"journal_entry":{"debits":[{"account":"旅費交通費","amount":100000}],"credits":[{"account":"現金","amount":100000}]},"explanation":"旅費交通費（費用）が増えたので左、現金（資産）が減ったので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-024","chapter":"基礎編","chapter_id":"basic","topic":"売上返品","difficulty":1,"type":"journal","question":"次の取引について仕訳しなさい。掛けで売った商品200,000円が返品された。","scene":"売った商品が戻ってきて、もらえる権利も消えた場面","choices":["借方：売上 200,000 ／ 貸方：売掛金 200,000","借方：売掛金 200,000 ／ 貸方：売上 200,000","借方：受取手数料 200,000 ／ 貸方：売掛金 200,000","借方：売上 220,000 ／ 貸方：売掛金 220,000"],"answer_index":0,"journal_entry":{"debits":[{"account":"売上","amount":200000}],"credits":[{"account":"売掛金","amount":200000}]},"explanation":"売上（収益）が減ったので左、売掛金（資産）が減ったので右に書く。掛け売上の逆仕訳。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-025","chapter":"基礎編","chapter_id":"basic","topic":"仕入返品","difficulty":1,"type":"journal","question":"次の取引について仕訳しなさい。掛けで仕入れた商品30,000円を返品した。","scene":"仕入れた商品を返し、払う義務も消えた場面","choices":["借方：仕入 30,000 ／ 貸方：買掛金 30,000","借方：支払手形 30,000 ／ 貸方：仕入 30,000","借方：買掛金 30,000 ／ 貸方：仕入 30,000","借方：買掛金 33,000 ／ 貸方：仕入 33,000"],"answer_index":2,"journal_entry":{"debits":[{"account":"買掛金","amount":30000}],"credits":[{"account":"仕入","amount":30000}]},"explanation":"買掛金（負債）が減ったので左、仕入（費用）が減ったので右に書く。掛け仕入の逆仕訳。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-026","chapter":"基礎編","chapter_id":"basic","topic":"普通預金入金","difficulty":1,"type":"journal","question":"次の取引について仕訳しなさい。現金100,000円を普通預金口座に預け入れた。","scene":"手元の現金を銀行口座に移した場面","choices":["借方：現金 100,000 ／ 貸方：普通預金 100,000","借方：当座預金 100,000 ／ 貸方：現金 100,000","借方：普通預金 100,000 ／ 貸方：現金 100,000","借方：普通預金 110,000 ／ 貸方：現金 110,000"],"answer_index":2,"journal_entry":{"debits":[{"account":"普通預金","amount":100000}],"credits":[{"account":"現金","amount":100000}]},"explanation":"普通預金（資産）が増えたので左、現金（資産）が減ったので右に書く。資産同士の入れ替え。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-027","chapter":"基礎編","chapter_id":"basic","topic":"預金から給料","difficulty":1,"type":"journal","question":"次の取引について仕訳しなさい。給料200,000円を普通預金口座から振り込んで支払った。","scene":"給料を現金ではなく口座から払った場面","choices":["借方：普通預金 200,000 ／ 貸方：給料 200,000","借方：給料 200,000 ／ 貸方：普通預金 200,000","借方：賃金 200,000 ／ 貸方：普通預金 200,000","借方：給料 220,000 ／ 貸方：普通預金 220,000"],"answer_index":1,"journal_entry":{"debits":[{"account":"給料","amount":200000}],"credits":[{"account":"普通預金","amount":200000}]},"explanation":"給料（費用）が増えたので左、普通預金（資産）が減ったので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-028","chapter":"基礎編","chapter_id":"basic","topic":"預金で買掛金支払い","difficulty":1,"type":"journal","question":"次の取引について仕訳しなさい。買掛金30,000円を普通預金口座から振り込んで支払った。","scene":"仕入代金を口座から振り込んで払った場面","choices":["借方：普通預金 30,000 ／ 貸方：買掛金 30,000","借方：支払手形 30,000 ／ 貸方：普通預金 30,000","借方：買掛金 30,000 ／ 貸方：普通預金 30,000","借方：買掛金 33,000 ／ 貸方：普通預金 33,000"],"answer_index":2,"journal_entry":{"debits":[{"account":"買掛金","amount":30000}],"credits":[{"account":"普通預金","amount":30000}]},"explanation":"買掛金（負債）が減ったので左、普通預金（資産）が減ったので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-029","chapter":"基礎編","chapter_id":"basic","topic":"預金に売掛金回収","difficulty":1,"type":"journal","question":"次の取引について仕訳しなさい。売掛金100,000円が普通預金口座に振り込まれた。","scene":"売上代金が口座に振り込まれた場面","choices":["借方：売掛金 100,000 ／ 貸方：普通預金 100,000","借方：普通預金 100,000 ／ 貸方：売掛金 100,000","借方：当座預金 100,000 ／ 貸方：売掛金 100,000","借方：普通預金 110,000 ／ 貸方：売掛金 110,000"],"answer_index":1,"journal_entry":{"debits":[{"account":"普通預金","amount":100000}],"credits":[{"account":"売掛金","amount":100000}]},"explanation":"普通預金（資産）が増えたので左、売掛金（資産）が減ったので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-030","chapter":"基礎編","chapter_id":"basic","topic":"借入返済と利息","difficulty":1,"type":"journal","question":"次の取引について仕訳しなさい。借入金200,000円と利息10,000円を合わせて現金で支払った。","scene":"元金と利息をまとめて現金で返した場面","choices":["借方：現金 210,000 ／ 貸方：借入金 200,000、支払利息 10,000","借方：借入金 200,000、支払利息 10,000 ／ 貸方：現金 210,000","借方：当座借越 200,000、支払利息 10,000 ／ 貸方：現金 210,000","借方：借入金 202,000、支払利息 8,000 ／ 貸方：現金 210,000"],"answer_index":1,"journal_entry":{"debits":[{"account":"借入金","amount":200000},{"account":"支払利息","amount":10000}],"credits":[{"account":"現金","amount":210000}]},"explanation":"借入金（負債）の減少と支払利息（費用）の発生がどちらも左、現金（資産）の減少が右。左の合計と右が一致する。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-031","chapter":"基礎編","chapter_id":"basic","topic":"出資","difficulty":1,"type":"journal","question":"次の取引について仕訳しなさい。現金50,000円を出資して会社を始めた。","scene":"自分の現金を会社に入れた場面","choices":["借方：現金 50,000 ／ 貸方：資本金 50,000","借方：資本金 50,000 ／ 貸方：現金 50,000","借方：当座預金 50,000 ／ 貸方：資本金 50,000","借方：現金 55,000 ／ 貸方：資本金 55,000"],"answer_index":0,"journal_entry":{"debits":[{"account":"現金","amount":50000}],"credits":[{"account":"資本金","amount":50000}]},"explanation":"現金（資産）が増えたので左、資本金（純資産）が増えたので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-032","chapter":"基礎編","chapter_id":"basic","topic":"借入","difficulty":1,"type":"journal","question":"次の取引について仕訳しなさい。銀行から現金120,000円を借り入れた。","scene":"銀行から現金を受け取り、返す義務が生まれた場面","choices":["借方：借入金 120,000 ／ 貸方：現金 120,000","借方：当座預金 120,000 ／ 貸方：借入金 120,000","借方：現金 120,000 ／ 貸方：借入金 120,000","借方：現金 132,000 ／ 貸方：借入金 132,000"],"answer_index":2,"journal_entry":{"debits":[{"account":"現金","amount":120000}],"credits":[{"account":"借入金","amount":120000}]},"explanation":"現金（資産）が増えたので左、借入金（負債）が増えたので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-033","chapter":"基礎編","chapter_id":"basic","topic":"借入金返済","difficulty":1,"type":"journal","question":"次の取引について仕訳しなさい。借入金300,000円を現金で返済した。","scene":"借りていたお金を現金で返した場面","choices":["借方：借入金 300,000 ／ 貸方：現金 300,000","借方：現金 300,000 ／ 貸方：借入金 300,000","借方：当座借越 300,000 ／ 貸方：現金 300,000","借方：借入金 330,000 ／ 貸方：現金 330,000"],"answer_index":0,"journal_entry":{"debits":[{"account":"借入金","amount":300000}],"credits":[{"account":"現金","amount":300000}]},"explanation":"借入金（負債）が減ったので左、現金（資産）が減ったので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-034","chapter":"基礎編","chapter_id":"basic","topic":"掛け仕入","difficulty":1,"type":"journal","question":"次の取引について仕訳しなさい。商品50,000円を掛けで仕入れた。","scene":"商品を受け取り、代金は後払いにした場面。現金は動いていない","choices":["借方：買掛金 50,000 ／ 貸方：仕入 50,000","借方：商品 50,000 ／ 貸方：買掛金 50,000","借方：仕入 55,000 ／ 貸方：買掛金 55,000","借方：仕入 50,000 ／ 貸方：買掛金 50,000"],"answer_index":3,"journal_entry":{"debits":[{"account":"仕入","amount":50000}],"credits":[{"account":"買掛金","amount":50000}]},"explanation":"仕入（費用）が増えたので左、買掛金（負債）が増えたので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-035","chapter":"基礎編","chapter_id":"basic","topic":"現金仕入","difficulty":1,"type":"journal","question":"次の取引について仕訳しなさい。商品120,000円を現金で仕入れた。","scene":"商品と引き換えに現金を払った場面","choices":["借方：現金 120,000 ／ 貸方：仕入 120,000","借方：仕入 120,000 ／ 貸方：現金 120,000","借方：商品 120,000 ／ 貸方：現金 120,000","借方：仕入 132,000 ／ 貸方：現金 132,000"],"answer_index":1,"journal_entry":{"debits":[{"account":"仕入","amount":120000}],"credits":[{"account":"現金","amount":120000}]},"explanation":"仕入（費用）が増えたので左、現金（資産）が減ったので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-036","chapter":"基礎編","chapter_id":"basic","topic":"買掛金支払い","difficulty":1,"type":"journal","question":"次の取引について仕訳しなさい。買掛金300,000円を現金で支払った。","scene":"後払いにしていた仕入代金を現金で払った場面","choices":["借方：現金 300,000 ／ 貸方：買掛金 300,000","借方：買掛金 300,000 ／ 貸方：現金 300,000","借方：支払手形 300,000 ／ 貸方：現金 300,000","借方：買掛金 330,000 ／ 貸方：現金 330,000"],"answer_index":1,"journal_entry":{"debits":[{"account":"買掛金","amount":300000}],"credits":[{"account":"現金","amount":300000}]},"explanation":"買掛金（負債）が減ったので左、現金（資産）が減ったので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-037","chapter":"基礎編","chapter_id":"basic","topic":"現金売上","difficulty":1,"type":"journal","question":"次の取引について仕訳しなさい。商品50,000円を売り、代金は現金で受け取った。","scene":"商品を渡して現金をその場でもらった場面","choices":["借方：現金 50,000 ／ 貸方：売上 50,000","借方：売上 50,000 ／ 貸方：現金 50,000","借方：当座預金 50,000 ／ 貸方：売上 50,000","借方：現金 55,000 ／ 貸方：売上 55,000"],"answer_index":0,"journal_entry":{"debits":[{"account":"現金","amount":50000}],"credits":[{"account":"売上","amount":50000}]},"explanation":"現金（資産）が増えたので左、売上（収益）が増えたので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-038","chapter":"基礎編","chapter_id":"basic","topic":"掛け売上","difficulty":1,"type":"journal","question":"次の取引について仕訳しなさい。商品120,000円を掛けで売った。","scene":"商品を渡し、代金は後でもらう約束をした場面","choices":["借方：売掛金 120,000 ／ 貸方：売上 120,000","借方：売上 120,000 ／ 貸方：売掛金 120,000","借方：受取手形 120,000 ／ 貸方：売上 120,000","借方：売掛金 132,000 ／ 貸方：売上 132,000"],"answer_index":0,"journal_entry":{"debits":[{"account":"売掛金","amount":120000}],"credits":[{"account":"売上","amount":120000}]},"explanation":"売掛金（資産＝もらえる権利）が増えたので左、売上（収益）が増えたので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-039","chapter":"基礎編","chapter_id":"basic","topic":"売掛金回収","difficulty":1,"type":"journal","question":"次の取引について仕訳しなさい。売掛金300,000円を現金で回収した。","scene":"後払いだった売上代金を現金でもらった場面","choices":["借方：現金 300,000 ／ 貸方：売掛金 300,000","借方：売掛金 300,000 ／ 貸方：現金 300,000","借方：当座預金 300,000 ／ 貸方：売掛金 300,000","借方：現金 330,000 ／ 貸方：売掛金 330,000"],"answer_index":0,"journal_entry":{"debits":[{"account":"現金","amount":300000}],"credits":[{"account":"売掛金","amount":300000}]},"explanation":"現金（資産）が増えたので左、売掛金（資産）が減ったので右に書く。資産同士の入れ替え。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-040","chapter":"基礎編","chapter_id":"basic","topic":"給料支払い","difficulty":1,"type":"journal","question":"次の取引について仕訳しなさい。従業員に給料50,000円を現金で支払った。","scene":"働いてもらった対価を現金で払った場面","choices":["借方：現金 50,000 ／ 貸方：給料 50,000","借方：賃金 50,000 ／ 貸方：現金 50,000","借方：給料 55,000 ／ 貸方：現金 55,000","借方：給料 50,000 ／ 貸方：現金 50,000"],"answer_index":3,"journal_entry":{"debits":[{"account":"給料","amount":50000}],"credits":[{"account":"現金","amount":50000}]},"explanation":"給料（費用）が増えたので左、現金（資産）が減ったので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-041","chapter":"基礎編","chapter_id":"basic","topic":"家賃支払い","difficulty":2,"type":"journal","question":"次の取引について仕訳しなさい。店舗の家賃120,000円を現金で支払った。","scene":"店を借りている対価を現金で払った場面","choices":["借方：支払家賃 120,000 ／ 貸方：現金 120,000","借方：現金 120,000 ／ 貸方：支払家賃 120,000","借方：前払家賃 120,000 ／ 貸方：現金 120,000","借方：支払家賃 132,000 ／ 貸方：現金 132,000"],"answer_index":0,"journal_entry":{"debits":[{"account":"支払家賃","amount":120000}],"credits":[{"account":"現金","amount":120000}]},"explanation":"支払家賃（費用）が増えたので左、現金（資産）が減ったので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-042","chapter":"基礎編","chapter_id":"basic","topic":"水道光熱費","difficulty":2,"type":"journal","question":"次の取引について仕訳しなさい。電気料金300,000円を現金で支払った。","scene":"使った電気の料金を現金で払った場面","choices":["借方：水道光熱費 300,000 ／ 貸方：現金 300,000","借方：現金 300,000 ／ 貸方：水道光熱費 300,000","借方：通信費 300,000 ／ 貸方：現金 300,000","借方：水道光熱費 330,000 ／ 貸方：現金 330,000"],"answer_index":0,"journal_entry":{"debits":[{"account":"水道光熱費","amount":300000}],"credits":[{"account":"現金","amount":300000}]},"explanation":"水道光熱費（費用）が増えたので左、現金（資産）が減ったので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-043","chapter":"基礎編","chapter_id":"basic","topic":"通信費","difficulty":2,"type":"journal","question":"次の取引について仕訳しなさい。電話料金50,000円を現金で支払った。","scene":"電話代を現金で払った場面","choices":["借方：現金 50,000 ／ 貸方：通信費 50,000","借方：旅費交通費 50,000 ／ 貸方：現金 50,000","借方：通信費 50,000 ／ 貸方：現金 50,000","借方：通信費 55,000 ／ 貸方：現金 55,000"],"answer_index":2,"journal_entry":{"debits":[{"account":"通信費","amount":50000}],"credits":[{"account":"現金","amount":50000}]},"explanation":"通信費（費用）が増えたので左、現金（資産）が減ったので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-044","chapter":"基礎編","chapter_id":"basic","topic":"広告宣伝費","difficulty":2,"type":"journal","question":"次の取引について仕訳しなさい。広告料120,000円を現金で支払った。","scene":"広告を出した対価を現金で払った場面","choices":["借方：現金 120,000 ／ 貸方：広告宣伝費 120,000","借方：支払手数料 120,000 ／ 貸方：現金 120,000","借方：広告宣伝費 120,000 ／ 貸方：現金 120,000","借方：広告宣伝費 132,000 ／ 貸方：現金 132,000"],"answer_index":2,"journal_entry":{"debits":[{"account":"広告宣伝費","amount":120000}],"credits":[{"account":"現金","amount":120000}]},"explanation":"広告宣伝費（費用）が増えたので左、現金（資産）が減ったので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-045","chapter":"基礎編","chapter_id":"basic","topic":"消耗品購入","difficulty":2,"type":"journal","question":"次の取引について仕訳しなさい。文房具300,000円を現金で購入し、消耗品費として処理した。","scene":"文房具を買ってすぐ使うものとして費用にした場面","choices":["借方：現金 300,000 ／ 貸方：消耗品費 300,000","借方：消耗品費 300,000 ／ 貸方：現金 300,000","借方：消耗品 300,000 ／ 貸方：現金 300,000","借方：消耗品費 330,000 ／ 貸方：現金 330,000"],"answer_index":1,"journal_entry":{"debits":[{"account":"消耗品費","amount":300000}],"credits":[{"account":"現金","amount":300000}]},"explanation":"消耗品費（費用）が増えたので左、現金（資産）が減ったので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-046","chapter":"基礎編","chapter_id":"basic","topic":"備品現金購入","difficulty":2,"type":"journal","question":"次の取引について仕訳しなさい。備品50,000円を現金で購入した。","scene":"長く使う備品を現金で買った場面","choices":["借方：現金 50,000 ／ 貸方：備品 50,000","借方：備品 50,000 ／ 貸方：現金 50,000","借方：消耗品費 50,000 ／ 貸方：現金 50,000","借方：備品 55,000 ／ 貸方：現金 55,000"],"answer_index":1,"journal_entry":{"debits":[{"account":"備品","amount":50000}],"credits":[{"account":"現金","amount":50000}]},"explanation":"備品（資産）が増えたので左、現金（資産）が減ったので右に書く。資産同士の入れ替え。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-047","chapter":"基礎編","chapter_id":"basic","topic":"備品掛け購入","difficulty":2,"type":"journal","question":"次の取引について仕訳しなさい。備品120,000円を購入し、代金は後払いにした。","scene":"備品を受け取り、代金は後で払う約束をした場面","choices":["借方：未払金 120,000 ／ 貸方：備品 120,000","借方：消耗品費 120,000 ／ 貸方：未払金 120,000","借方：備品 120,000 ／ 貸方：未払金 120,000","借方：備品 132,000 ／ 貸方：未払金 132,000"],"answer_index":2,"journal_entry":{"debits":[{"account":"備品","amount":120000}],"credits":[{"account":"未払金","amount":120000}]},"explanation":"備品（資産）が増えたので左、未払金（負債）が増えたので右に書く。商品以外のため買掛金ではない。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-048","chapter":"基礎編","chapter_id":"basic","topic":"未払金支払い","difficulty":2,"type":"journal","question":"次の取引について仕訳しなさい。未払金300,000円を現金で支払った。","scene":"後払いにしていた備品代金を現金で払った場面","choices":["借方：未払金 300,000 ／ 貸方：現金 300,000","借方：現金 300,000 ／ 貸方：未払金 300,000","借方：買掛金 300,000 ／ 貸方：現金 300,000","借方：未払金 330,000 ／ 貸方：現金 330,000"],"answer_index":0,"journal_entry":{"debits":[{"account":"未払金","amount":300000}],"credits":[{"account":"現金","amount":300000}]},"explanation":"未払金（負債）が減ったので左、現金（資産）が減ったので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-049","chapter":"基礎編","chapter_id":"basic","topic":"支払利息","difficulty":2,"type":"journal","question":"次の取引について仕訳しなさい。借入金の利息50,000円を現金で支払った。","scene":"お金を借りている対価として利息を払った場面","choices":["借方：現金 50,000 ／ 貸方：支払利息 50,000","借方：受取利息 50,000 ／ 貸方：現金 50,000","借方：支払利息 50,000 ／ 貸方：現金 50,000","借方：支払利息 55,000 ／ 貸方：現金 55,000"],"answer_index":2,"journal_entry":{"debits":[{"account":"支払利息","amount":50000}],"credits":[{"account":"現金","amount":50000}]},"explanation":"支払利息（費用）が増えたので左、現金（資産）が減ったので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-050","chapter":"基礎編","chapter_id":"basic","topic":"受取利息","difficulty":2,"type":"journal","question":"次の取引について仕訳しなさい。預金の利息120,000円を現金で受け取った。","scene":"預けていたお金に利息がついて受け取った場面","choices":["借方：受取利息 120,000 ／ 貸方：現金 120,000","借方：当座預金 120,000 ／ 貸方：受取利息 120,000","借方：現金 132,000 ／ 貸方：受取利息 132,000","借方：現金 120,000 ／ 貸方：受取利息 120,000"],"answer_index":3,"journal_entry":{"debits":[{"account":"現金","amount":120000}],"credits":[{"account":"受取利息","amount":120000}]},"explanation":"現金（資産）が増えたので左、受取利息（収益）が増えたので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-051","chapter":"基礎編","chapter_id":"basic","topic":"支払手数料","difficulty":2,"type":"journal","question":"次の取引について仕訳しなさい。振込手数料300,000円を現金で支払った。","scene":"振込の手数料を現金で払った場面","choices":["借方：現金 300,000 ／ 貸方：支払手数料 300,000","借方：手形売却損 300,000 ／ 貸方：現金 300,000","借方：支払手数料 300,000 ／ 貸方：現金 300,000","借方：支払手数料 330,000 ／ 貸方：現金 330,000"],"answer_index":2,"journal_entry":{"debits":[{"account":"支払手数料","amount":300000}],"credits":[{"account":"現金","amount":300000}]},"explanation":"支払手数料（費用）が増えたので左、現金（資産）が減ったので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-052","chapter":"基礎編","chapter_id":"basic","topic":"保険料","difficulty":2,"type":"journal","question":"次の取引について仕訳しなさい。保険料50,000円を現金で支払った。","scene":"保険の掛け金を現金で払った場面","choices":["借方：保険料 50,000 ／ 貸方：現金 50,000","借方：現金 50,000 ／ 貸方：保険料 50,000","借方：前払保険料 50,000 ／ 貸方：現金 50,000","借方：保険料 55,000 ／ 貸方：現金 55,000"],"answer_index":0,"journal_entry":{"debits":[{"account":"保険料","amount":50000}],"credits":[{"account":"現金","amount":50000}]},"explanation":"保険料（費用）が増えたので左、現金（資産）が減ったので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-053","chapter":"基礎編","chapter_id":"basic","topic":"旅費交通費","difficulty":2,"type":"journal","question":"次の取引について仕訳しなさい。電車代120,000円を現金で支払った。","scene":"移動のための電車代を現金で払った場面","choices":["借方：現金 120,000 ／ 貸方：旅費交通費 120,000","借方：旅費交通費 120,000 ／ 貸方：現金 120,000","借方：通信費 120,000 ／ 貸方：現金 120,000","借方：旅費交通費 132,000 ／ 貸方：現金 132,000"],"answer_index":1,"journal_entry":{"debits":[{"account":"旅費交通費","amount":120000}],"credits":[{"account":"現金","amount":120000}]},"explanation":"旅費交通費（費用）が増えたので左、現金（資産）が減ったので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-054","chapter":"基礎編","chapter_id":"basic","topic":"売上返品","difficulty":2,"type":"journal","question":"次の取引について仕訳しなさい。掛けで売った商品300,000円が返品された。","scene":"売った商品が戻ってきて、もらえる権利も消えた場面","choices":["借方：売掛金 300,000 ／ 貸方：売上 300,000","借方：受取手数料 300,000 ／ 貸方：売掛金 300,000","借方：売上 330,000 ／ 貸方：売掛金 330,000","借方：売上 300,000 ／ 貸方：売掛金 300,000"],"answer_index":3,"journal_entry":{"debits":[{"account":"売上","amount":300000}],"credits":[{"account":"売掛金","amount":300000}]},"explanation":"売上（収益）が減ったので左、売掛金（資産）が減ったので右に書く。掛け売上の逆仕訳。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-055","chapter":"基礎編","chapter_id":"basic","topic":"仕入返品","difficulty":2,"type":"journal","question":"次の取引について仕訳しなさい。掛けで仕入れた商品50,000円を返品した。","scene":"仕入れた商品を返し、払う義務も消えた場面","choices":["借方：仕入 50,000 ／ 貸方：買掛金 50,000","借方：買掛金 50,000 ／ 貸方：仕入 50,000","借方：支払手形 50,000 ／ 貸方：仕入 50,000","借方：買掛金 55,000 ／ 貸方：仕入 55,000"],"answer_index":1,"journal_entry":{"debits":[{"account":"買掛金","amount":50000}],"credits":[{"account":"仕入","amount":50000}]},"explanation":"買掛金（負債）が減ったので左、仕入（費用）が減ったので右に書く。掛け仕入の逆仕訳。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-056","chapter":"基礎編","chapter_id":"basic","topic":"普通預金入金","difficulty":2,"type":"journal","question":"次の取引について仕訳しなさい。現金120,000円を普通預金口座に預け入れた。","scene":"手元の現金を銀行口座に移した場面","choices":["借方：現金 120,000 ／ 貸方：普通預金 120,000","借方：当座預金 120,000 ／ 貸方：現金 120,000","借方：普通預金 132,000 ／ 貸方：現金 132,000","借方：普通預金 120,000 ／ 貸方：現金 120,000"],"answer_index":3,"journal_entry":{"debits":[{"account":"普通預金","amount":120000}],"credits":[{"account":"現金","amount":120000}]},"explanation":"普通預金（資産）が増えたので左、現金（資産）が減ったので右に書く。資産同士の入れ替え。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-057","chapter":"基礎編","chapter_id":"basic","topic":"預金から給料","difficulty":2,"type":"journal","question":"次の取引について仕訳しなさい。給料300,000円を普通預金口座から振り込んで支払った。","scene":"給料を現金ではなく口座から払った場面","choices":["借方：普通預金 300,000 ／ 貸方：給料 300,000","借方：賃金 300,000 ／ 貸方：普通預金 300,000","借方：給料 300,000 ／ 貸方：普通預金 300,000","借方：給料 330,000 ／ 貸方：普通預金 330,000"],"answer_index":2,"journal_entry":{"debits":[{"account":"給料","amount":300000}],"credits":[{"account":"普通預金","amount":300000}]},"explanation":"給料（費用）が増えたので左、普通預金（資産）が減ったので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-058","chapter":"基礎編","chapter_id":"basic","topic":"預金で買掛金支払い","difficulty":2,"type":"journal","question":"次の取引について仕訳しなさい。買掛金50,000円を普通預金口座から振り込んで支払った。","scene":"仕入代金を口座から振り込んで払った場面","choices":["借方：普通預金 50,000 ／ 貸方：買掛金 50,000","借方：支払手形 50,000 ／ 貸方：普通預金 50,000","借方：買掛金 55,000 ／ 貸方：普通預金 55,000","借方：買掛金 50,000 ／ 貸方：普通預金 50,000"],"answer_index":3,"journal_entry":{"debits":[{"account":"買掛金","amount":50000}],"credits":[{"account":"普通預金","amount":50000}]},"explanation":"買掛金（負債）が減ったので左、普通預金（資産）が減ったので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-059","chapter":"基礎編","chapter_id":"basic","topic":"預金に売掛金回収","difficulty":2,"type":"journal","question":"次の取引について仕訳しなさい。売掛金120,000円が普通預金口座に振り込まれた。","scene":"売上代金が口座に振り込まれた場面","choices":["借方：売掛金 120,000 ／ 貸方：普通預金 120,000","借方：当座預金 120,000 ／ 貸方：売掛金 120,000","借方：普通預金 120,000 ／ 貸方：売掛金 120,000","借方：普通預金 132,000 ／ 貸方：売掛金 132,000"],"answer_index":2,"journal_entry":{"debits":[{"account":"普通預金","amount":120000}],"credits":[{"account":"売掛金","amount":120000}]},"explanation":"普通預金（資産）が増えたので左、売掛金（資産）が減ったので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-060","chapter":"基礎編","chapter_id":"basic","topic":"借入返済と利息","difficulty":2,"type":"journal","question":"次の取引について仕訳しなさい。借入金300,000円と利息15,000円を合わせて現金で支払った。","scene":"元金と利息をまとめて現金で返した場面","choices":["借方：現金 315,000 ／ 貸方：借入金 300,000、支払利息 15,000","借方：当座借越 300,000、支払利息 15,000 ／ 貸方：現金 315,000","借方：借入金 300,000、支払利息 15,000 ／ 貸方：現金 315,000","借方：借入金 303,000、支払利息 12,000 ／ 貸方：現金 315,000"],"answer_index":2,"journal_entry":{"debits":[{"account":"借入金","amount":300000},{"account":"支払利息","amount":15000}],"credits":[{"account":"現金","amount":315000}]},"explanation":"借入金（負債）の減少と支払利息（費用）の発生がどちらも左、現金（資産）の減少が右。左の合計と右が一致する。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-061","chapter":"基礎編","chapter_id":"basic","topic":"出資","difficulty":2,"type":"journal","question":"次の取引について仕訳しなさい。現金80,000円を出資して会社を始めた。","scene":"自分の現金を会社に入れた場面","choices":["借方：資本金 80,000 ／ 貸方：現金 80,000","借方：当座預金 80,000 ／ 貸方：資本金 80,000","借方：現金 88,000 ／ 貸方：資本金 88,000","借方：現金 80,000 ／ 貸方：資本金 80,000"],"answer_index":3,"journal_entry":{"debits":[{"account":"現金","amount":80000}],"credits":[{"account":"資本金","amount":80000}]},"explanation":"現金（資産）が増えたので左、資本金（純資産）が増えたので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-062","chapter":"基礎編","chapter_id":"basic","topic":"借入","difficulty":2,"type":"journal","question":"次の取引について仕訳しなさい。銀行から現金150,000円を借り入れた。","scene":"銀行から現金を受け取り、返す義務が生まれた場面","choices":["借方：現金 150,000 ／ 貸方：借入金 150,000","借方：借入金 150,000 ／ 貸方：現金 150,000","借方：当座預金 150,000 ／ 貸方：借入金 150,000","借方：現金 165,000 ／ 貸方：借入金 165,000"],"answer_index":0,"journal_entry":{"debits":[{"account":"現金","amount":150000}],"credits":[{"account":"借入金","amount":150000}]},"explanation":"現金（資産）が増えたので左、借入金（負債）が増えたので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-063","chapter":"基礎編","chapter_id":"basic","topic":"借入金返済","difficulty":2,"type":"journal","question":"次の取引について仕訳しなさい。借入金500,000円を現金で返済した。","scene":"借りていたお金を現金で返した場面","choices":["借方：現金 500,000 ／ 貸方：借入金 500,000","借方：当座借越 500,000 ／ 貸方：現金 500,000","借方：借入金 550,000 ／ 貸方：現金 550,000","借方：借入金 500,000 ／ 貸方：現金 500,000"],"answer_index":3,"journal_entry":{"debits":[{"account":"借入金","amount":500000}],"credits":[{"account":"現金","amount":500000}]},"explanation":"借入金（負債）が減ったので左、現金（資産）が減ったので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-064","chapter":"基礎編","chapter_id":"basic","topic":"掛け仕入","difficulty":2,"type":"journal","question":"次の取引について仕訳しなさい。商品80,000円を掛けで仕入れた。","scene":"商品を受け取り、代金は後払いにした場面。現金は動いていない","choices":["借方：買掛金 80,000 ／ 貸方：仕入 80,000","借方：仕入 80,000 ／ 貸方：買掛金 80,000","借方：商品 80,000 ／ 貸方：買掛金 80,000","借方：仕入 88,000 ／ 貸方：買掛金 88,000"],"answer_index":1,"journal_entry":{"debits":[{"account":"仕入","amount":80000}],"credits":[{"account":"買掛金","amount":80000}]},"explanation":"仕入（費用）が増えたので左、買掛金（負債）が増えたので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-065","chapter":"基礎編","chapter_id":"basic","topic":"現金仕入","difficulty":2,"type":"journal","question":"次の取引について仕訳しなさい。商品150,000円を現金で仕入れた。","scene":"商品と引き換えに現金を払った場面","choices":["借方：仕入 150,000 ／ 貸方：現金 150,000","借方：現金 150,000 ／ 貸方：仕入 150,000","借方：商品 150,000 ／ 貸方：現金 150,000","借方：仕入 165,000 ／ 貸方：現金 165,000"],"answer_index":0,"journal_entry":{"debits":[{"account":"仕入","amount":150000}],"credits":[{"account":"現金","amount":150000}]},"explanation":"仕入（費用）が増えたので左、現金（資産）が減ったので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-066","chapter":"基礎編","chapter_id":"basic","topic":"買掛金支払い","difficulty":2,"type":"journal","question":"次の取引について仕訳しなさい。買掛金500,000円を現金で支払った。","scene":"後払いにしていた仕入代金を現金で払った場面","choices":["借方：買掛金 500,000 ／ 貸方：現金 500,000","借方：現金 500,000 ／ 貸方：買掛金 500,000","借方：支払手形 500,000 ／ 貸方：現金 500,000","借方：買掛金 550,000 ／ 貸方：現金 550,000"],"answer_index":0,"journal_entry":{"debits":[{"account":"買掛金","amount":500000}],"credits":[{"account":"現金","amount":500000}]},"explanation":"買掛金（負債）が減ったので左、現金（資産）が減ったので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-067","chapter":"基礎編","chapter_id":"basic","topic":"現金売上","difficulty":2,"type":"journal","question":"次の取引について仕訳しなさい。商品80,000円を売り、代金は現金で受け取った。","scene":"商品を渡して現金をその場でもらった場面","choices":["借方：売上 80,000 ／ 貸方：現金 80,000","借方：現金 80,000 ／ 貸方：売上 80,000","借方：当座預金 80,000 ／ 貸方：売上 80,000","借方：現金 88,000 ／ 貸方：売上 88,000"],"answer_index":1,"journal_entry":{"debits":[{"account":"現金","amount":80000}],"credits":[{"account":"売上","amount":80000}]},"explanation":"現金（資産）が増えたので左、売上（収益）が増えたので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-068","chapter":"基礎編","chapter_id":"basic","topic":"掛け売上","difficulty":2,"type":"journal","question":"次の取引について仕訳しなさい。商品150,000円を掛けで売った。","scene":"商品を渡し、代金は後でもらう約束をした場面","choices":["借方：売上 150,000 ／ 貸方：売掛金 150,000","借方：受取手形 150,000 ／ 貸方：売上 150,000","借方：売掛金 165,000 ／ 貸方：売上 165,000","借方：売掛金 150,000 ／ 貸方：売上 150,000"],"answer_index":3,"journal_entry":{"debits":[{"account":"売掛金","amount":150000}],"credits":[{"account":"売上","amount":150000}]},"explanation":"売掛金（資産＝もらえる権利）が増えたので左、売上（収益）が増えたので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-069","chapter":"基礎編","chapter_id":"basic","topic":"売掛金回収","difficulty":2,"type":"journal","question":"次の取引について仕訳しなさい。売掛金500,000円を現金で回収した。","scene":"後払いだった売上代金を現金でもらった場面","choices":["借方：現金 500,000 ／ 貸方：売掛金 500,000","借方：売掛金 500,000 ／ 貸方：現金 500,000","借方：当座預金 500,000 ／ 貸方：売掛金 500,000","借方：現金 550,000 ／ 貸方：売掛金 550,000"],"answer_index":0,"journal_entry":{"debits":[{"account":"現金","amount":500000}],"credits":[{"account":"売掛金","amount":500000}]},"explanation":"現金（資産）が増えたので左、売掛金（資産）が減ったので右に書く。資産同士の入れ替え。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-070","chapter":"基礎編","chapter_id":"basic","topic":"給料支払い","difficulty":2,"type":"journal","question":"次の取引について仕訳しなさい。従業員に給料80,000円を現金で支払った。","scene":"働いてもらった対価を現金で払った場面","choices":["借方：現金 80,000 ／ 貸方：給料 80,000","借方：給料 80,000 ／ 貸方：現金 80,000","借方：賃金 80,000 ／ 貸方：現金 80,000","借方：給料 88,000 ／ 貸方：現金 88,000"],"answer_index":1,"journal_entry":{"debits":[{"account":"給料","amount":80000}],"credits":[{"account":"現金","amount":80000}]},"explanation":"給料（費用）が増えたので左、現金（資産）が減ったので右に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-071","chapter":"基礎編","chapter_id":"basic","topic":"5要素","difficulty":1,"type":"concept","question":"「現金」は5要素のうちどれか。","scene":"現金が会社の何に当たるかを考える場面","choices":["純資産","資産","収益","負債"],"answer_index":1,"journal_entry":null,"explanation":"現金は資産に分類される。資産が増えたら左（借方）に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-072","chapter":"基礎編","chapter_id":"basic","topic":"5要素","difficulty":1,"type":"concept","question":"「売掛金」は5要素のうちどれか。","scene":"売掛金が会社の何に当たるかを考える場面","choices":["資産","収益","純資産","負債"],"answer_index":0,"journal_entry":null,"explanation":"売掛金は資産に分類される。資産が増えたら左（借方）に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-073","chapter":"基礎編","chapter_id":"basic","topic":"5要素","difficulty":1,"type":"concept","question":"「備品」は5要素のうちどれか。","scene":"備品が会社の何に当たるかを考える場面","choices":["純資産","収益","負債","資産"],"answer_index":3,"journal_entry":null,"explanation":"備品は資産に分類される。資産が増えたら左（借方）に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-074","chapter":"基礎編","chapter_id":"basic","topic":"5要素","difficulty":1,"type":"concept","question":"「普通預金」は5要素のうちどれか。","scene":"普通預金が会社の何に当たるかを考える場面","choices":["資産","収益","負債","純資産"],"answer_index":0,"journal_entry":null,"explanation":"普通預金は資産に分類される。資産が増えたら左（借方）に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-075","chapter":"基礎編","chapter_id":"basic","topic":"5要素","difficulty":1,"type":"concept","question":"「商品」は5要素のうちどれか。","scene":"商品が会社の何に当たるかを考える場面","choices":["収益","純資産","負債","資産"],"answer_index":3,"journal_entry":null,"explanation":"商品は資産に分類される。資産が増えたら左（借方）に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-076","chapter":"基礎編","chapter_id":"basic","topic":"5要素","difficulty":1,"type":"concept","question":"「買掛金」は5要素のうちどれか。","scene":"買掛金が会社の何に当たるかを考える場面","choices":["純資産","収益","負債","資産"],"answer_index":2,"journal_entry":null,"explanation":"買掛金は負債に分類される。負債が増えたら右（貸方）に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-077","chapter":"基礎編","chapter_id":"basic","topic":"5要素","difficulty":1,"type":"concept","question":"「借入金」は5要素のうちどれか。","scene":"借入金が会社の何に当たるかを考える場面","choices":["収益","資産","純資産","負債"],"answer_index":3,"journal_entry":null,"explanation":"借入金は負債に分類される。負債が増えたら右（貸方）に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-078","chapter":"基礎編","chapter_id":"basic","topic":"5要素","difficulty":1,"type":"concept","question":"「未払金」は5要素のうちどれか。","scene":"未払金が会社の何に当たるかを考える場面","choices":["収益","資産","純資産","負債"],"answer_index":3,"journal_entry":null,"explanation":"未払金は負債に分類される。負債が増えたら右（貸方）に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-079","chapter":"基礎編","chapter_id":"basic","topic":"5要素","difficulty":1,"type":"concept","question":"「資本金」は5要素のうちどれか。","scene":"資本金が会社の何に当たるかを考える場面","choices":["資産","負債","純資産","収益"],"answer_index":2,"journal_entry":null,"explanation":"資本金は純資産に分類される。純資産が増えたら右（貸方）に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-080","chapter":"基礎編","chapter_id":"basic","topic":"5要素","difficulty":1,"type":"concept","question":"「売上」は5要素のうちどれか。","scene":"売上が会社の何に当たるかを考える場面","choices":["純資産","負債","資産","収益"],"answer_index":3,"journal_entry":null,"explanation":"売上は収益に分類される。収益が増えたら右（貸方）に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-081","chapter":"基礎編","chapter_id":"basic","topic":"5要素","difficulty":1,"type":"concept","question":"「受取利息」は5要素のうちどれか。","scene":"受取利息が会社の何に当たるかを考える場面","choices":["負債","資産","収益","純資産"],"answer_index":2,"journal_entry":null,"explanation":"受取利息は収益に分類される。収益が増えたら右（貸方）に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-082","chapter":"基礎編","chapter_id":"basic","topic":"5要素","difficulty":1,"type":"concept","question":"「給料」は5要素のうちどれか。","scene":"給料が会社の何に当たるかを考える場面","choices":["負債","収益","費用","資産"],"answer_index":2,"journal_entry":null,"explanation":"給料は費用に分類される。費用が増えたら左（借方）に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-083","chapter":"基礎編","chapter_id":"basic","topic":"5要素","difficulty":1,"type":"concept","question":"「仕入」は5要素のうちどれか。","scene":"仕入が会社の何に当たるかを考える場面","choices":["収益","費用","負債","資産"],"answer_index":1,"journal_entry":null,"explanation":"仕入は費用に分類される。費用が増えたら左（借方）に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-084","chapter":"基礎編","chapter_id":"basic","topic":"5要素","difficulty":1,"type":"concept","question":"「支払家賃」は5要素のうちどれか。","scene":"支払家賃が会社の何に当たるかを考える場面","choices":["収益","費用","負債","資産"],"answer_index":1,"journal_entry":null,"explanation":"支払家賃は費用に分類される。費用が増えたら左（借方）に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-085","chapter":"基礎編","chapter_id":"basic","topic":"5要素","difficulty":1,"type":"concept","question":"「水道光熱費」は5要素のうちどれか。","scene":"水道光熱費が会社の何に当たるかを考える場面","choices":["収益","資産","費用","負債"],"answer_index":2,"journal_entry":null,"explanation":"水道光熱費は費用に分類される。費用が増えたら左（借方）に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-086","chapter":"基礎編","chapter_id":"basic","topic":"ホームポジション","difficulty":1,"type":"concept","question":"売掛金（資産）が増えたとき、どちらに書くか。","scene":"売掛金の増減を左右どちらに置くか考える場面","choices":["左（借方）","右（貸方）"],"answer_index":0,"journal_entry":null,"explanation":"資産は増えたら左（借方）が定位置。増えたのでそのまま、左（借方）に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-087","chapter":"基礎編","chapter_id":"basic","topic":"ホームポジション","difficulty":1,"type":"concept","question":"普通預金（資産）が減ったとき、どちらに書くか。","scene":"普通預金の増減を左右どちらに置くか考える場面","choices":["左（借方）","右（貸方）"],"answer_index":1,"journal_entry":null,"explanation":"資産は増えたら左（借方）が定位置。減ったら反対側、右（貸方）に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-088","chapter":"基礎編","chapter_id":"basic","topic":"ホームポジション","difficulty":1,"type":"concept","question":"買掛金（負債）が増えたとき、どちらに書くか。","scene":"買掛金の増減を左右どちらに置くか考える場面","choices":["左（借方）","右（貸方）"],"answer_index":1,"journal_entry":null,"explanation":"負債は増えたら右（貸方）が定位置。増えたのでそのまま、右（貸方）に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-089","chapter":"基礎編","chapter_id":"basic","topic":"ホームポジション","difficulty":1,"type":"concept","question":"未払金（負債）が減ったとき、どちらに書くか。","scene":"未払金の増減を左右どちらに置くか考える場面","choices":["左（借方）","右（貸方）"],"answer_index":0,"journal_entry":null,"explanation":"負債は増えたら右（貸方）が定位置。減ったら反対側、左（借方）に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-090","chapter":"基礎編","chapter_id":"basic","topic":"ホームポジション","difficulty":1,"type":"concept","question":"売上（収益）が増えたとき、どちらに書くか。","scene":"売上の増減を左右どちらに置くか考える場面","choices":["左（借方）","右（貸方）"],"answer_index":1,"journal_entry":null,"explanation":"収益は増えたら右（貸方）が定位置。増えたのでそのまま、右（貸方）に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-091","chapter":"基礎編","chapter_id":"basic","topic":"ホームポジション","difficulty":1,"type":"concept","question":"給料（費用）が減ったとき、どちらに書くか。","scene":"給料の増減を左右どちらに置くか考える場面","choices":["左（借方）","右（貸方）"],"answer_index":1,"journal_entry":null,"explanation":"費用は増えたら左（借方）が定位置。減ったら反対側、右（貸方）に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-092","chapter":"基礎編","chapter_id":"basic","topic":"ホームポジション","difficulty":1,"type":"concept","question":"支払家賃（費用）が増えたとき、どちらに書くか。","scene":"支払家賃の増減を左右どちらに置くか考える場面","choices":["左（借方）","右（貸方）"],"answer_index":0,"journal_entry":null,"explanation":"費用は増えたら左（借方）が定位置。増えたのでそのまま、左（借方）に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-093","chapter":"基礎編","chapter_id":"basic","topic":"ホームポジション","difficulty":1,"type":"concept","question":"支払利息（費用）が減ったとき、どちらに書くか。","scene":"支払利息の増減を左右どちらに置くか考える場面","choices":["左（借方）","右（貸方）"],"answer_index":1,"journal_entry":null,"explanation":"費用は増えたら左（借方）が定位置。減ったら反対側、右（貸方）に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-094","chapter":"基礎編","chapter_id":"basic","topic":"ホームポジション","difficulty":1,"type":"concept","question":"資本金（純資産）が増えたとき、どちらに書くか。","scene":"資本金の増減を左右どちらに置くか考える場面","choices":["左（借方）","右（貸方）"],"answer_index":1,"journal_entry":null,"explanation":"純資産は増えたら右（貸方）が定位置。増えたのでそのまま、右（貸方）に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-095","chapter":"基礎編","chapter_id":"basic","topic":"ホームポジション","difficulty":1,"type":"concept","question":"借入金（負債）が増えたとき、どちらに書くか。","scene":"借入金の増減を左右どちらに置くか考える場面","choices":["左（借方）","右（貸方）"],"answer_index":1,"journal_entry":null,"explanation":"負債は増えたら右（貸方）が定位置。「借りたから借方」ではない。右（貸方）に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-096","chapter":"基礎編","chapter_id":"basic","topic":"ホームポジション","difficulty":1,"type":"concept","question":"現金（資産）が減ったとき、どちらに書くか。","scene":"現金の増減を左右どちらに置くか考える場面","choices":["左（借方）","右（貸方）"],"answer_index":1,"journal_entry":null,"explanation":"資産は増えたら左（借方）が定位置。減ったら反対側、右（貸方）に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-097","chapter":"基礎編","chapter_id":"basic","topic":"ホームポジション","difficulty":1,"type":"concept","question":"受取手形（資産）が増えたとき、どちらに書くか。","scene":"受取手形の増減を左右どちらに置くか考える場面","choices":["左（借方）","右（貸方）"],"answer_index":0,"journal_entry":null,"explanation":"受取手形は後でもらえる権利で資産。資産は増えたら左（借方）に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-098","chapter":"基礎編","chapter_id":"basic","topic":"ホームポジション","difficulty":1,"type":"concept","question":"支払手形（負債）が減ったとき、どちらに書くか。","scene":"支払手形の増減を左右どちらに置くか考える場面","choices":["左（借方）","右（貸方）"],"answer_index":0,"journal_entry":null,"explanation":"支払手形は後で払う義務で負債。負債は減ったら左（借方）に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-099","chapter":"基礎編","chapter_id":"basic","topic":"ホームポジション","difficulty":1,"type":"concept","question":"受取利息（収益）が増えたとき、どちらに書くか。","scene":"受取利息の増減を左右どちらに置くか考える場面","choices":["左（借方）","右（貸方）"],"answer_index":1,"journal_entry":null,"explanation":"収益は増えたら右（貸方）が定位置。増えたのでそのまま、右（貸方）に書く。","exam_section":"基礎編（入門・試験形式外）"},{"id":"basic-100","chapter":"基礎編","chapter_id":"basic","topic":"ホームポジション","difficulty":1,"type":"concept","question":"仕入（費用）が増えたとき、どちらに書くか。","scene":"仕入の増減を左右どちらに置くか考える場面","choices":["左（借方）","右（貸方）"],"answer_index":0,"journal_entry":null,"explanation":"費用は増えたら左（借方）が定位置。増えたのでそのまま、左（借方）に書く。","exam_section":"基礎編（入門・試験形式外）"}];
+const FREE_LESSONS = {"basic":{"title":"note最初の記事 下書き","body":"# note最初の記事 下書き\n\n\n---\n\n簿記を勉強し始めて、最初に引っかかったのが借方・貸方でした。\n\n借方、貸方という言葉を見ると、どうしても「借りる」「貸す」という意味で考えてしまいます。銀行からお金を借りたら借方なのか。誰かに貸したら貸方なのか。そんなふうに考えているうちは、仕訳の問題を見ても手が止まってばかりでした。\n\n結論から言うと、借方と貸方は意味のある言葉ではなく、ただの場所の名前です。左が借方、右が貸方。それだけです。\n\n大事なのは言葉の意味ではなく、「何が増えて、何が減ったか」を左右のどちらに書くか。その置き場所が決まっている、ということです。ここを整理してから、仕訳はだいぶ組み立てやすくなりました。この記事では、自分が引っかかった順番で、借方・貸方と仕訳の型をまとめます。\n\n## 借方は左、貸方は右\n\n仕訳は、取引を左右に分けて書きます。\n\n左側を借方、右側を貸方と呼びます。\n\nたとえば、現金100,000円を出資して会社を始めたとします。このとき起きていることは二つです。会社の現金が100,000円増えたことと、資本金が100,000円増えたことです。\n\n仕訳にすると、こうなります。\n\n（借方）現金　100,000　／　（貸方）資本金　100,000\n\n現金は資産です。資産が増えたら左に書きます。資本金は純資産です。純資産が増えたら右に書きます。\n\nこの「増えたらどちらに書くか」は、勘定科目の種類ごとに決まっています。次にその種類、5要素を見ていきます。\n\n## 5要素とホームポジション\n\n簿記で扱う勘定科目は、大きく5つに分けられます。\n\n資産は、現金、売掛金、商品、建物など、会社が持っているものや、後でもらえる権利です。負債は、買掛金、借入金など、後で払わなければならない義務です。純資産は、資本金など、資産から負債を引いた残りの部分です。収益は、売上など、稼いだものです。費用は、仕入、給料、家賃など、使ったものです。\n\nそして、増えたときの置き場所はこう決まっています。\n\n資産が増えたら左、費用が増えたら左。\n負債が増えたら右、純資産が増えたら右、収益が増えたら右。\n\n減ったときは反対側です。資産が減ったら右、負債が減ったら左、という具合です。\n\n私はこれをホームポジションと呼んで覚えました。資産と費用のホームは左、負債と純資産と収益のホームは右。増えたらホームに書く、減ったら反対側に書く。それだけです。\n\n仕訳で迷ったら、まず取引の中で何が増えて何が減ったかを見ます。次に、その勘定科目が5要素のどれかを確認します。あとはホームポジションのルールどおりに左右へ置けば、仕訳になります。\n\n## 例題\n\n### 例題1　出資\n\n現金300,000円を出資して、会社を設立した。\n\n起きていることは、現金（資産）が300,000円増えたことと、資本金（純資産）が300,000円増えたことです。資産が増えたら左、純資産が増えたら右です。\n\n（借方）現金　300,000　／　（貸方）資本金　300,000\n\n### 例題2　掛け仕入\n\n商品80,000円を仕入れ、代金は掛けとした。\n\nここで現金は動いていません。増えたのは仕入（費用）と買掛金（負債）です。費用が増えたら左、負債が増えたら右です。\n\n（借方）仕入　80,000　／　（貸方）買掛金　80,000\n\n掛けというのは、後で払う約束のことです。払う義務が増えたので、買掛金が右に来ます。現金が出ていないのに仕訳が立つところが、最初は不思議でした。簿記は現金の動きだけではなく、権利と義務の増減も記録します。\n\n### 例題3　売掛金の回収\n\n売掛金50,000円を、現金で回収した。\n\n現金（資産）が50,000円増えて、売掛金（資産）が50,000円減りました。どちらも資産です。増えた現金は左、減った売掛金は右です。\n\n（借方）現金　50,000　／　（貸方）売掛金　50,000\n\n資産同士の入れ替えでも、左右に分かれて書きます。増えたものを左、減ったものを右、という順番で見ると迷いにくくなります。\n\n## 練習問題\n\nここからは練習です。答えと解説は後半にまとめてあります。先に自分で仕訳を書いてみてください。\n\n問1　商品50,000円が売れ、代金を現金で受け取った。\n\n問2　商品120,000円が売れ、代金は掛けとした。\n\n問3　買掛金80,000円を、現金で支払った。\n\n問4　従業員に給料150,000円を、現金で支払った。\n\n問5　銀行から500,000円を借り入れ、現金で受け取った。その後、借入金のうち100,000円を現金で返済した。（仕訳は2つ）\n\n## 答えと解説\n\n問1　（借方）現金　50,000　／　（貸方）売上　50,000\n\n現金（資産）が増えたので左、売上（収益）が増えたので右です。収益のホームは右でした。\n\n問2　（借方）売掛金　120,000　／　（貸方）売上　120,000\n\n掛けで売れた場合、もらったのは現金ではなく、後でもらえる権利です。その権利が売掛金（資産）です。売上は問1と同じく右に来ます。現金で売れたか掛けで売れたかで変わるのは左側だけで、売上はどちらも右です。\n\n問3　（借方）買掛金　80,000　／　（貸方）現金　80,000\n\n買掛金（負債）が減ったので左、現金（資産）が減ったので右です。減ったもの同士でも左右に分かれます。例題2の掛け仕入とセットで見ると、買掛金が右に増えて、左に減って消える流れが分かります。\n\n問4　（借方）給料　150,000　／　（貸方）現金　150,000\n\n給料（費用）が増えたので左、現金（資産）が減ったので右です。費用のホームは左です。\n\n問5　借り入れ：（借方）現金　500,000　／　（貸方）借入金　500,000\n　　　返済：（借方）借入金　100,000　／　（貸方）現金　100,000\n\n借りたときは、現金（資産）が増えて左、借入金（負債）が増えて右です。返したときは、借入金が減って左、現金が減って右です。返済後の借入金の残高は400,000円になります。\n\n## 間違えやすいポイント\n\n一つ目は、借方・貸方の言葉の意味で考えてしまうことです。借りたお金は借入金という負債で、増えたら右に書きます。「借りたから借方」ではありません。左と右の名前として割り切るのが近道でした。\n\n二つ目は、現金が動いていない取引を落としてしまうことです。掛け仕入や掛け売上のように、現金が動かなくても、権利や義務が増減すれば仕訳は立ちます。取引を見たら、現金だけではなく、売掛金や買掛金が動いていないかも確認します。\n\n三つ目は、増減の向きを取り違えることです。資産が増えたら左、減ったら右。負債はその逆です。迷ったら、まず「これは5要素のどれか」「増えたのか減ったのか」の二つを声に出して確認すると、だいぶ安定します。\n\n## もっと問題を解きたい人へ\n\n仕訳は、型が分かっても、手を動かして解かないと身につきません。私自身、読んで分かったつもりでも、問題になると左右を取り違えることが何度もありました。\n\n\nまずはこの記事の練習問題を、答えを見ずに解けるようになるまで繰り返してみてください。\n\n## 動画でもまとめています\n\n同じ内容を、YouTube「こげの学び図解」で1分弱の動画にまとめています。借方・貸方から始めて、5要素、資産と負債の増減、収益と費用、仕訳の型、現金と掛けの違いまで、簿記の基礎シリーズとして順番に出しています。\n\n文字で読むより図で見た方が早い、という人は動画から入ってもらえればと思います。次は簿記2級の論点、手形や有価証券、減価償却などに進んでいきます。自分が勉強しながら引っかかったところを、図と問題で残していく形です。\n\nnoteでは、動画だけでは足りない説明や、章ごとの教材を置いていく予定です。まずは無料の記事から始めます。"}};
+let LESSONS = Object.assign({}, FREE_LESSONS);
+const CHAPTERS = [{"id":"basic","name":"基礎編","target":100,"count":100,"free":true,"hasLesson":true,"topics":["出資","借入","借入金返済","掛け仕入","現金仕入","買掛金支払い","現金売上","掛け売上"]},{"id":"c01","name":"商業簿記 第1章 商品売買・棚卸資産","target":220,"count":37,"free":false,"hasLesson":true,"topics":["商品売買・仕入諸掛り","商品売買・売上原価の算定","商品売買・売上返品","商品売買・売上割引","商品売買・クレジット売上","商品売買・仕入諸掛り（当社負担）","商品売買・仕入諸掛り（先方負担）","商品売買・売上諸掛り"]},{"id":"c02","name":"商業簿記 第2章 現金・預金","target":220,"count":56,"free":false,"hasLesson":true,"topics":["現金預金・当座借越","現金預金・銀行勘定調整（未渡小切手）","現金預金・小口現金","現金預金・現金過不足","現金預金・当座借越の解消","現金預金・銀行勘定調整（連絡未通知）","現金預金・小口現金の補給","現金預金・小口現金の報告"]},{"id":"c03","name":"商業簿記 第3章 債権・手形・電子記録","target":260,"count":60,"free":false,"hasLesson":true,"topics":["手形・裏書譲渡","手形・割引","手形・不渡り","手形・満期決済","手形・支払手形","電子記録債権・発生","電子記録債務・発生","電子記録債権・譲渡"]},{"id":"c04","name":"商業簿記 第4章 有価証券","target":240,"count":34,"free":false,"hasLesson":true,"topics":["有価証券・取得","有価証券・売却","有価証券・評価","有価証券・償却原価法","有価証券・端数利息","有価証券・利息受取","有価証券・売却（売却益）","有価証券・売却（売却損）"]},{"id":"c05","name":"商業簿記 第5章 固定資産・減価償却","target":240,"count":42,"free":false,"hasLesson":true,"topics":["固定資産・取得","固定資産・減価償却（定額法）","固定資産・減価償却（定率法）","固定資産・売却","固定資産・除却","固定資産・建設仮勘定","固定資産・減価償却（月割）","固定資産・売却（売却益）"]},{"id":"c06","name":"商業簿記 第6章 リース・無形固定資産","target":200,"count":58,"free":false,"hasLesson":true,"topics":["リース・ファイナンスリース開始","リース・リース料支払い","リース・ファイナンスリース開始（利子抜き法）","リース・ファイナンスリース開始（利子込み法）","リース・リース料支払い（利子抜き法）","リース・リース料支払い（利子込み法）","リース・リース資産の減価償却","無形固定資産・特許権の取得"]},{"id":"c07","name":"商業簿記 第7章 引当金","target":220,"count":28,"free":false,"hasLesson":true,"topics":["引当金・貸倒引当金（差額補充法）","引当金・貸倒れ発生","引当金・賞与引当金","引当金・退職給付","引当金・貸倒引当金（差額補充）","引当金・貸倒引当金（戻入れ）","引当金・貸倒れ発生（引当金内）","引当金・貸倒れ発生（引当金超過）"]},{"id":"c08","name":"商業簿記 第8章 株式・純資産・社債","target":240,"count":48,"free":false,"hasLesson":true,"topics":["株式会社会計・増資","株式会社会計・剰余金の配当（決議）","株式会社会計・配当の支払い","株式会社会計・積立金の取崩し","株式会社会計・増資（全額資本金）","株式会社会計・増資（最低額）","株式会社会計・株式申込証拠金","株式会社会計・任意積立金の積立て"]},{"id":"c09","name":"商業簿記 第9章 税金","target":200,"count":24,"free":false,"hasLesson":true,"topics":["税金・消費税（税抜方式）","税金・消費税の決算","税金・法人税等（中間納付）","税金・法人税等（確定）","税金・消費税（仕入・税抜方式）","税金・消費税（売上・税抜方式）","税金・消費税の決算（納付）","税金・消費税の決算（還付）"]},{"id":"c10","name":"商業簿記 第10章 決算・経過勘定・財務諸表","target":260,"count":56,"free":false,"hasLesson":true,"topics":["経過勘定・前払費用","経過勘定・未払費用","経過勘定・前受収益","経過勘定・未収収益","経過勘定・前払費用の再振替","経過勘定・未払費用の再振替","決算・前払費用（資産処理法）","決算・前受収益（負債処理法）"]},{"id":"c11","name":"商業簿記 第11章 本支店・合併","target":200,"count":60,"free":false,"hasLesson":true,"topics":["本支店勘定・現金送金","商品の内部移動・原価振替","商品の内部移動・内部利益","立替払い・経費","債権回収の代行","債務支払の代行","固定資産の移管","支店損益の振替"]},{"id":"c12","name":"商業簿記 第12章 連結会計","target":260,"count":80,"free":false,"hasLesson":true,"topics":["支配獲得日・投資と資本の相殺","支配獲得日・100%子会社","支配獲得日・負ののれん","支配獲得日・資本剰余金を含む相殺","子会社資産の時価評価","支配獲得日・評価差額を含む相殺","子会社当期純利益の配分","子会社当期純損失の配分"]},{"id":"c13","name":"商業簿記 第13章 外貨換算","target":180,"count":27,"free":false,"hasLesson":true,"topics":["外貨建取引・売上","外貨建取引・決済","外貨建取引・決算換算","外貨建取引・仕入","外貨建取引・決済（為替差益）","外貨建取引・決済（為替差損）","外貨建取引・決算換算（買掛金）","為替予約・予約レートによる売上計上"]},{"id":"c14","name":"商業簿記 第14章 キャッシュフロー等","target":180,"count":60,"free":false,"hasLesson":true,"topics":["株主資本等変動・配当決議","株主資本等変動・配当支払とCF","株主資本等変動・自己株式の取得","株主資本等変動・自己株式の処分差益","株主資本等変動・自己株式の処分差損","株主資本等変動・新株発行","その他包括利益・評価差益","その他包括利益・評価差損"]},{"id":"c15","name":"商業簿記 第15章 その他論点","target":110,"count":60,"free":false,"hasLesson":true,"topics":["繰延資産・創立費","繰延資産・開業費","繰延資産・株式交付費","繰延資産・社債発行費","繰延資産・開発費","繰延資産・償却（創立費）","繰延資産・償却（開業費）","繰延資産・償却期間と残高"]},{"id":"c16","name":"商業簿記 第16章 総合問題","target":110,"count":60,"free":false,"hasLesson":true,"topics":["総合・売上原価算定","総合・決算整理と当期純利益","総合・修正仕訳の利益影響","総合・決算整理仕訳（複合）","総合・貸借対照表合計","総合・損益計算書（段階利益）","総合・試算表残高","総合・買掛金残高逆算"]},{"id":"i01","name":"工業簿記 第1章 材料費","target":220,"count":24,"free":false,"hasLesson":true,"topics":["材料費"]},{"id":"i02","name":"工業簿記 第2章 労務費・経費・製造間接費","target":220,"count":56,"free":false,"hasLesson":true,"topics":["労務費","経費","製造間接費"]},{"id":"i03","name":"工業簿記 第3章 部門別・個別原価計算","target":240,"count":36,"free":false,"hasLesson":true,"topics":["部門別計算","個別原価計算"]},{"id":"i04","name":"工業簿記 第4章 総合原価計算","target":260,"count":28,"free":false,"hasLesson":true,"topics":["総合原価計算"]},{"id":"i05","name":"工業簿記 第5章 標準原価計算","target":220,"count":24,"free":false,"hasLesson":true,"topics":["標準原価計算"]},{"id":"i06","name":"工業簿記 第6章 直接原価計算・CVP","target":220,"count":20,"free":false,"hasLesson":true,"topics":["直接原価計算"]},{"id":"i07","name":"工業簿記 第7章 本社工場・決算","target":220,"count":12,"free":false,"hasLesson":true,"topics":["本社工場会計"]}];
+let QUESTIONS = FREE_QUESTIONS.slice();
+let unlocked = false;
+const KEY = "koge-manabi-progress-v2";
+const CODE_KEY = "koge-manabi-access-code";
+const TAB_KEY = "koge-manabi-chapter-tab-v1";
+let progress = {};
+try { progress = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) { progress = {}; }
+let chapterTabs = {};
+try { chapterTabs = JSON.parse(localStorage.getItem(TAB_KEY) || "{}"); } catch(e) { chapterTabs = {}; }
+let current = [], currentChapter = null, index = 0, answered = false;
+let builder = null; // 仕訳組み立て状態 {debits:[{account,amount}],credits:[...],active:{side,index,field},accounts:[],amounts:[]}
+
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(progress)); }catch(e){} }
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function stats(id){
+  const qs = QUESTIONS.filter(q=>q.chapter_id===id);
+  const done = qs.filter(q=>progress[q.id]).length;
+  const correct = qs.filter(q=>progress[q.id] && progress[q.id].correct).length;
+  return {total:qs.length, done, correct};
+}
+function b64(s){ return Uint8Array.from(atob(s), c=>c.charCodeAt(0)); }
+async function unlockWithCode(code, silent){
+  const status = document.getElementById("unlock-status");
+  const setStatus = t => { if(status) status.textContent = t; };
+  code = (code||"").trim().toUpperCase();
+  const m = code.match(/^KOGE-(\d{4})-/);
+  if(!m){ if(!silent) setStatus("アクセスコードの形式が違います。購入時のメールをご確認ください。"); return false; }
+  try{
+    setStatus("確認中…");
+    const enc = await (await fetch("paid-questions.enc.json")).json();
+    const entry = enc.keys.find(k=>k.id===m[1]);
+    if(!entry) throw new Error("not found");
+    const keyMaterial = await crypto.subtle.importKey("raw", new TextEncoder().encode(code), "PBKDF2", false, ["deriveKey"]);
+    const kek = await crypto.subtle.deriveKey(
+      {name:"PBKDF2", salt:b64(entry.salt), iterations:enc.iterations, hash:"SHA-256"},
+      keyMaterial, {name:"AES-GCM", length:256}, false, ["decrypt"]);
+    const master = await crypto.subtle.decrypt({name:"AES-GCM", iv:b64(entry.iv)}, kek, b64(entry.wrapped));
+    const dataKey = await crypto.subtle.importKey("raw", master, "AES-GCM", false, ["decrypt"]);
+    const plainBuf = await crypto.subtle.decrypt({name:"AES-GCM", iv:b64(enc.data_iv)}, dataKey, b64(enc.data));
+    const payload = JSON.parse(new TextDecoder().decode(plainBuf));
+    const paidQs = Array.isArray(payload) ? payload : payload.questions;
+    if (!Array.isArray(payload) && payload.lessons) LESSONS = Object.assign({}, FREE_LESSONS, payload.lessons);
+    QUESTIONS = FREE_QUESTIONS.concat(paidQs);
+    unlocked = true;
+    try{ localStorage.setItem(CODE_KEY, code); }catch(e){}
+    showChapters();
+    return true;
+  }catch(e){
+    if(!silent) setStatus("コードを確認できませんでした。入力内容をご確認ください。");
+    return false;
+  }
+}
+function unlockCard(){
+  if(unlocked) return '<div class="card"><strong>有料パック解放済み</strong><div class="meta">商業簿記・工業簿記の全章が解けます。</div></div>';
+  return '<div class="card"><strong>購入済みの方へ</strong>'
+    + '<div class="meta">購入時のメールに記載のアクセスコードを入力すると、有料パック（現在990問）が解放されます。</div>'
+    + '<input type="text" id="access-code" placeholder="KOGE-0000-XXXXXX-XXXXXX" autocomplete="off">'
+    + '<button class="primary" onclick="unlockWithCode(document.getElementById(\'access-code\').value)">有料パックを解放する</button>'
+    + '<div class="meta" id="unlock-status"></div>'
+    + '<a href="sales-page.html"><button>まだ購入していない方は販売ページへ</button></a></div>';
+}
+function showChapters(){
+  let totalDone=0, totalCorrect=0;
+  let h = unlockCard();
+  for(const ch of CHAPTERS){
+    const s = stats(ch.id); totalDone+=s.done; totalCorrect+=s.correct;
+    const open = ch.free || unlocked;
+    const meta = open && s.total>0
+      ? s.done + "/" + s.total + "問 回答済み・正解 " + s.correct + "問・教材／問題タブ"
+      : (ch.count>0 ? (ch.hasLesson ? "教材＋" : "") + "現在 " + ch.count + "問収録（目標 " + ch.target + "問）" : "目標 " + ch.target + "問・制作中");
+    h += '<div class="card chapter ' + (open?"":"locked") + '" onclick="openChapter(\'' + ch.id + '\')">'
+      + '<div><strong>' + esc(ch.name) + '</strong><div class="meta">' + meta + '</div></div>'
+      + '<span class="badge ' + (ch.free?"free":"") + '">' + (ch.free?"無料":(unlocked?"解放済み":"有料パック")) + '</span></div>';
+  }
+  h = '<div class="card"><strong>全体の進捗</strong><div class="meta">回答済み ' + totalDone + '問・正解 ' + totalCorrect + '問'
+    + (unlocked ? "" : "（無料で解けるのは基礎編100問です）") + '</div></div>' + h;
+  h += '<div class="card"><strong>進捗のリセット</strong><div class="meta">この端末の回答記録を消します</div>'
+    + '<button onclick="resetProgress()">リセットする</button></div>';
+  document.getElementById("app").innerHTML = h;
+  window.scrollTo(0,0);
+}
+function resetProgress(){ if(confirm("回答記録を消しますか？")){ progress={}; save(); showChapters(); } }
+function openChapter(id, tab){
+  const ch = CHAPTERS.find(c=>c.id===id);
+  if(!ch.free && !unlocked){ showLocked(ch); return; }
+  if(ch.count===0 && !LESSONS[id]){ showLocked(ch); return; }
+  showChapter(id, tab || chapterTabs[id] || (LESSONS[id] ? "lesson" : "questions"));
+}
+// 章画面: 「教材」「問題」タブで解説と演習を行き来する。選んだタブは章ごとに保存する。
+function showChapter(id, tab){
+  const ch = CHAPTERS.find(c=>c.id===id);
+  if(!ch.free && !unlocked){ showLocked(ch); return; }
+  tab = tab === "questions" ? "questions" : "lesson";
+  currentChapter = id;
+  chapterTabs[id] = tab;
+  try{ localStorage.setItem(TAB_KEY, JSON.stringify(chapterTabs)); }catch(e){}
+  const s = stats(id);
+  const pct = s.total ? Math.round(s.done/s.total*100) : 0;
+  const tabBtn = (key, label, sub) =>
+    '<button type="button" class="tab" role="tab" aria-selected="' + (tab===key) + '" onclick="showChapter(\'' + id + '\',\'' + key + '\')">'
+    + label + '<small>' + sub + '</small></button>';
+  document.getElementById("app").innerHTML = '<div class="card">'
+    + '<span class="badge ' + (ch.free?"free":"") + '">' + (ch.free?"無料":(unlocked?"解放済み":"有料パック")) + '</span>'
+    + '<h2 style="font-size:19px;line-height:1.6;margin:8px 0 0">' + esc(ch.name) + '</h2>'
+    + '<div class="meta">回答済み ' + s.done + '/' + s.total + '問・正解 ' + s.correct + '問</div>'
+    + '<div class="progress"><div style="width:' + pct + '%"></div></div>'
+    + '<div class="tabs" role="tablist" aria-label="教材と問題の切り替え">'
+    + tabBtn("lesson", "教材", ch.hasLesson ? "解説を読む" : "制作中")
+    + tabBtn("questions", "問題", ch.count + "問・演習")
+    + '</div>'
+    + '<div id="chapter-tab-content">' + (tab==="lesson" ? lessonTabHtml(id) : questionsTabHtml(id)) + '</div>'
+    + '<button onclick="showChapters()">章一覧に戻る</button></div>';
+  window.scrollTo(0,0);
+}
+function lessonTabHtml(id){
+  const ch = CHAPTERS.find(c=>c.id===id);
+  const lesson = LESSONS[id];
+  if(!lesson){
+    return '<p class="expl">この章の教材は制作中です。先に問題タブで演習できます。</p>'
+      + (ch.count>0 ? '<button class="primary" onclick="showChapter(\'' + id + '\',\'questions\')">問題タブで演習する（' + ch.count + '問）</button>' : "");
+  }
+  return '<h3 style="font-size:18px;line-height:1.6;margin:4px 0">' + esc(lesson.title) + '</h3>'
+    + renderLessonBody(lesson.body)
+    + (ch.count>0 ? '<button class="primary" onclick="showChapter(\'' + id + '\',\'questions\')">問題タブで演習する（' + ch.count + '問）</button>' : '<p class="meta">この章の問題は制作中です。</p>');
+}
+function questionsTabHtml(id){
+  const ch = CHAPTERS.find(c=>c.id===id);
+  const qs = QUESTIONS.filter(q=>q.chapter_id===id);
+  if(qs.length===0) return '<p class="expl">この章の問題は制作中です。</p>';
+  const s = stats(id);
+  let h = '<button class="primary" onclick="startChapter(\'' + id + '\')">'
+    + (s.done>0 ? "続きから解く（未回答・間違えた問題を優先）" : "演習を始める（未回答・間違えた問題を優先）") + '</button>'
+    + '<h3 style="font-size:16px;margin:18px 0 4px">問題一覧（' + qs.length + '問）</h3>'
+    + '<p class="meta">タップするとその問題から演習を始めます。</p>';
+  qs.forEach((q,i)=>{
+    const p = progress[q.id];
+    const status = !p ? '<span class="qstatus">未回答</span>'
+      : p.correct ? '<span class="qstatus ok">正解' + (p.steps ? " " + esc(p.steps) : "") + '</span>'
+      : '<span class="qstatus ng">要復習' + (p.steps ? " " + esc(p.steps) : "") + '</span>';
+    h += '<button type="button" class="qitem" onclick="startChapterAt(\'' + id + '\',' + i + ')">'
+      + '<span class="qmain"><strong>第' + (i+1) + '問　' + esc(q.topic) + '</strong>'
+      + '<span class="meta" style="display:block">' + esc(q.exam_section||"") + '・難易度' + q.difficulty + '</span></span>'
+      + status + '</button>';
+  });
+  return h;
+}
+function renderLessonBody(body){
+  return body.split(/\n{2,}/).map(block=>{
+    const t = block.trim();
+    if(!t) return "";
+    if(t.startsWith("### ")) return '<h3 style="font-size:16px;margin:18px 0 6px">' + esc(t.slice(4)) + '</h3>';
+    if(t.startsWith("## ")) return '<h3 style="font-size:17px;color:var(--indigo);margin:22px 0 6px">' + esc(t.slice(3)) + '</h3>';
+    if(t.startsWith("# ")) return "";
+    return '<p class="expl">' + esc(t).replace(/\n/g,"<br>") + '</p>';
+  }).join("");
+}
+function showLesson(id){ showChapter(id, "lesson"); }
+function showLocked(ch){
+  document.getElementById("app").innerHTML = '<div class="card">'
+    + '<span class="badge">有料パック</span>'
+    + '<h2 style="font-size:19px">' + esc(ch.name) + '</h2>'
+    + '<p class="expl">' + (ch.count>0 ? "現在 " + ch.count + "問を収録しています（目標 " + ch.target + "問）。" : "目標 " + ch.target + "問で制作中です。")
+    + '全章セット（1,500円・税込・買い切り、自動更新なし）で、商業簿記16章＋工業簿記7章の教材と全問題、今後の追加分が利用できます。教材は具体場面の図解の考え方で、論点解説・仕訳の型・間違えやすいポイントをまとめています。</p>'
+    + (ch.topics.length ? '<p class="meta">収録論点の例: ' + ch.topics.map(esc).join("、") + '</p>' : "")
+    + '</div>' + unlockCard()
+    + '<div class="card"><button onclick="openChapter(\'basic\',\'questions\')">まず基礎編（無料）の問題を解く</button>'
+    + '<button onclick="showChapters()">章一覧に戻る</button></div>';
+  window.scrollTo(0,0);
+}
+function startChapter(id){
+  currentChapter = id;
+  current = QUESTIONS.filter(q=>q.chapter_id===id).slice();
+  current.sort((a,b)=>{
+    const pa=progress[a.id], pb=progress[b.id];
+    const rank=p=>!p?0:(p.correct?2:1);
+    return rank(pa)-rank(pb);
+  });
+  index = 0; showQuestion();
+}
+// 問題一覧から選んだ問題を先頭に、一覧の順で演習する
+function startChapterAt(id, pos){
+  currentChapter = id;
+  current = QUESTIONS.filter(q=>q.chapter_id===id).slice();
+  index = Math.max(0, Math.min(pos, current.length-1));
+  showQuestion();
+}
+// ---- 仕訳タップ組み立て ----
+function fmt(n){ return Number(n).toLocaleString("ja-JP"); }
+function seededShuffle(arr, seedStr){
+  let h = 0; for(let i=0;i<seedStr.length;i++) h = (h*31 + seedStr.charCodeAt(i)) >>> 0;
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){ h = (h*1103515245 + 12345) >>> 0; const j = h % (i+1); const t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+function candidatesFromChoices(q){
+  const accounts = [], amounts = [];
+  for(const ch of (q.choices||[])){
+    const s = ch.replace("借方：","").replace("貸方：","");
+    for(const part of s.split(/[／、]/)){
+      const m = part.match(/^\s*(.+?)\s+([\d,]+)\s*$/);
+      if(!m) continue;
+      if(!accounts.includes(m[1])) accounts.push(m[1]);
+      const amt = parseInt(m[2].replace(/,/g,""),10);
+      if(!amounts.includes(amt)) amounts.push(amt);
+    }
+  }
+  return {accounts: seededShuffle(accounts, q.id+"a"), amounts: seededShuffle(amounts, q.id+"m")};
+}
+function initBuilder(entry, cand, seedId){
+  builder = {
+    entry: entry,
+    accounts: cand.accounts, amounts: cand.amounts,
+    debits: [{account:null, amount:null}],
+    credits: [{account:null, amount:null}],
+    active: {side:"debits", index:0, field:"account"},
+    seedId: seedId
+  };
+}
+function builderTotals(){
+  const sum = rows => rows.reduce((s,r)=>s+(r.amount||0),0);
+  return {debits: sum(builder.debits), credits: sum(builder.credits)};
+}
+function builderComplete(){
+  return builder.debits.concat(builder.credits).every(r=>r.account && r.amount);
+}
+function firstEmptySlot(){
+  for(const side of ["debits","credits"])
+    for(let i=0;i<builder[side].length;i++){
+      if(!builder[side][i].account) return {side:side,index:i,field:"account"};
+      if(!builder[side][i].amount) return {side:side,index:i,field:"amount"};
+    }
+  return null;
+}
+function slotHtml(side, i, field){
+  const row = builder[side][i];
+  const val = row[field];
+  const active = builder.active && builder.active.side===side && builder.active.index===i && builder.active.field===field;
+  let cls = "slot" + (field==="amount"?" amount":"") + (val?"":" empty") + (active?" active":"");
+  if(answered && builder.rowMarks) cls += builder.rowMarks[side][i] ? " ok" : " ng";
+  const label = val ? (field==="amount" ? fmt(val) : esc(val)) : (field==="amount" ? "金額を選ぶ" : "科目を選ぶ");
+  return '<button type="button" class="' + cls + '"' + (answered?" disabled":"")
+    + ' onclick="selectSlot(\'' + side + '\',' + i + ',\'' + field + '\')">' + label + '</button>';
+}
+function sideHtml(side, title){
+  let h = '<div class="side"><h3>' + title + '</h3>';
+  builder[side].forEach((row,i)=>{
+    h += '<div class="jrow">'
+      + (builder[side].length>1 && !answered ? '<button type="button" class="rowdel" aria-label="この行を消す" onclick="deleteRow(\'' + side + '\',' + i + ')">×</button>' : "")
+      + slotHtml(side,i,"account") + slotHtml(side,i,"amount") + '</div>';
+  });
+  if(!answered) h += '<button type="button" class="addrow" onclick="addRow(\'' + side + '\')">＋ ' + title + 'に行を追加</button>';
+  const t = builderTotals();
+  h += '<div class="total">' + title + '合計 ' + fmt(t[side]) + '円</div></div>';
+  return h;
+}
+function renderBuilder(){
+  const el = document.getElementById("builder-area");
+  if(!el || !builder) return;
+  const t = builderTotals();
+  const complete = builderComplete();
+  const balanced = complete && t.debits === t.credits;
+  let h = '<p class="meta">科目と金額をタップして仕訳を組み立ててください。複合仕訳は「行を追加」で増やせます。枠をタップすれば選び直せます。</p>'
+    + '<div class="builder">' + sideHtml("debits","借方") + sideHtml("credits","貸方") + '</div>';
+  if(complete) h += '<div class="balance ' + (balanced?"ok":"ng") + '">' + (balanced ? "借方・貸方の合計が一致しています" : "合計が合っていません（差額 " + fmt(Math.abs(t.debits-t.credits)) + "円）") + '</div>';
+  if(!answered && builder.active){
+    const field = builder.active.field;
+    const sideName = builder.active.side==="debits" ? "借方" : "貸方";
+    h += '<div class="candidates"><h3>' + sideName + (builder.active.index+1) + '行目の' + (field==="account"?"科目":"金額") + 'を選ぶ</h3><div class="chips">';
+    if(field==="account") h += builder.accounts.map((a,i)=>'<button type="button" class="chip" onclick="pickCandidate(' + i + ')">' + esc(a) + '</button>').join("");
+    else h += builder.amounts.map((a,i)=>'<button type="button" class="chip" onclick="pickCandidate(' + i + ')">' + fmt(a) + '円</button>').join("");
+    h += '</div></div>';
+  }
+  if(!answered){
+    h += '<div class="builder-actions">'
+      + '<button type="button" onclick="resetBuilder()">やり直し</button>'
+      + '<button type="button" class="primary" id="check-btn" onclick="checkBuilder()"' + (complete?"":" disabled") + '>答え合わせ</button>'
+      + '</div>';
+  }
+  el.innerHTML = h;
+}
+function selectSlot(side, i, field){
+  if(answered) return;
+  builder.active = {side:side, index:i, field:field};
+  renderBuilder();
+}
+function pickCandidate(i){
+  if(answered || !builder.active) return;
+  const a = builder.active;
+  builder[a.side][a.index][a.field] = a.field==="account" ? builder.accounts[i] : builder.amounts[i];
+  builder.active = firstEmptySlot();
+  renderBuilder();
+  if(!builder.active){
+    const btn = document.getElementById("check-btn");
+    if(btn) btn.focus();
+  }
+}
+function addRow(side){
+  if(answered) return;
+  builder[side].push({account:null, amount:null});
+  builder.active = {side:side, index:builder[side].length-1, field:"account"};
+  renderBuilder();
+}
+function deleteRow(side, i){
+  if(answered || builder[side].length<=1) return;
+  builder[side].splice(i,1);
+  builder.active = firstEmptySlot();
+  renderBuilder();
+}
+function resetBuilder(){
+  if(answered) return;
+  builder.debits = [{account:null, amount:null}];
+  builder.credits = [{account:null, amount:null}];
+  builder.active = {side:"debits", index:0, field:"account"};
+  renderBuilder();
+}
+function sameSide(userRows, correctRows){
+  const key = r => r.account + "|" + r.amount;
+  const u = userRows.map(key).sort(), c = correctRows.map(key).sort();
+  return u.length===c.length && u.every((v,i)=>v===c[i]);
+}
+function markRows(userRows, correctRows){
+  const pool = correctRows.map(r=>r.account + "|" + r.amount);
+  return userRows.map(r=>{
+    const k = r.account + "|" + r.amount;
+    const idx = pool.indexOf(k);
+    if(idx>=0){ pool.splice(idx,1); return true; }
+    return false;
+  });
+}
+function formatEntry(entry){
+  const f = rows => rows.map(r=>esc(r.account) + " " + fmt(r.amount)).join("、");
+  return "借方：" + f(entry.debits) + " ／ 貸方：" + f(entry.credits);
+}
+function checkBuilder(){
+  if(answered || !builderComplete()) return;
+  const ok = sameSide(builder.debits, builder.entry.debits) && sameSide(builder.credits, builder.entry.credits);
+  builder.rowMarks = {debits: markRows(builder.debits, builder.entry.debits), credits: markRows(builder.credits, builder.entry.credits)};
+  if(stepState){ finishStep(ok); return; }
+  answered = true;
+  renderBuilder();
+  finishQuestion(ok, '<div class="correct-entry">正解の仕訳<br>' + formatEntry(builder.entry) + '</div>');
+}
+// ---- 段階式（第2問・第3問の資料一式を分割） ----
+let stepState = null;
+function renderQuestionBody(){
+  const q = current[index];
+  const body = document.getElementById("question-body");
+  if(q.type==="steps"){
+    if(!stepState) stepState = {index:0, results:[]};
+    renderStep();
+    return;
+  }
+  if(q.type==="journal" && q.journal_entry){
+    initBuilder(q.journal_entry, q.candidates || candidatesFromChoices(q), q.id);
+    body.innerHTML = '<div id="builder-area"></div>';
+    renderBuilder();
+    return;
+  }
+  body.innerHTML = '<div id="choices">' + q.choices.map((c,i)=>'<button onclick="answer(' + i + ')">' + esc(c) + '</button>').join("") + '</div>';
+}
+function renderStep(){
+  const q = current[index];
+  const step = q.steps[stepState.index];
+  answered = false;
+  let h = '<p class="meta">ステップ ' + (stepState.index+1) + '/' + q.steps.length
+    + (stepState.results.length ? "　ここまで " + stepState.results.filter(Boolean).length + "/" + stepState.results.length + " 正解" : "") + '</p>'
+    + '<h3 style="font-size:17px;line-height:1.6;margin:8px 0">' + esc(step.title) + '</h3>'
+    + '<p class="expl">' + esc(step.prompt) + '</p><div id="step-body"></div>';
+  document.getElementById("question-body").innerHTML = h;
+  const sb = document.getElementById("step-body");
+  if(step.kind==="journal" && step.journal_entry){
+    initBuilder(step.journal_entry, step.candidates || candidatesFromChoices(step), q.id + "-" + stepState.index);
+    sb.innerHTML = '<div id="builder-area"></div>';
+    renderBuilder();
+  } else {
+    builder = null;
+    sb.innerHTML = '<div id="choices">' + step.choices.map((c,i)=>'<button onclick="answerStepChoice(' + i + ')">' + esc(c) + '</button>').join("") + '</div>';
+  }
+}
+function answerStepChoice(i){
+  if(answered) return;
+  const step = current[index].steps[stepState.index];
+  const ok = i === step.answer_index;
+  const btns = document.querySelectorAll("#choices button");
+  btns[step.answer_index].classList.add("correct");
+  if(!ok) btns[i].classList.add("wrong");
+  finishStep(ok);
+}
+function finishStep(ok){
+  answered = true;
+  const q = current[index];
+  const step = q.steps[stepState.index];
+  stepState.results.push(ok);
+  if(builder) renderBuilder();
+  const last = stepState.index+1 >= q.steps.length;
+  let extra = "";
+  if(step.kind==="journal" && step.journal_entry) extra = '<div class="correct-entry">正解の仕訳<br>' + formatEntry(step.journal_entry) + '</div>';
+  document.getElementById("result").innerHTML =
+    '<p style="font-weight:bold;color:' + (ok?"var(--ok)":"var(--ng)") + '">' + (ok?"正解":"不正解") + '</p>'
+    + extra + '<p class="expl">' + esc(step.explanation) + '</p>'
+    + '<button class="primary" onclick="' + (last ? "finishSteps()" : "nextStep()") + '">' + (last ? "全体の結果を見る" : "次のステップへ") + '</button>';
+}
+function nextStep(){
+  stepState.index++;
+  document.getElementById("result").innerHTML = "";
+  renderStep();
+  window.scrollTo(0,0);
+}
+function finishSteps(){
+  const q = current[index];
+  const okCount = stepState.results.filter(Boolean).length;
+  const allOk = okCount === q.steps.length;
+  progress[q.id] = {correct: allOk, steps: okCount + "/" + q.steps.length, at: new Date().toISOString()};
+  save();
+  document.getElementById("result").innerHTML =
+    '<p style="font-weight:bold;color:' + (allOk?"var(--ok)":"var(--ng)") + '">全体 ' + okCount + '/' + q.steps.length + ' ステップ正解</p>'
+    + '<p class="expl">' + esc(q.explanation) + '</p>'
+    + '<button class="primary" onclick="next()">' + (index+1<current.length?"次の問題へ":"結果を見る") + '</button>';
+}
+function finishQuestion(ok, extraHtml){
+  const q = current[index];
+  progress[q.id] = {correct: ok, at: new Date().toISOString()};
+  save();
+  document.getElementById("result").innerHTML =
+    '<p style="font-weight:bold;color:' + (ok?"var(--ok)":"var(--ng)") + '">' + (ok?"正解":"不正解") + '</p>'
+    + (extraHtml||"")
+    + '<p class="expl">' + esc(q.explanation) + '</p>'
+    + '<button class="primary" onclick="next()">' + (index+1<current.length?"次の問題へ":"結果を見る") + '</button>';
+}
+function showQuestion(){
+  answered = false;
+  builder = null; stepState = null;
+  const q = current[index];
+  const pct = Math.round(index/current.length*100);
+  document.getElementById("app").innerHTML = '<div class="card">'
+    + '<div class="meta">' + esc(q.chapter) + '・' + esc(q.topic) + '・' + esc(q.exam_section||'') + '・難易度' + q.difficulty + '　' + (index+1) + '/' + current.length + '問</div>'
+    + '<div class="progress"><div style="width:' + pct + '%"></div></div>'
+    + '<h2 style="font-size:18px;line-height:1.6">' + esc(q.question) + '</h2>'
+    + '<div class="scene">場面: ' + esc(q.scene) + '</div>'
+    + (q.materials ? '<details open><summary style="cursor:pointer;font-weight:700;padding:8px 0">資料</summary><div class="scene">' + esc(q.materials).replace(/\n/g,"<br>") + '</div></details>' : "")
+    + '<div id="question-body"></div>'
+    + '<div id="result"></div>'
+    + '<button onclick="showChapter(\'' + currentChapter + '\',\'questions\')">問題一覧に戻る</button>'
+    + '<button onclick="showChapter(\'' + currentChapter + '\',\'lesson\')">教材タブで復習する</button>'
+    + '<button onclick="showChapters()">章一覧に戻る</button></div>';
+  renderQuestionBody();
+  window.scrollTo(0,0);
+}
+function answer(i){
+  if(answered) return; answered = true;
+  const q = current[index];
+  const ok = i === q.answer_index;
+  progress[q.id] = {correct: ok, at: new Date().toISOString()};
+  save();
+  const btns = document.querySelectorAll("#choices button");
+  btns[q.answer_index].classList.add("correct");
+  if(!ok) btns[i].classList.add("wrong");
+  finishQuestion(ok, "");
+}
+function next(){ index++; if(index < current.length) showQuestion(); else showResult(); }
+function showResult(){
+  const s = stats(currentChapter);
+  document.getElementById("app").innerHTML = '<div class="card">'
+    + '<h2>おつかれさまでした</h2>'
+    + '<p class="expl">回答済み ' + s.done + '/' + s.total + '問、正解 ' + s.correct + '問です。もう一度開くと、未回答と間違えた問題から出題します。</p>'
+    + (unlocked ? "" : '<p class="expl">商業簿記・工業簿記の問題は有料パック（全章セット1,500円）で解けます。</p><a href="sales-page.html"><button class="primary">販売ページを見る</button></a>')
+    + '<button onclick="showChapter(\'' + currentChapter + '\',\'questions\')">問題一覧に戻る</button>'
+    + '<button onclick="showChapter(\'' + currentChapter + '\',\'lesson\')">教材タブで復習する</button>'
+    + '<button onclick="showChapters()">章一覧に戻る</button></div>';
+  window.scrollTo(0,0);
+}
+showChapters();
+try {
+  const saved = localStorage.getItem(CODE_KEY);
+  if (saved) unlockWithCode(saved, true);
+} catch(e) {}
+</script></body></html>

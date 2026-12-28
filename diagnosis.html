@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>簿記3級 無料実力診断（10問）｜こげの学び図解</title>
+<meta name="description" content="簿記3級の基礎を10問でチェック。仕訳基礎・商品売買・現金預金・債権債務・決算整理の分野別に、正答数・得意分野・苦手分野・優先復習論点を表示します。">
+<style>
+  /* 既存アプリ public/index.html のデザインに合わせる */
+  :root{--indigo:#3730a3;--bg:#f7f7fa;--card:#fff;--text:#1f2430;--muted:#6b7280;--ok:#15803d;--ng:#b91c1c;--line:#e5e7eb}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+  header{background:var(--indigo);color:#fff;padding:16px}
+  header .inner{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px}
+  header img{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#fff}
+  header h1{margin:0;font-size:20px;line-height:1.4}
+  header p{margin:2px 0 0;font-size:13px;opacity:.92}
+  main{max-width:760px;margin:0 auto;padding:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+  .badge{display:inline-block;font-size:12px;padding:2px 10px;border-radius:999px;background:#eef2ff;color:var(--indigo);white-space:nowrap}
+  .badge.free{background:#dcfce7;color:var(--ok)}
+  button{font-size:16px;padding:12px 16px;border-radius:10px;border:1px solid #d1d5db;background:#fff;cursor:pointer;width:100%;text-align:left;margin-bottom:8px;line-height:1.6;color:var(--text);font-family:inherit}
+  button:hover{border-color:var(--indigo)}
+  button.selected{border:2px solid var(--indigo);background:#eef2ff}
+  button.primary{background:var(--indigo);color:#fff;text-align:center;border:none;font-weight:700}
+  button.primary:disabled{background:#a5b4fc;cursor:default}
+  button.ghost{text-align:center;color:var(--indigo);font-weight:700}
+  a.btn{display:block;text-align:center;padding:12px 16px;border-radius:10px;font-weight:700;text-decoration:none;margin-bottom:8px;font-size:16px}
+  a.btn-primary{background:var(--indigo);color:#fff}
+  a.btn-ghost{background:#fff;color:var(--indigo);border:1.5px solid var(--indigo)}
+  .scene{background:#eef2ff;border-radius:8px;padding:10px 12px;font-size:14px;margin:10px 0}
+  .meta{color:var(--muted);font-size:13px}
+  .progress{height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin:8px 0}
+  .progress>div{height:100%;background:var(--indigo);transition:width .2s}
+  h2{font-size:20px;margin:4px 0 10px}
+  h3{font-size:16px;margin:16px 0 6px}
+  ul{padding-left:1.4em;margin:6px 0 12px}
+  .score{font-size:34px;font-weight:700;color:var(--indigo);line-height:1.3}
+  .field-row{display:grid;grid-template-columns:110px 1fr 64px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+  .field-bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden}
+  .field-bar>div{height:100%;background:var(--indigo)}
+  .field-bar>div.weak{background:var(--ng)}
+  .field-bar>div.strong{background:var(--ok)}
+  .review-item{border-top:1px solid var(--line);padding:12px 0}
+  .review-item:first-of-type{border-top:none}
+  .mark-ok{color:var(--ok);font-weight:700}
+  .mark-ng{color:var(--ng);font-weight:700}
+  .expl{font-size:15px}
+  .note{font-size:13px;color:var(--muted)}
+  footer{max-width:760px;margin:0 auto;padding:8px 16px 32px;font-size:13px;color:var(--muted)}
+  footer a{color:var(--muted)}
+  [hidden]{display:none !important}
+  @media (max-width:600px){ .field-row{grid-template-columns:92px 1fr 56px} }
+</style>
+</head>
+<body>
+<header>
+  <div class="inner">
+    <img src="koge-profile.png" alt="こげ">
+    <div>
+      <h1>簿記3級 無料実力診断</h1>
+      <p>こげの学び図解｜全10問・分野別に苦手が見えます</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- 開始画面 -->
+  <section id="screen-start" class="card" data-event="diagnosis_intro_view">
+    <span class="badge free">無料</span> <span class="badge">全10問</span> <span class="badge">4択</span>
+    <h2>いまの実力を、10問でチェック</h2>
+    <p>仕訳基礎・商品売買・現金預金・債権債務・決算整理の5分野から2問ずつ出題します。最後に正答数・正答率・得意分野・苦手分野・優先して復習すべき論点を表示します。</p>
+    <div class="scene">解き方：選択肢を1つ選んで「次へ」を押してください。途中で正解は表示されません。最後に全問の解説を確認できます。</div>
+    <p class="note">※ この診断は10問だけの簡易チェックです。試験の合否を判定するものではありません。</p>
+    <button type="button" class="primary" id="btn-start" data-event="diagnosis_start">診断をはじめる</button>
+  </section>
+
+  <!-- 出題画面 -->
+  <section id="screen-quiz" class="card" hidden>
+    <div class="meta"><span id="quiz-count"></span>　<span class="badge" id="quiz-field"></span></div>
+    <div class="progress" aria-hidden="true"><div id="quiz-progress" style="width:0%"></div></div>
+    <h2 id="quiz-question" style="font-size:18px"></h2>
+    <div id="quiz-choices" role="group" aria-label="選択肢"></div>
+    <button type="button" class="primary" id="btn-next" data-event="diagnosis_next" disabled>次へ</button>
+    <button type="button" class="ghost" id="btn-back" data-event="diagnosis_back" hidden>前の問題に戻る</button>
+  </section>
+
+  <!-- 結果画面 -->
+  <section id="screen-result" hidden>
+    <div class="card">
+      <h2>診断結果</h2>
+      <div class="score"><span id="result-correct"></span> / 10問正解（<span id="result-rate"></span>）</div>
+      <p class="note">※ 10問の簡易チェックの結果です。試験の合否や合格可能性を示すものではありません。</p>
+      <h3>分野別の正答</h3>
+      <div id="result-fields"></div>
+      <h3>得意分野</h3>
+      <p id="result-strong"></p>
+      <h3>苦手分野</h3>
+      <p id="result-weak"></p>
+      <h3>優先して復習すべき論点</h3>
+      <div id="result-priority"></div>
+    </div>
+
+    <div class="card" id="app-guide">
+      <h2>苦手分野の復習に</h2>
+      <p id="guide-text"></p>
+      <p>「こげの学び図解」の問題集アプリは日商簿記2級向けです。3級の基礎固めには、まず無料の基礎編（借方・貸方、5要素、仕訳の型を扱う100問）から始めるのがおすすめです。さらに進む場合は、全章セット（1,500円・税込・買い切り）で商業簿記・工業簿記の全章の教材と問題を利用できます。</p>
+      <a class="btn btn-ghost" href="index.html" data-event="app_intro_click" data-target="free_basic">基礎編100問を無料で解く</a>
+      <a class="btn btn-primary" href="sales-page.html" data-event="app_intro_click" data-target="sales_page">アプリ紹介・料金を見る（全章セット1,500円）</a>
+      <p class="note"><strong>重複購入にご注意ください。</strong>アプリ（全章セット）にはnote教材の内容がすべて含まれます。アプリを購入される方は、noteの有料記事を別途購入する必要はありません。</p>
+      <button type="button" class="ghost" id="btn-retry" data-event="diagnosis_retry">もう一度診断する</button>
+    </div>
+
+    <div class="card">
+      <h2>全問の解説</h2>
+      <div id="result-review"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>こげの学び図解</p>
+  <p><a href="index.html">問題集アプリ（基礎編無料）</a> ／ <a href="sales-page.html">アプリ紹介・料金</a> ／ <a href="tokushoho.html">特定商取引法に基づく表記</a></p>
+</footer>
+
+<script>
+"use strict";
+/*
+  計測フック（外部送信なし）:
+  - 各操作で CustomEvent "koge:diagnosis" を document に発火し、detail にイベント名等を入れる
+  - 同じ内容を window.kogeDiagnosisEvents 配列にも記録する（将来の計測導入時の接続口）
+  - ボタン・リンクには data-event 属性を付けている
+  イベント名: diagnosis_intro_view / diagnosis_start / diagnosis_answer /
+              diagnosis_next / diagnosis_back / diagnosis_complete /
+              diagnosis_result_view / app_intro_click / diagnosis_retry
+*/
+window.kogeDiagnosisEvents = window.kogeDiagnosisEvents || [];
+function track(eventName, detail) {
+  var payload = Object.assign({ event: eventName, at: new Date().toISOString() }, detail || {});
+  window.kogeDiagnosisEvents.push(payload);
+  document.dispatchEvent(new CustomEvent("koge:diagnosis", { detail: payload }));
+}
+
+var FIELDS = ["仕訳基礎", "商品売買", "現金預金", "債権債務", "決算整理"];
+
+/* オリジナル問題（過去問の丸写しではない）。answer は正解の選択肢番号（0始まり）。 */
+var QUESTIONS = [
+  {
+    field: "仕訳基礎", topic: "出資と資本金（資産の増加は借方、資本の増加は貸方）",
+    question: "現金500,000円を出資して開業した。正しい仕訳はどれですか。",
+    choices: [
+      "（借）資本金 500,000 ／（貸）現金 500,000",
+      "（借）現金 500,000 ／（貸）資本金 500,000",
+      "（借）現金 500,000 ／（貸）借入金 500,000",
+      "（借）現金 500,000 ／（貸）売上 500,000"
+    ],
+    answer: 1,
+    explanation: "現金という資産が増えるので借方に現金、元手である資本金（資本）が増えるので貸方に資本金です。借りたお金ではないので借入金にはならず、商品を売ったわけではないので売上にもなりません。"
+  },
+  {
+    field: "仕訳基礎", topic: "費用の発生（費用は借方、資産の減少は貸方）",
+    question: "店舗の当月分の家賃80,000円を現金で支払った。正しい仕訳はどれですか。",
+    choices: [
+      "（借）支払家賃 80,000 ／（貸）現金 80,000",
+      "（借）受取家賃 80,000 ／（貸）現金 80,000",
+      "（借）現金 80,000 ／（貸）支払家賃 80,000",
+      "（借）前払家賃 80,000 ／（貸）現金 80,000"
+    ],
+    answer: 0,
+    explanation: "当月分の家賃は費用の発生なので借方に支払家賃、現金という資産が減るので貸方に現金です。来月以降の分を先払いした場合に前払家賃（資産）になります。"
+  },
+  {
+    field: "商品売買", topic: "掛け仕入（三分法：仕入は借方、買掛金は貸方）",
+    question: "商品300,000円を掛けで仕入れた（三分法）。正しい仕訳はどれですか。",
+    choices: [
+      "（借）買掛金 300,000 ／（貸）仕入 300,000",
+      "（借）仕入 300,000 ／（貸）現金 300,000",
+      "（借）商品 300,000 ／（貸）買掛金 300,000",
+      "（借）仕入 300,000 ／（貸）買掛金 300,000"
+    ],
+    answer: 3,
+    explanation: "三分法では仕入れた商品は「仕入」（費用）で借方に記録し、後払いの代金は「買掛金」（負債）の増加として貸方に記録します。現金はまだ払っていないので現金は使いません。"
+  },
+  {
+    field: "商品売買", topic: "掛け売上（三分法：売掛金は借方、売上は貸方）",
+    question: "原価240,000円の商品を300,000円で掛け販売した（三分法）。販売時の正しい仕訳はどれですか。",
+    choices: [
+      "（借）売上 300,000 ／（貸）売掛金 300,000",
+      "（借）売掛金 300,000 ／（貸）売上 300,000",
+      "（借）売掛金 240,000 ／（貸）売上 240,000",
+      "（借）現金 300,000 ／（貸）売上 300,000"
+    ],
+    answer: 1,
+    explanation: "三分法の販売時は、販売価格300,000円で売掛金（資産の増加・借方）と売上（収益の発生・貸方）を記録します。原価240,000円は販売時には記録せず、決算で売上原価として計算します。"
+  },
+  {
+    field: "現金預金", topic: "当座預金への預入れ（資産同士の増減）",
+    question: "手元の現金200,000円を当座預金口座に預け入れた。正しい仕訳はどれですか。",
+    choices: [
+      "（借）現金 200,000 ／（貸）当座預金 200,000",
+      "（借）当座預金 200,000 ／（貸）普通預金 200,000",
+      "（借）当座預金 200,000 ／（貸）現金 200,000",
+      "（借）当座預金 200,000 ／（貸）売上 200,000"
+    ],
+    answer: 2,
+    explanation: "当座預金（資産）が増えるので借方、手元の現金（資産）が減るので貸方です。資産同士の移動なので、売上などの収益は発生しません。"
+  },
+  {
+    field: "現金預金", topic: "現金過不足（不足額を現金過不足の借方へ）",
+    question: "現金の帳簿残高は100,000円だが、実査したところ98,500円しかなかった。原因は不明で、決算前である。正しい仕訳はどれですか。",
+    choices: [
+      "（借）現金 1,500 ／（貸）現金過不足 1,500",
+      "（借）現金過不足 1,500 ／（貸）現金 1,500",
+      "（借）雑損 1,500 ／（貸）現金 1,500",
+      "（借）現金過不足 100,000 ／（貸）現金 100,000"
+    ],
+    answer: 1,
+    explanation: "不足額は100,000−98,500＝1,500円です。実際の現金に合わせて現金を1,500円減らし（貸方）、原因が分かるまでは現金過不足の借方に記録します。決算時まで原因不明なら雑損へ振り替えます。"
+  },
+  {
+    field: "債権債務", topic: "売掛金の回収（小切手を受け取り直ちに当座預入）",
+    question: "売掛金150,000円の回収として得意先振出の小切手を受け取り、直ちに当座預金口座に預け入れた。正しい仕訳はどれですか。",
+    choices: [
+      "（借）現金 150,000 ／（貸）売掛金 150,000",
+      "（借）受取手形 150,000 ／（貸）売掛金 150,000",
+      "（借）当座預金 150,000 ／（貸）売上 150,000",
+      "（借）当座預金 150,000 ／（貸）売掛金 150,000"
+    ],
+    answer: 3,
+    explanation: "小切手は現金に含まれますが、直ちに当座預金へ預け入れたので当座預金（資産）の増加として借方に記録します。売掛金（資産）が減るので貸方は売掛金です。すでに計上済みの売上をもう一度記録しません。"
+  },
+  {
+    field: "債権債務", topic: "買掛金の支払いと支払手形（負債同士の振替）",
+    question: "買掛金200,000円の支払いのため、約束手形を振り出して渡した。正しい仕訳はどれですか。",
+    choices: [
+      "（借）買掛金 200,000 ／（貸）支払手形 200,000",
+      "（借）支払手形 200,000 ／（貸）買掛金 200,000",
+      "（借）買掛金 200,000 ／（貸）受取手形 200,000",
+      "（借）仕入 200,000 ／（貸）支払手形 200,000"
+    ],
+    answer: 0,
+    explanation: "買掛金（負債）が減るので借方、手形で後日払う義務である支払手形（負債）が増えるので貸方です。商品の仕入はすでに記録済みなので、ここで仕入は記録しません。"
+  },
+  {
+    field: "決算整理", topic: "売上原価の計算（期首＋当期仕入−期末）",
+    question: "期首商品棚卸高100,000円、当期商品仕入高800,000円、期末商品棚卸高120,000円のとき、売上原価はいくらですか。",
+    choices: ["680,000円", "780,000円", "820,000円", "900,000円"],
+    answer: 1,
+    explanation: "売上原価＝期首商品棚卸高100,000＋当期商品仕入高800,000−期末商品棚卸高120,000＝780,000円です。期末に残った商品はまだ売れていないので差し引きます。"
+  },
+  {
+    field: "決算整理", topic: "減価償却・間接法（定額法の年額計算）",
+    question: "取得原価600,000円の備品を、耐用年数6年・残存価額0円・定額法・間接法で減価償却する。1年分の正しい仕訳はどれですか。",
+    choices: [
+      "（借）減価償却累計額 100,000 ／（貸）減価償却費 100,000",
+      "（借）減価償却費 100,000 ／（貸）備品 100,000",
+      "（借）減価償却費 100,000 ／（貸）減価償却累計額 100,000",
+      "（借）減価償却費 600,000 ／（貸）減価償却累計額 600,000"
+    ],
+    answer: 2,
+    explanation: "1年分は（600,000−0）÷6年＝100,000円です。費用である減価償却費を借方に、間接法では備品を直接減らさず減価償却累計額を貸方に記録します。"
+  }
+];
+
+/* 純粋な集計関数（検証用に window へ公開） */
+function scoreAnswers(answers) {
+  var perField = {};
+  FIELDS.forEach(function (f) { perField[f] = { correct: 0, total: 0 }; });
+  var correct = 0;
+  var missed = [];
+  QUESTIONS.forEach(function (q, i) {
+    perField[q.field].total += 1;
+    if (answers[i] === q.answer) {
+      correct += 1;
+      perField[q.field].correct += 1;
+    } else {
+      missed.push({ index: i, field: q.field, topic: q.topic });
+    }
+  });
+  var strong = FIELDS.filter(function (f) { return perField[f].correct === perField[f].total; });
+  var weak = FIELDS.filter(function (f) { return perField[f].correct <= perField[f].total / 2; });
+  /* 優先復習: 全滅した分野の論点を先に、次に半分の分野の論点 */
+  var priority = missed.slice().sort(function (a, b) {
+    return perField[a.field].correct - perField[b.field].correct || a.index - b.index;
+  });
+  return {
+    correct: correct,
+    total: QUESTIONS.length,
+    rate: Math.round(correct / QUESTIONS.length * 100),
+    perField: perField,
+    strong: strong,
+    weak: weak,
+    missed: missed,
+    priority: priority
+  };
+}
+
+var state = { current: 0, answers: new Array(QUESTIONS.length).fill(null) };
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+
+function show(id) {
+  ["screen-start", "screen-quiz", "screen-result"].forEach(function (s) {
+    document.getElementById(s).hidden = (s !== id);
+  });
+  window.scrollTo(0, 0);
+}
+
+function renderQuestion() {
+  var q = QUESTIONS[state.current];
+  document.getElementById("quiz-count").textContent = "第" + (state.current + 1) + "問 / 全" + QUESTIONS.length + "問";
+  document.getElementById("quiz-field").textContent = q.field;
+  document.getElementById("quiz-progress").style.width = (state.current / QUESTIONS.length * 100) + "%";
+  document.getElementById("quiz-question").textContent = q.question;
+  var box = document.getElementById("quiz-choices");
+  box.innerHTML = "";
+  q.choices.forEach(function (choice, i) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = ["ア", "イ", "ウ", "エ"][i] + "　" + choice;
+    b.setAttribute("data-event", "diagnosis_answer");
+    b.setAttribute("data-question", String(state.current + 1));
+    b.setAttribute("data-field", q.field);
+    if (state.answers[state.current] === i) b.classList.add("selected");
+    b.addEventListener("click", function () {
+      state.answers[state.current] = i;
+      track("diagnosis_answer", { question: state.current + 1, field: q.field, choice: i });
+      renderQuestion();
+    });
+    box.appendChild(b);
+  });
+  var next = document.getElementById("btn-next");
+  next.disabled = state.answers[state.current] === null;
+  next.textContent = state.current === QUESTIONS.length - 1 ? "結果を見る" : "次へ";
+  document.getElementById("btn-back").hidden = state.current === 0;
+}
+
+function guideText(result) {
+  if (result.weak.length === 0) {
+    return "今回の10問では、分野ごとの大きな偏りは見られませんでした。間違えた論点（あれば）を下の解説で確認し、基礎編で仕訳の型をさらに固めるのがおすすめです。";
+  }
+  var basicWeak = result.weak.filter(function (f) {
+    return ["仕訳基礎", "商品売買", "債権債務"].indexOf(f) !== -1;
+  });
+  var text = "苦手分野は「" + result.weak.join("」「") + "」でした。";
+  if (basicWeak.length > 0) {
+    text += "このあたりは、無料の基礎編（借方・貸方、5要素、仕訳の型、掛け仕入・売上・売掛金回収などの論点を含む100問）で集中的に復習できます。";
+  } else {
+    text += "まずは無料の基礎編100問で借方・貸方の型を確認してから、苦手分野の論点を下の解説で見直すのがおすすめです。";
+  }
+  return text;
+}
+
+function renderResult() {
+  var result = scoreAnswers(state.answers);
+  track("diagnosis_complete", { correct: result.correct, total: result.total, rate: result.rate, weak: result.weak.slice() });
+
+  document.getElementById("result-correct").textContent = result.correct;
+  document.getElementById("result-rate").textContent = "正答率" + result.rate + "%";
+
+  document.getElementById("result-fields").innerHTML = FIELDS.map(function (f) {
+    var s = result.perField[f];
+    var pct = s.total ? Math.round(s.correct / s.total * 100) : 0;
+    var cls = s.correct === s.total ? "strong" : (s.correct <= s.total / 2 ? "weak" : "");
+    return '<div class="field-row"><span>' + esc(f) + '</span>'
+      + '<span class="field-bar"><div class="' + cls + '" style="width:' + pct + '%"></div></span>'
+      + "<span>" + s.correct + " / " + s.total + "問</span></div>";
+  }).join("");
+
+  document.getElementById("result-strong").textContent = result.strong.length
+    ? result.strong.join("、") + "（全問正解）"
+    : "今回は全問正解の分野はありませんでした。下の優先復習論点から1つずつ固めていきましょう。";
+  document.getElementById("result-weak").textContent = result.weak.length
+    ? result.weak.join("、")
+    : "今回は正答率が半分以下の分野はありませんでした。";
+
+  document.getElementById("result-priority").innerHTML = result.priority.length
+    ? "<ul>" + result.priority.map(function (m) {
+        return "<li>【" + esc(m.field) + "】" + esc(m.topic) + "</li>";
+      }).join("") + "</ul>"
+    : "<p>間違えた問題はありませんでした。基礎編で応用問題に進んで、型を定着させましょう。</p>";
+
+  document.getElementById("guide-text").textContent = guideText(result);
+
+  document.getElementById("result-review").innerHTML = QUESTIONS.map(function (q, i) {
+    var ok = state.answers[i] === q.answer;
+    var labels = ["ア", "イ", "ウ", "エ"];
+    return '<div class="review-item">'
+      + '<div><span class="badge">' + esc(q.field) + "</span> "
+      + "<strong>第" + (i + 1) + "問</strong> "
+      + (ok ? '<span class="mark-ok">正解</span>' : '<span class="mark-ng">不正解</span>') + "</div>"
+      + "<p>" + esc(q.question) + "</p>"
+      + "<p>あなたの回答：" + (state.answers[i] === null ? "未回答" : labels[state.answers[i]] + "　" + esc(q.choices[state.answers[i]])) + "<br>"
+      + "正解：" + labels[q.answer] + "　" + esc(q.choices[q.answer]) + "</p>"
+      + '<p class="expl">' + esc(q.explanation) + "</p></div>";
+  }).join("");
+
+  show("screen-result");
+  track("diagnosis_result_view", { correct: result.correct, rate: result.rate, weak: result.weak.slice(), strong: result.strong.slice() });
+}
+
+document.getElementById("btn-start").addEventListener("click", function () {
+  state = { current: 0, answers: new Array(QUESTIONS.length).fill(null) };
+  track("diagnosis_start", { total: QUESTIONS.length });
+  show("screen-quiz");
+  renderQuestion();
+});
+
+document.getElementById("btn-next").addEventListener("click", function () {
+  if (state.answers[state.current] === null) return;
+  track("diagnosis_next", { question: state.current + 1 });
+  if (state.current === QUESTIONS.length - 1) {
+    renderResult();
+  } else {
+    state.current += 1;
+    renderQuestion();
+  }
+});
+
+document.getElementById("btn-back").addEventListener("click", function () {
+  track("diagnosis_back", { question: state.current + 1 });
+  if (state.current > 0) {
+    state.current -= 1;
+    renderQuestion();
+  }
+});
+
+document.getElementById("btn-retry").addEventListener("click", function () {
+  track("diagnosis_retry", {});
+  state = { current: 0, answers: new Array(QUESTIONS.length).fill(null) };
+  show("screen-start");
+});
+
+document.querySelectorAll("[data-event='app_intro_click']").forEach(function (a) {
+  a.addEventListener("click", function () {
+    track("app_intro_click", { target: a.getAttribute("data-target"), href: a.getAttribute("href") });
+  });
+});
+
+track("diagnosis_intro_view", {});
+
+/* 検証・将来の連携用に公開（外部送信はしない） */
+window.KogeDiagnosis = { QUESTIONS: QUESTIONS, FIELDS: FIELDS, scoreAnswers: scoreAnswers };
+</script>
+</body>
+</html>
