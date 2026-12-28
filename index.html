@@ -63,11 +63,11 @@ button.primary:disabled{background:#a5b4fc;cursor:default}
 .qstatus.ng{background:#fee2e2;color:var(--ng)}
 @media(max-width:480px){.builder{gap:6px}.side{padding:8px 6px}.slot{font-size:15px;padding:10px 4px}.chip{padding:10px 13px}}
 </style></head><body>
-<header><h1>こげの学び図解 簿記2級問題集</h1>
+<header><h1>こげの学び図解 簿記2級問題集アプリ</h1>
 <p>基礎編の教材と100問は無料。各章とも「教材」「問題」タブで切り替えて、解説と演習を行き来できます。仕訳は科目と金額をタップして組み立てます。商業・工業の全章教材＋問題は有料パック（全章セット1,500円・税込・買い切り）。現在1,090問収録、5,000問目標で追加中。</p></header>
 <main id="app"></main>
 <footer>
-<a href="sales-page.html">販売ページ</a> ／ <a href="tokushoho.html">特定商取引法に基づく表記</a> ／
+<a href="sales-page.html">販売ページ</a> ／ <a href="diagnosis.html">無料実力診断（3級・2級）</a> ／ <a href="tokushoho.html">特定商取引法に基づく表記</a> ／
 <a href="https://note.com/koge_manabi" target="_blank" rel="noopener">note</a> ／
 <a href="https://www.youtube.com/channel/UCD0-5NC5da5bxJit6p1VXHg" target="_blank" rel="noopener">YouTube</a>
 </footer>
@@ -136,6 +136,7 @@ function unlockCard(){
     + '<input type="text" id="access-code" placeholder="KOGE-0000-XXXXXX-XXXXXX" autocomplete="off">'
     + '<button class="primary" onclick="unlockWithCode(document.getElementById(\'access-code\').value)">有料パックを解放する</button>'
     + '<div class="meta" id="unlock-status"></div>'
+    + '<div class="meta">アプリにはnote教材の内容はすべて含まれていますので、重複購入にご注意ください。</div>'
     + '<a href="sales-page.html"><button>まだ購入していない方は販売ページへ</button></a></div>';
 }
 function showChapters(){
@@ -542,7 +543,7 @@ function showResult(){
   document.getElementById("app").innerHTML = '<div class="card">'
     + '<h2>おつかれさまでした</h2>'
     + '<p class="expl">回答済み ' + s.done + '/' + s.total + '問、正解 ' + s.correct + '問です。もう一度開くと、未回答と間違えた問題から出題します。</p>'
-    + (unlocked ? "" : '<p class="expl">商業簿記・工業簿記の問題は有料パック（全章セット1,500円）で解けます。</p><a href="sales-page.html"><button class="primary">販売ページを見る</button></a>')
+    + (unlocked ? "" : '<p class="expl">商業簿記・工業簿記の問題は有料パック（全章セット1,500円・税込・買い切り）で解けます。アプリにはnote教材の内容はすべて含まれていますので、重複購入にご注意ください。</p><a href="sales-page.html"><button class="primary">販売ページを見る</button></a>')
     + '<button onclick="showChapter(\'' + currentChapter + '\',\'questions\')">問題一覧に戻る</button>'
     + '<button onclick="showChapter(\'' + currentChapter + '\',\'lesson\')">教材タブで復習する</button>'
     + '<button onclick="showChapters()">章一覧に戻る</button></div>';
