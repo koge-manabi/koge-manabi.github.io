@@ -4,9 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>簿記3級 無料実力診断（10問）｜こげの学び図解</title>
-<meta name="description" content="簿記3級の基礎を10問でチェック。仕訳基礎・商品売買・現金預金・債権債務・決算整理の分野別に、正答数・得意分野・苦手分野・優先復習論点を表示します。">
+<meta name="description" content="簿記3級・2級の無料実力診断。各10問で分野別に正答数・苦手分野・優先復習論点を表示します。">
 <style>
-  /* 既存アプリ public/index.html のデザインに合わせる */
   :root{--indigo:#3730a3;--bg:#f7f7fa;--card:#fff;--text:#1f2430;--muted:#6b7280;--ok:#15803d;--ng:#b91c1c;--line:#e5e7eb}
   *{box-sizing:border-box}
   body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
@@ -16,10 +15,13 @@
   header h1{margin:0;font-size:20px;line-height:1.4}
   header p{margin:2px 0 0;font-size:13px;opacity:.92}
   main{max-width:760px;margin:0 auto;padding:16px}
+  .tabs{display:flex;gap:8px;margin-bottom:12px}
+  .tabs button{flex:1;margin-bottom:0;min-height:52px;text-align:center;font-weight:700;font-size:17px;border:2px solid var(--indigo);color:var(--indigo);background:#fff}
+  .tabs button[aria-selected="true"]{background:var(--indigo);color:#fff}
   .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
   .badge{display:inline-block;font-size:12px;padding:2px 10px;border-radius:999px;background:#eef2ff;color:var(--indigo);white-space:nowrap}
   .badge.free{background:#dcfce7;color:var(--ok)}
-  button{font-size:16px;padding:12px 16px;border-radius:10px;border:1px solid #d1d5db;background:#fff;cursor:pointer;width:100%;text-align:left;margin-bottom:8px;line-height:1.6;color:var(--text);font-family:inherit}
+  button{font-size:16px;padding:12px 16px;border-radius:10px;border:1px solid #d1d5db;background:#fff;cursor:pointer;width:100%;text-align:left;margin-bottom:8px;line-height:1.6;color:var(--text);font-family:inherit;min-height:48px}
   button:hover{border-color:var(--indigo)}
   button.selected{border:2px solid var(--indigo);background:#eef2ff}
   button.primary{background:var(--indigo);color:#fff;text-align:center;border:none;font-weight:700}
@@ -37,10 +39,14 @@
   ul{padding-left:1.4em;margin:6px 0 12px}
   .score{font-size:34px;font-weight:700;color:var(--indigo);line-height:1.3}
   .field-row{display:grid;grid-template-columns:110px 1fr 64px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+  .field-row.wide{grid-template-columns:130px 1fr 110px}
   .field-bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden}
   .field-bar>div{height:100%;background:var(--indigo)}
   .field-bar>div.weak{background:var(--ng)}
+  .field-bar>div.mid{background:#d97706}
   .field-bar>div.strong{background:var(--ok)}
+  .judge{font-weight:700;font-size:13px}
+  .judge-strong{color:var(--ok)} .judge-mid{color:#d97706} .judge-weak{color:var(--ng)}
   .review-item{border-top:1px solid var(--line);padding:12px 0}
   .review-item:first-of-type{border-top:none}
   .mark-ok{color:var(--ok);font-weight:700}
@@ -50,7 +56,7 @@
   footer{max-width:760px;margin:0 auto;padding:8px 16px 32px;font-size:13px;color:var(--muted)}
   footer a{color:var(--muted)}
   [hidden]{display:none !important}
-  @media (max-width:600px){ .field-row{grid-template-columns:92px 1fr 56px} }
+  @media (max-width:600px){ .field-row{grid-template-columns:92px 1fr 56px} .field-row.wide{grid-template-columns:104px 1fr 92px} }
 </style>
 </head>
 <body>
@@ -58,61 +64,82 @@
   <div class="inner">
     <img src="koge-profile.png" alt="こげ">
     <div>
-      <h1>簿記3級 無料実力診断</h1>
-      <p>こげの学び図解｜全10問・分野別に苦手が見えます</p>
+      <h1 id="page-title">簿記3級 無料実力診断</h1>
+      <p id="page-subtitle">こげの学び図解｜全10問・分野別に苦手が見えます</p>
     </div>
   </div>
 </header>
 
 <main>
+  <div class="tabs" role="tablist" aria-label="級の選択">
+    <button type="button" role="tab" id="tab-3kyu" data-level="3kyu" aria-selected="true">簿記3級</button>
+    <button type="button" role="tab" id="tab-2kyu" data-level="2kyu" aria-selected="false">簿記2級</button>
+  </div>
+
   <!-- 開始画面 -->
   <section id="screen-start" class="card" data-event="diagnosis_intro_view">
-    <span class="badge free">無料</span> <span class="badge">全10問</span> <span class="badge">4択</span>
+    <span id="start-badges"></span>
     <h2>いまの実力を、10問でチェック</h2>
-    <p>仕訳基礎・商品売買・現金預金・債権債務・決算整理の5分野から2問ずつ出題します。最後に正答数・正答率・得意分野・苦手分野・優先して復習すべき論点を表示します。</p>
-    <div class="scene">解き方：選択肢を1つ選んで「次へ」を押してください。途中で正解は表示されません。最後に全問の解説を確認できます。</div>
-    <p class="note">※ この診断は10問だけの簡易チェックです。試験の合否を判定するものではありません。</p>
+    <p id="start-desc"></p>
+    <div class="scene" id="start-howto"></div>
+    <p class="note" id="start-note"></p>
     <button type="button" class="primary" id="btn-start" data-event="diagnosis_start">診断をはじめる</button>
   </section>
 
   <!-- 出題画面 -->
   <section id="screen-quiz" class="card" hidden>
-    <div class="meta"><span id="quiz-count"></span>　<span class="badge" id="quiz-field"></span></div>
+    <div class="meta"><span id="quiz-count"></span>　<span class="badge" id="quiz-field"></span>　<span id="quiz-answered"></span></div>
     <div class="progress" aria-hidden="true"><div id="quiz-progress" style="width:0%"></div></div>
     <h2 id="quiz-question" style="font-size:18px"></h2>
     <div id="quiz-choices" role="group" aria-label="選択肢"></div>
-    <button type="button" class="primary" id="btn-next" data-event="diagnosis_next" disabled>次へ</button>
+    <button type="button" class="primary" id="btn-next" data-event="diagnosis_next">次へ</button>
     <button type="button" class="ghost" id="btn-back" data-event="diagnosis_back" hidden>前の問題に戻る</button>
+  </section>
+
+  <!-- 未回答確認画面（2級） -->
+  <section id="screen-confirm" class="card" hidden>
+    <h2>未回答の問題があります</h2>
+    <p id="confirm-text"></p>
+    <p class="note">未回答の問題は不正解として採点されます。</p>
+    <button type="button" class="primary" id="btn-score-anyway" data-event="diagnosis_score_anyway">このまま採点する</button>
+    <button type="button" class="ghost" id="btn-return-unanswered" data-event="diagnosis_return_unanswered">未回答の問題に戻る</button>
   </section>
 
   <!-- 結果画面 -->
   <section id="screen-result" hidden>
     <div class="card">
       <h2>診断結果</h2>
-      <div class="score"><span id="result-correct"></span> / 10問正解（<span id="result-rate"></span>）</div>
-      <p class="note">※ 10問の簡易チェックの結果です。試験の合否や合格可能性を示すものではありません。</p>
-      <h3>分野別の正答</h3>
+      <div id="result-score-area"></div>
+      <p class="note" id="result-note"></p>
+      <h3 id="result-fields-heading">分野別の正答</h3>
       <div id="result-fields"></div>
-      <h3>得意分野</h3>
-      <p id="result-strong"></p>
-      <h3>苦手分野</h3>
-      <p id="result-weak"></p>
-      <h3>優先して復習すべき論点</h3>
-      <div id="result-priority"></div>
+      <div id="result-detail"></div>
     </div>
 
-    <div class="card" id="app-guide">
+    <div class="card" id="guide-3kyu">
       <h2>苦手分野の復習に</h2>
-      <p id="guide-text"></p>
+      <p id="guide-text-3kyu"></p>
       <p>「こげの学び図解」の問題集アプリは日商簿記2級向けです。3級の基礎固めには、まず無料の基礎編（借方・貸方、5要素、仕訳の型を扱う100問）から始めるのがおすすめです。さらに進む場合は、全章セット（1,500円・税込・買い切り）で商業簿記・工業簿記の全章の教材と問題を利用できます。</p>
       <a class="btn btn-ghost" href="index.html" data-event="app_intro_click" data-target="free_basic">基礎編100問を無料で解く</a>
       <a class="btn btn-primary" href="sales-page.html" data-event="app_intro_click" data-target="sales_page">アプリ紹介・料金を見る（全章セット1,500円）</a>
       <p class="note"><strong>重複購入にご注意ください。</strong>アプリ（全章セット）にはnote教材の内容がすべて含まれます。アプリを購入される方は、noteの有料記事を別途購入する必要はありません。</p>
+    </div>
+
+    <div class="card" id="guide-2kyu" hidden>
+      <h2>苦手分野の復習に</h2>
+      <p id="guide-text-2kyu"></p>
+      <p><strong>こげの学び図解 簿記2級問題集アプリ</strong>は、商業簿記・工業簿記の教材と問題を収録した問題集です。全章セットは1,500円（税込・買い切り）で、無料100問を含む全1,090問を利用できます。まずは無料の基礎編から試すこともできます。</p>
+      <a class="btn btn-ghost" href="https://koge-manabi.github.io/" data-event="free_app_click" data-target="free_app">無料アプリ（基礎編100問）を開く</a>
+      <a class="btn btn-primary" href="https://koge-manabi.github.io/sales-page.html" data-event="sales_page_click" data-target="sales_page">販売ページを見る（全章セット1,500円・税込・買い切り）</a>
+      <p class="note"><strong>重複購入にご注意ください。</strong>アプリにはnote教材の内容がすべて含まれていますので、重複購入にご注意ください。</p>
+    </div>
+
+    <div class="card">
       <button type="button" class="ghost" id="btn-retry" data-event="diagnosis_retry">もう一度診断する</button>
     </div>
 
     <div class="card">
-      <h2>全問の解説</h2>
+      <h2 id="review-heading">全問の解説</h2>
       <div id="result-review"></div>
     </div>
   </section>
@@ -126,25 +153,23 @@
 <script>
 "use strict";
 /*
-  計測フック（外部送信なし）:
-  - 各操作で CustomEvent "koge:diagnosis" を document に発火し、detail にイベント名等を入れる
-  - 同じ内容を window.kogeDiagnosisEvents 配列にも記録する（将来の計測導入時の接続口）
-  - ボタン・リンクには data-event 属性を付けている
-  イベント名: diagnosis_intro_view / diagnosis_start / diagnosis_answer /
-              diagnosis_next / diagnosis_back / diagnosis_complete /
-              diagnosis_result_view / app_intro_click / diagnosis_retry
+  簿記無料実力診断 統合ページ（3級・2級タブ切替）
+  - デフォルトは3級。?level=2kyu で2級タブを開く
+  - 各級の回答状態・画面は独立して保持（タブ切替で消えない）
+  - 計測フック（外部送信なし）: CustomEvent "koge:diagnosis" +
+    window.kogeDiagnosisEvents 配列。ペイロードに level:"3kyu"/"2kyu" を付与
 */
 window.kogeDiagnosisEvents = window.kogeDiagnosisEvents || [];
+var currentLevel = "3kyu";
 function track(eventName, detail) {
-  var payload = Object.assign({ event: eventName, at: new Date().toISOString() }, detail || {});
+  var payload = Object.assign({ event: eventName, level: currentLevel, at: new Date().toISOString() }, detail || {});
   window.kogeDiagnosisEvents.push(payload);
   document.dispatchEvent(new CustomEvent("koge:diagnosis", { detail: payload }));
 }
 
-var FIELDS = ["仕訳基礎", "商品売買", "現金預金", "債権債務", "決算整理"];
-
-/* オリジナル問題（過去問の丸写しではない）。answer は正解の選択肢番号（0始まり）。 */
-var QUESTIONS = [
+/* ===== 3級データ（現行 diagnosis.html のまま変更しない） ===== */
+var FIELDS_3KYU = ["仕訳基礎", "商品売買", "現金預金", "債権債務", "決算整理"];
+var QUESTIONS_3KYU = [
   {
     field: "仕訳基礎", topic: "出資と資本金（資産の増加は借方、資本の増加は貸方）",
     question: "現金500,000円を出資して開業した。正しい仕訳はどれですか。",
@@ -262,40 +287,77 @@ var QUESTIONS = [
   }
 ];
 
-/* 純粋な集計関数（検証用に window へ公開） */
-function scoreAnswers(answers) {
-  var perField = {};
-  FIELDS.forEach(function (f) { perField[f] = { correct: 0, total: 0 }; });
-  var correct = 0;
-  var missed = [];
-  QUESTIONS.forEach(function (q, i) {
-    perField[q.field].total += 1;
-    if (answers[i] === q.answer) {
-      correct += 1;
-      perField[q.field].correct += 1;
-    } else {
-      missed.push({ index: i, field: q.field, topic: q.topic });
-    }
-  });
-  var strong = FIELDS.filter(function (f) { return perField[f].correct === perField[f].total; });
-  var weak = FIELDS.filter(function (f) { return perField[f].correct <= perField[f].total / 2; });
-  /* 優先復習: 全滅した分野の論点を先に、次に半分の分野の論点 */
-  var priority = missed.slice().sort(function (a, b) {
-    return perField[a.field].correct - perField[b.field].correct || a.index - b.index;
-  });
-  return {
-    correct: correct,
-    total: QUESTIONS.length,
-    rate: Math.round(correct / QUESTIONS.length * 100),
-    perField: perField,
-    strong: strong,
-    weak: weak,
-    missed: missed,
-    priority: priority
-  };
-}
+/* ===== 2級データ（Copilot確定版10問・変更しない） ===== */
+var FIELDS_2KYU = ["有価証券", "固定資産", "連結会計", "工業簿記の基礎", "原価管理・利益計画"];
+var QUESTIONS_2KYU = [
+  { field: "有価証券", topic: "有価証券の取得原価", question: "売買目的で株式100株を1株2,000円で購入し、購入手数料5,000円とともに普通預金から支払った。売買目的有価証券の取得原価はいくらか。",
+    choices: ["195,000円", "200,000円", "205,000円", "210,000円"], answer: 2,
+    explanation: "取得原価には購入手数料を含めます。100株 × 2,000円 ＋ 5,000円＝205,000円" },
+  { field: "有価証券", topic: "時価評価と評価損益", question: "売買目的有価証券の帳簿価額が300,000円、決算日の時価が280,000円だった。決算整理で計上する損益はどれか。",
+    choices: ["有価証券評価益20,000円", "有価証券評価損20,000円", "有価証券売却損20,000円", "損益は計上しない"], answer: 1,
+    explanation: "売買目的有価証券は、決算時に時価評価します。300,000円 − 280,000円＝20,000円。帳簿価額より時価が低いため、有価証券評価損20,000円を計上します。" },
+  { field: "固定資産", topic: "定額法の計算", question: "取得原価1,200,000円、残存価額0円、耐用年数5年の備品について、定額法で減価償却を行う。期首に取得し、1年間使用した場合の減価償却費はいくらか。",
+    choices: ["120,000円", "200,000円", "240,000円", "300,000円"], answer: 2,
+    explanation: "定額法による減価償却費は、（取得原価 − 残存価額）÷ 耐用年数＝1,200,000円 ÷ 5年＝240,000円" },
+  { field: "固定資産", topic: "帳簿価額と売却損益", question: "取得原価800,000円、減価償却累計額500,000円の備品を250,000円で売却した。売却時の損益はいくらか。なお、売却時までの減価償却費は計上済みとする。",
+    choices: ["固定資産売却益50,000円", "固定資産売却損50,000円", "固定資産売却益250,000円", "固定資産売却損250,000円"], answer: 1,
+    explanation: "売却時の帳簿価額は、800,000円 − 500,000円＝300,000円。売却価額250,000円との差額は、250,000円 − 300,000円＝−50,000円。したがって固定資産売却損50,000円です。" },
+  { field: "連結会計", topic: "のれんの基本計算", question: "P社はS社の発行済株式の100%を500,000円で取得した。取得日時点におけるS社の識別可能な純資産の時価は450,000円だった。他に調整事項がない場合、取得時に発生するのれんはいくらか。",
+    choices: ["0円", "50,000円", "450,000円", "500,000円"], answer: 1,
+    explanation: "のれんは、取得原価が取得した純資産の時価を上回る場合に発生します。500,000円 − 450,000円＝50,000円" },
+  { field: "連結会計", topic: "連結会社間の債権・債務の相殺消去", question: "P社は100%子会社のS社に商品300,000円を掛けで販売した。決算日時点で、この取引に係る売掛金・買掛金は全額残っている。連結財務諸表の作成時、売掛金と買掛金について必要な処理はどれか。",
+    choices: ["両方ともそのまま計上する", "売掛金だけを消去する", "買掛金だけを消去する", "売掛金と買掛金を相殺消去する"], answer: 3,
+    explanation: "連結グループ内の債権・債務は、連結財務諸表の作成時に相殺消去します。したがって、売掛金300,000円と買掛金300,000円を相殺消去します。" },
+  { field: "工業簿記の基礎", topic: "材料消費額の計算", question: "材料の実際消費量が500kg、実際消費価格が1kg当たり400円だった。実際材料消費額はいくらか。",
+    choices: ["100,000円", "150,000円", "200,000円", "250,000円"], answer: 2,
+    explanation: "実際材料消費額は、実際消費量 × 実際消費価格＝500kg × 400円＝200,000円" },
+  { field: "工業簿記の基礎", topic: "個別原価計算の基本", question: "製造指図書No.101について、次の原価が発生した。・直接材料費：100,000円・直接労務費：80,000円・直接経費：20,000円・製造間接費配賦額：60,000円。製造指図書No.101の製造原価はいくらか。",
+    choices: ["180,000円", "200,000円", "240,000円", "260,000円"], answer: 3,
+    explanation: "製造原価は直接費と製造間接費の合計です。100,000円 ＋ 80,000円 ＋ 20,000円 ＋ 60,000円＝260,000円" },
+  { field: "原価管理・利益計画", topic: "標準原価の計算", question: "製品1個当たりの標準直接材料費は、標準消費量2kg、標準価格500円/kgで設定されている。当月の実際生産量は100個だった。当月の生産量に対する直接材料費の標準原価はいくらか。",
+    choices: ["50,000円", "100,000円", "150,000円", "200,000円"], answer: 1,
+    explanation: "製品1個当たりの標準直接材料費は、2kg × 500円＝1,000円。したがって、1,000円 × 100個＝100,000円" },
+  { field: "原価管理・利益計画", topic: "損益分岐点販売数量", question: "ある製品の販売単価は5,000円、単位当たり変動費は3,000円、固定費は400,000円である。損益分岐点販売数量はいくつか。",
+    choices: ["100個", "150個", "200個", "250個"], answer: 2,
+    explanation: "単位当たり限界利益は、5,000円 − 3,000円＝2,000円。損益分岐点販売数量は、400,000円 ÷ 2,000円＝200個" }
+];
 
-var state = { current: 0, answers: new Array(QUESTIONS.length).fill(null) };
+var LEVELS = {
+  "3kyu": {
+    label: "簿記3級", fields: FIELDS_3KYU, questions: QUESTIONS_3KYU,
+    title: "簿記3級 無料実力診断",
+    docTitle: "簿記3級 無料実力診断（10問）｜こげの学び図解",
+    subtitle: "こげの学び図解｜全10問・分野別に苦手が見えます",
+    badges: '<span class="badge free">無料</span> <span class="badge">全10問</span> <span class="badge">4択</span>',
+    desc: "仕訳基礎・商品売買・現金預金・債権債務・決算整理の5分野から2問ずつ出題します。最後に正答数・正答率・得意分野・苦手分野・優先して復習すべき論点を表示します。",
+    howto: "解き方：選択肢を1つ選んで「次へ」を押してください。途中で正解は表示されません。最後に全問の解説を確認できます。",
+    startNote: "※ この診断は10問だけの簡易チェックです。試験の合否を判定するものではありません。",
+    resultNote: "※ 10問の簡易チェックの結果です。試験の合否や合格可能性を示すものではありません。",
+    fieldsHeading: "分野別の正答", reviewHeading: "全問の解説",
+    requireAnswer: true, confirmUnanswered: false, pointsPerQuestion: null
+  },
+  "2kyu": {
+    label: "簿記2級", fields: FIELDS_2KYU, questions: QUESTIONS_2KYU,
+    title: "日商簿記2級 無料実力診断",
+    docTitle: "日商簿記2級 無料実力診断（10問）｜こげの学び図解",
+    subtitle: "こげの学び図解｜全10問・約7分・分野別に苦手が見えます",
+    badges: '<span class="badge free">無料</span> <span class="badge">全10問</span> <span class="badge">4択</span> <span class="badge">各10点・100点満点</span>',
+    desc: "有価証券・固定資産・連結会計・工業簿記の基礎・原価管理／利益計画の5分野から2問ずつ出題します。最後に総合得点・正答率・分野別の正答状況・優先して復習すべき分野と、全10問の解説を表示します。",
+    howto: "解き方：選択肢を1つ選んで「次へ」を押してください。前の問題に戻って回答を変更することもできます。途中で正解は表示されません。",
+    startNote: "※ この診断は10問だけの簡易チェックです。少数の問題から試験の合否や合格可能性を判定するものではありません。",
+    resultNote: "※ 10問の簡易チェックの結果です。少数の問題から試験の合否や合格可能性を示すものではありません。",
+    fieldsHeading: "分野別の正答状況", reviewHeading: "全問の正解と解説",
+    requireAnswer: false, confirmUnanswered: true, pointsPerQuestion: 10
+  }
+};
+
+/* 級ごとの状態（タブ切替で保持） */
+function freshState(level) {
+  return { screen: "screen-start", current: 0, answers: new Array(LEVELS[level].questions.length).fill(null) };
+}
+var states = { "3kyu": freshState("3kyu"), "2kyu": freshState("2kyu") };
+function cfg() { return LEVELS[currentLevel]; }
+function state() { return states[currentLevel]; }
 
 function esc(s) {
   return String(s).replace(/[&<>"']/g, function (c) {
@@ -303,18 +365,67 @@ function esc(s) {
   });
 }
 
+/* 採点（各級の従来ロジックを維持） */
+function scoreAnswers(level, answers) {
+  var c = LEVELS[level], fields = c.fields, questions = c.questions;
+  var perField = {};
+  fields.forEach(function (f) { perField[f] = { correct: 0, total: 0 }; });
+  var correct = 0, missed = [];
+  questions.forEach(function (q, i) {
+    perField[q.field].total += 1;
+    if (answers[i] === q.answer) { correct += 1; perField[q.field].correct += 1; }
+    else missed.push({ index: i, field: q.field, topic: q.topic, unanswered: answers[i] === null || answers[i] === undefined });
+  });
+  var strong = fields.filter(function (f) { return perField[f].correct === perField[f].total; });
+  var weak = fields.filter(function (f) { return perField[f].correct <= perField[f].total / 2; });
+  var priority = missed.slice().sort(function (a, b) {
+    return perField[a.field].correct - perField[b.field].correct || a.index - b.index;
+  });
+  var priorityFields = fields.filter(function (f) { return perField[f].correct === 0; });
+  var reviewFields = fields.filter(function (f) { return perField[f].correct > 0 && perField[f].correct < perField[f].total; });
+  return {
+    correct: correct, total: questions.length,
+    score: c.pointsPerQuestion ? correct * c.pointsPerQuestion : null,
+    maxScore: c.pointsPerQuestion ? questions.length * c.pointsPerQuestion : null,
+    rate: Math.round(correct / questions.length * 100),
+    perField: perField, strong: strong, weak: weak, missed: missed, priority: priority,
+    priorityFields: priorityFields, reviewFields: reviewFields, strongFields: strong
+  };
+}
+function fieldJudgement(correct, total) {
+  if (correct === total) return { label: "今回の問題は両方正解", cls: "strong" };
+  if (correct === 0) return { label: "優先復習", cls: "weak" };
+  return { label: "要復習", cls: "mid" };
+}
+
 function show(id) {
-  ["screen-start", "screen-quiz", "screen-result"].forEach(function (s) {
+  state().screen = id;
+  ["screen-start", "screen-quiz", "screen-confirm", "screen-result"].forEach(function (s) {
     document.getElementById(s).hidden = (s !== id);
   });
   window.scrollTo(0, 0);
 }
 
+function renderStart() {
+  var c = cfg();
+  document.getElementById("start-badges").innerHTML = c.badges;
+  document.getElementById("start-desc").textContent = c.desc;
+  document.getElementById("start-howto").textContent = c.howto;
+  document.getElementById("start-note").textContent = c.startNote;
+}
+
+function answeredCount() {
+  return state().answers.filter(function (a) { return a !== null; }).length;
+}
+
 function renderQuestion() {
-  var q = QUESTIONS[state.current];
-  document.getElementById("quiz-count").textContent = "第" + (state.current + 1) + "問 / 全" + QUESTIONS.length + "問";
+  var c = cfg(), st = state(), q = c.questions[st.current];
+  document.getElementById("quiz-count").textContent = "第" + (st.current + 1) + "問 / 全" + c.questions.length + "問";
   document.getElementById("quiz-field").textContent = q.field;
-  document.getElementById("quiz-progress").style.width = (state.current / QUESTIONS.length * 100) + "%";
+  document.getElementById("quiz-answered").textContent =
+    currentLevel === "2kyu" ? "回答済み " + answeredCount() + " / " + c.questions.length + "問" : "";
+  document.getElementById("quiz-progress").style.width =
+    ((currentLevel === "2kyu" ? answeredCount() : st.current) / c.questions.length * 100) + "%";
   document.getElementById("quiz-question").textContent = q.question;
   var box = document.getElementById("quiz-choices");
   box.innerHTML = "";
@@ -323,23 +434,42 @@ function renderQuestion() {
     b.type = "button";
     b.textContent = ["ア", "イ", "ウ", "エ"][i] + "　" + choice;
     b.setAttribute("data-event", "diagnosis_answer");
-    b.setAttribute("data-question", String(state.current + 1));
+    b.setAttribute("data-question", String(st.current + 1));
     b.setAttribute("data-field", q.field);
-    if (state.answers[state.current] === i) b.classList.add("selected");
+    if (st.answers[st.current] === i) b.classList.add("selected");
     b.addEventListener("click", function () {
-      state.answers[state.current] = i;
-      track("diagnosis_answer", { question: state.current + 1, field: q.field, choice: i });
+      st.answers[st.current] = i;
+      track("diagnosis_answer", { question: st.current + 1, field: q.field, choice: i });
       renderQuestion();
     });
     box.appendChild(b);
   });
   var next = document.getElementById("btn-next");
-  next.disabled = state.answers[state.current] === null;
-  next.textContent = state.current === QUESTIONS.length - 1 ? "結果を見る" : "次へ";
-  document.getElementById("btn-back").hidden = state.current === 0;
+  next.disabled = c.requireAnswer && st.answers[st.current] === null;
+  next.textContent = st.current === c.questions.length - 1
+    ? (currentLevel === "2kyu" ? "採点する" : "結果を見る") : "次へ";
+  document.getElementById("btn-back").hidden = st.current === 0;
 }
 
-function guideText(result) {
+function unansweredIndexes() {
+  var list = [];
+  state().answers.forEach(function (a, i) { if (a === null) list.push(i); });
+  return list;
+}
+
+function tryScore() {
+  var unanswered = unansweredIndexes();
+  if (cfg().confirmUnanswered && unanswered.length > 0) {
+    track("diagnosis_unanswered_confirm", { unanswered: unanswered.map(function (i) { return i + 1; }) });
+    document.getElementById("confirm-text").textContent =
+      "第" + unanswered.map(function (i) { return i + 1; }).join("問、第") + "問が未回答です。このまま採点しますか？";
+    show("screen-confirm");
+    return;
+  }
+  renderResult();
+}
+
+function guideText3(result) {
   if (result.weak.length === 0) {
     return "今回の10問では、分野ごとの大きな偏りは見られませんでした。間違えた論点（あれば）を下の解説で確認し、基礎編で仕訳の型をさらに固めるのがおすすめです。";
   }
@@ -354,97 +484,226 @@ function guideText(result) {
   }
   return text;
 }
+function guideText2(result) {
+  var weak = result.priorityFields.concat(result.reviewFields);
+  if (weak.length === 0) {
+    return "今回の10問では、5分野とも両方正解でした。解説で解き方を確認し、問題集アプリで演習量を増やして定着させるのがおすすめです。";
+  }
+  var text = "";
+  if (result.priorityFields.length) text += "優先復習分野は「" + result.priorityFields.join("」「") + "」です。";
+  if (result.reviewFields.length) text += "要復習分野は「" + result.reviewFields.join("」「") + "」です。";
+  text += "間違えた論点を下の解説で確認してから、問題集アプリの該当分野の問題で演習すると効率よく固められます。";
+  return text;
+}
 
-function renderResult() {
-  var result = scoreAnswers(state.answers);
-  track("diagnosis_complete", { correct: result.correct, total: result.total, rate: result.rate, weak: result.weak.slice() });
+function renderResult(silent) {
+  var c = cfg(), st = state();
+  var result = scoreAnswers(currentLevel, st.answers);
+  if (currentLevel === "2kyu") {
+    if (!silent) track("diagnosis_complete", { correct: result.correct, total: result.total, score: result.score, rate: result.rate, priorityFields: result.priorityFields.slice() });
+    document.getElementById("result-score-area").innerHTML =
+      '<div class="score">' + result.score + '点 / 100点</div>'
+      + "<p>" + result.correct + " / 10問正解（正答率" + result.rate + "%）</p>";
+  } else {
+    if (!silent) track("diagnosis_complete", { correct: result.correct, total: result.total, rate: result.rate, weak: result.weak.slice() });
+    document.getElementById("result-score-area").innerHTML =
+      '<div class="score">' + result.correct + " / 10問正解（正答率" + result.rate + "%）</div>";
+  }
+  document.getElementById("result-note").textContent = c.resultNote;
+  document.getElementById("result-fields-heading").textContent = c.fieldsHeading;
+  document.getElementById("review-heading").textContent = c.reviewHeading;
 
-  document.getElementById("result-correct").textContent = result.correct;
-  document.getElementById("result-rate").textContent = "正答率" + result.rate + "%";
-
-  document.getElementById("result-fields").innerHTML = FIELDS.map(function (f) {
+  document.getElementById("result-fields").innerHTML = c.fields.map(function (f) {
     var s = result.perField[f];
     var pct = s.total ? Math.round(s.correct / s.total * 100) : 0;
+    if (currentLevel === "2kyu") {
+      var j = fieldJudgement(s.correct, s.total);
+      return '<div class="field-row wide"><span>' + esc(f) + '</span>'
+        + '<span class="field-bar"><div class="' + j.cls + '" style="width:' + pct + '%"></div></span>'
+        + "<span>" + s.correct + " / " + s.total + '問<br><span class="judge judge-' + j.cls + '">' + esc(j.label) + "</span></span></div>";
+    }
     var cls = s.correct === s.total ? "strong" : (s.correct <= s.total / 2 ? "weak" : "");
     return '<div class="field-row"><span>' + esc(f) + '</span>'
       + '<span class="field-bar"><div class="' + cls + '" style="width:' + pct + '%"></div></span>'
       + "<span>" + s.correct + " / " + s.total + "問</span></div>";
   }).join("");
 
-  document.getElementById("result-strong").textContent = result.strong.length
-    ? result.strong.join("、") + "（全問正解）"
-    : "今回は全問正解の分野はありませんでした。下の優先復習論点から1つずつ固めていきましょう。";
-  document.getElementById("result-weak").textContent = result.weak.length
-    ? result.weak.join("、")
-    : "今回は正答率が半分以下の分野はありませんでした。";
+  if (currentLevel === "2kyu") {
+    var html = "<h3>優先復習分野</h3>";
+    var body = "";
+    if (result.priorityFields.length) body += "<p><strong>優先復習（0問正解）：</strong>" + esc(result.priorityFields.join("、")) + "</p>";
+    if (result.reviewFields.length) body += "<p><strong>要復習（1問正解）：</strong>" + esc(result.reviewFields.join("、")) + "</p>";
+    if (result.missed.length) {
+      body += "<ul>" + result.missed.map(function (m) {
+        return "<li>【" + esc(m.field) + "】" + esc(m.topic) + (m.unanswered ? "（未回答）" : "") + "</li>";
+      }).join("") + "</ul>";
+    }
+    if (!body) body = "<p>間違えた問題はありませんでした。問題集アプリで演習を進めて、実力をさらに固めましょう。</p>";
+    document.getElementById("result-detail").innerHTML = html + body;
+    document.getElementById("guide-text-2kyu").textContent = guideText2(result);
+  } else {
+    var strongText = result.strong.length
+      ? result.strong.join("、") + "（全問正解）"
+      : "今回は全問正解の分野はありませんでした。下の優先復習論点から1つずつ固めていきましょう。";
+    var weakText = result.weak.length
+      ? result.weak.join("、")
+      : "今回は正答率が半分以下の分野はありませんでした。";
+    var priorityHtml = result.priority.length
+      ? "<ul>" + result.priority.map(function (m) {
+          return "<li>【" + esc(m.field) + "】" + esc(m.topic) + "</li>";
+        }).join("") + "</ul>"
+      : "<p>間違えた問題はありませんでした。基礎編で応用問題に進んで、型を定着させましょう。</p>";
+    document.getElementById("result-detail").innerHTML =
+      "<h3>得意分野</h3><p>" + esc(strongText) + "</p>"
+      + "<h3>苦手分野</h3><p>" + esc(weakText) + "</p>"
+      + "<h3>優先して復習すべき論点</h3>" + priorityHtml;
+    document.getElementById("guide-text-3kyu").textContent = guideText3(result);
+  }
 
-  document.getElementById("result-priority").innerHTML = result.priority.length
-    ? "<ul>" + result.priority.map(function (m) {
-        return "<li>【" + esc(m.field) + "】" + esc(m.topic) + "</li>";
-      }).join("") + "</ul>"
-    : "<p>間違えた問題はありませんでした。基礎編で応用問題に進んで、型を定着させましょう。</p>";
+  document.getElementById("guide-3kyu").hidden = currentLevel !== "3kyu";
+  document.getElementById("guide-2kyu").hidden = currentLevel !== "2kyu";
 
-  document.getElementById("guide-text").textContent = guideText(result);
-
-  document.getElementById("result-review").innerHTML = QUESTIONS.map(function (q, i) {
-    var ok = state.answers[i] === q.answer;
+  document.getElementById("result-review").innerHTML = c.questions.map(function (q, i) {
+    var ok = st.answers[i] === q.answer;
     var labels = ["ア", "イ", "ウ", "エ"];
     return '<div class="review-item">'
       + '<div><span class="badge">' + esc(q.field) + "</span> "
       + "<strong>第" + (i + 1) + "問</strong> "
       + (ok ? '<span class="mark-ok">正解</span>' : '<span class="mark-ng">不正解</span>') + "</div>"
       + "<p>" + esc(q.question) + "</p>"
-      + "<p>あなたの回答：" + (state.answers[i] === null ? "未回答" : labels[state.answers[i]] + "　" + esc(q.choices[state.answers[i]])) + "<br>"
+      + "<p>あなたの回答：" + (st.answers[i] === null ? "未回答" : labels[st.answers[i]] + "　" + esc(q.choices[st.answers[i]])) + "<br>"
       + "正解：" + labels[q.answer] + "　" + esc(q.choices[q.answer]) + "</p>"
       + '<p class="expl">' + esc(q.explanation) + "</p></div>";
   }).join("");
 
   show("screen-result");
-  track("diagnosis_result_view", { correct: result.correct, rate: result.rate, weak: result.weak.slice(), strong: result.strong.slice() });
+  if (currentLevel === "2kyu") {
+    if (!silent) track("diagnosis_result_view", { correct: result.correct, score: result.score, rate: result.rate, priorityFields: result.priorityFields.slice(), reviewFields: result.reviewFields.slice() });
+  } else {
+    if (!silent) track("diagnosis_result_view", { correct: result.correct, rate: result.rate, weak: result.weak.slice(), strong: result.strong.slice() });
+  }
 }
 
+function renderScreen() {
+  var st = state();
+  renderStart();
+  if (st.screen === "screen-quiz") renderQuestion();
+  if (st.screen === "screen-result") { renderResult(true); return; }
+  if (st.screen === "screen-confirm") {
+    var unanswered = unansweredIndexes();
+    document.getElementById("confirm-text").textContent =
+      "第" + unanswered.map(function (i) { return i + 1; }).join("問、第") + "問が未回答です。このまま採点しますか？";
+  }
+  show(st.screen);
+}
+
+function switchLevel(level, pushUrl) {
+  if (!LEVELS[level] || level === currentLevel) {
+    if (LEVELS[level]) { /* 同じタブ再タップは何もしない */ }
+    return;
+  }
+  var from = currentLevel;
+  currentLevel = level;
+  document.getElementById("tab-3kyu").setAttribute("aria-selected", level === "3kyu" ? "true" : "false");
+  document.getElementById("tab-2kyu").setAttribute("aria-selected", level === "2kyu" ? "true" : "false");
+  document.getElementById("page-title").textContent = cfg().title;
+  document.getElementById("page-subtitle").textContent = cfg().subtitle;
+  document.title = cfg().docTitle;
+  if (pushUrl && window.history && history.replaceState) {
+    var url = level === "2kyu" ? "?level=2kyu" : location.pathname;
+    try { history.replaceState(null, "", url); } catch (e) {}
+  }
+  track("diagnosis_tab_switch", { from: from, to: level });
+  renderScreen();
+}
+
+document.getElementById("tab-3kyu").addEventListener("click", function () { switchLevel("3kyu", true); });
+document.getElementById("tab-2kyu").addEventListener("click", function () { switchLevel("2kyu", true); });
+
 document.getElementById("btn-start").addEventListener("click", function () {
-  state = { current: 0, answers: new Array(QUESTIONS.length).fill(null) };
-  track("diagnosis_start", { total: QUESTIONS.length });
+  states[currentLevel] = freshState(currentLevel);
+  track("diagnosis_start", { total: cfg().questions.length });
   show("screen-quiz");
   renderQuestion();
 });
 
 document.getElementById("btn-next").addEventListener("click", function () {
-  if (state.answers[state.current] === null) return;
-  track("diagnosis_next", { question: state.current + 1 });
-  if (state.current === QUESTIONS.length - 1) {
-    renderResult();
+  var st = state();
+  if (cfg().requireAnswer && st.answers[st.current] === null) return;
+  if (currentLevel === "2kyu") {
+    track("diagnosis_next", { question: st.current + 1, answered: st.answers[st.current] !== null });
   } else {
-    state.current += 1;
+    track("diagnosis_next", { question: st.current + 1 });
+  }
+  if (st.current === cfg().questions.length - 1) {
+    tryScore();
+  } else {
+    st.current += 1;
     renderQuestion();
   }
 });
 
 document.getElementById("btn-back").addEventListener("click", function () {
-  track("diagnosis_back", { question: state.current + 1 });
-  if (state.current > 0) {
-    state.current -= 1;
-    renderQuestion();
-  }
+  var st = state();
+  track("diagnosis_back", { question: st.current + 1 });
+  if (st.current > 0) { st.current -= 1; renderQuestion(); }
+});
+
+document.getElementById("btn-score-anyway").addEventListener("click", function () { renderResult(); });
+
+document.getElementById("btn-return-unanswered").addEventListener("click", function () {
+  var unanswered = unansweredIndexes();
+  if (unanswered.length) state().current = unanswered[0];
+  show("screen-quiz");
+  renderQuestion();
 });
 
 document.getElementById("btn-retry").addEventListener("click", function () {
   track("diagnosis_retry", {});
-  state = { current: 0, answers: new Array(QUESTIONS.length).fill(null) };
+  states[currentLevel] = freshState(currentLevel);
+  renderStart();
   show("screen-start");
 });
 
-document.querySelectorAll("[data-event='app_intro_click']").forEach(function (a) {
+document.querySelectorAll("[data-event='app_intro_click'], [data-event='free_app_click'], [data-event='sales_page_click']").forEach(function (a) {
   a.addEventListener("click", function () {
-    track("app_intro_click", { target: a.getAttribute("data-target"), href: a.getAttribute("href") });
+    track(a.getAttribute("data-event"), { target: a.getAttribute("data-target"), href: a.getAttribute("href") });
   });
 });
 
-track("diagnosis_intro_view", {});
+/* 初期表示: ?level=2kyu なら2級、なければ3級 */
+(function init() {
+  var params = new URLSearchParams(location.search);
+  var level = params.get("level") === "2kyu" ? "2kyu" : "3kyu";
+  if (level !== currentLevel) {
+    currentLevel = level;
+    document.getElementById("tab-3kyu").setAttribute("aria-selected", level === "3kyu" ? "true" : "false");
+    document.getElementById("tab-2kyu").setAttribute("aria-selected", level === "2kyu" ? "true" : "false");
+    document.getElementById("page-title").textContent = cfg().title;
+    document.getElementById("page-subtitle").textContent = cfg().subtitle;
+    document.title = cfg().docTitle;
+  }
+  renderStart();
+  show("screen-start");
+  track("diagnosis_intro_view", {});
+})();
 
 /* 検証・将来の連携用に公開（外部送信はしない） */
-window.KogeDiagnosis = { QUESTIONS: QUESTIONS, FIELDS: FIELDS, scoreAnswers: scoreAnswers };
+window.KogeDiagnosis = {
+  QUESTIONS: QUESTIONS_3KYU, FIELDS: FIELDS_3KYU,
+  scoreAnswers: function (answers) { return scoreAnswers("3kyu", answers); }
+};
+window.KogeDiagnosis2kyu = {
+  QUESTIONS: QUESTIONS_2KYU, FIELDS: FIELDS_2KYU, DATA_STATUS: "production",
+  scoreAnswers: function (answers) { return scoreAnswers("2kyu", answers); },
+  fieldJudgement: fieldJudgement
+};
+window.KogeDiagnosisUnified = {
+  LEVELS: LEVELS, switchLevel: switchLevel,
+  getLevel: function () { return currentLevel; },
+  getStates: function () { return states; },
+  scoreAnswers: scoreAnswers
+};
 </script>
 </body>
 </html>
