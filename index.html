@@ -6,7 +6,8 @@
 <style>
 :root{--indigo:#3730a3;--bg:#f7f7fa;--card:#fff;--text:#1f2430;--muted:#6b7280;--ok:#15803d;--ng:#b91c1c;--line:#e5e7eb}
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
-header{background:var(--indigo);color:#fff;padding:16px}header h1{margin:0;font-size:20px}header p{margin:4px 0 0;font-size:13px;opacity:.92}
+header{background:var(--indigo);color:#fff;padding:16px}header h1{margin:0;font-size:20px}
+body.compact-header header{padding:10px 16px}body.compact-header header h1{font-size:16px}body.compact-header header p{display:none}@media(max-width:400px){header h1{font-size:17px}header p{font-size:12px}}header p{margin:4px 0 0;font-size:13px;opacity:.92}
 main{max-width:760px;margin:0 auto;padding:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
 .chapter{display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer}
@@ -25,7 +26,7 @@ input[type=text]{font-size:16px;padding:12px;border-radius:10px;border:1px solid
 .progress{height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin:8px 0}
 .progress>div{height:100%;background:var(--indigo)}
 footer{max-width:760px;margin:0 auto;padding:8px 16px 32px;font-size:13px;color:var(--muted)}
-footer a{color:var(--muted)}
+footer a{color:var(--muted);display:inline-block;padding:8px 2px}
 .builder{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
 .side{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fbfbfe}
 .side h3{margin:0 0 8px;font-size:15px;text-align:center;color:var(--indigo)}
@@ -67,7 +68,7 @@ button.primary:disabled{background:#a5b4fc;cursor:default}
 <p>基礎編の教材と100問は無料。各章とも「教材」「問題」タブで切り替えて、解説と演習を行き来できます。仕訳は科目と金額をタップして組み立てます。商業・工業の全章教材＋問題は有料パック（全章セット1,500円・税込・買い切り）。現在1,090問収録、5,000問目標で追加中。</p></header>
 <main id="app"></main>
 <footer>
-<a href="sales-page.html">販売ページ</a> ／ <a href="diagnosis.html">無料実力診断（3級・2級）</a> ／ <a href="tokushoho.html">特定商取引法に基づく表記</a> ／
+<a href="portal.html">ポータルサイト</a> ／ <a href="sales-page.html">販売ページ</a> ／ <a href="diagnosis.html">無料実力診断（3級・2級）</a> ／ <a href="tokushoho.html">特定商取引法に基づく表記</a> ／
 <a href="https://note.com/koge_manabi" target="_blank" rel="noopener">note</a> ／
 <a href="https://www.youtube.com/channel/UCD0-5NC5da5bxJit6p1VXHg" target="_blank" rel="noopener">YouTube</a>
 </footer>
@@ -139,18 +140,26 @@ function unlockCard(){
     + '<div class="meta">アプリにはnote教材の内容はすべて含まれていますので、重複購入にご注意ください。</div>'
     + '<a href="sales-page.html"><button>まだ購入していない方は販売ページへ</button></a></div>';
 }
+function setCompactHeader(on){ document.body.classList.toggle("compact-header", !!on); }
 function showChapters(){
+  setCompactHeader(false);
   let totalDone=0, totalCorrect=0;
-  let h = unlockCard();
-  for(const ch of CHAPTERS){
+  const chapterCard = ch => {
     const s = stats(ch.id); totalDone+=s.done; totalCorrect+=s.correct;
     const open = ch.free || unlocked;
     const meta = open && s.total>0
       ? s.done + "/" + s.total + "問 回答済み・正解 " + s.correct + "問・教材／問題タブ"
       : (ch.count>0 ? (ch.hasLesson ? "教材＋" : "") + "現在 " + ch.count + "問収録（目標 " + ch.target + "問）" : "目標 " + ch.target + "問・制作中");
-    h += '<div class="card chapter ' + (open?"":"locked") + '" onclick="openChapter(\'' + ch.id + '\')">'
+    return '<div class="card chapter ' + (open?"":"locked") + '" onclick="openChapter(\'' + ch.id + '\')">'
       + '<div><strong>' + esc(ch.name) + '</strong><div class="meta">' + meta + '</div></div>'
       + '<span class="badge ' + (ch.free?"free":"") + '">' + (ch.free?"無料":(unlocked?"解放済み":"有料パック")) + '</span></div>';
+  };
+  // 無料基礎編を先に見せ、購入済み向けコード入力はその下に置く
+  const basicCh = CHAPTERS.find(c=>c.id==="basic");
+  let h = (basicCh ? chapterCard(basicCh) : "") + unlockCard();
+  for(const ch of CHAPTERS){
+    if(ch.id==="basic") continue;
+    h += chapterCard(ch);
   }
   h = '<div class="card"><strong>全体の進捗</strong><div class="meta">回答済み ' + totalDone + '問・正解 ' + totalCorrect + '問'
     + (unlocked ? "" : "（無料で解けるのは基礎編100問です）") + '</div></div>' + h;
@@ -168,6 +177,7 @@ function openChapter(id, tab){
 }
 // 章画面: 「教材」「問題」タブで解説と演習を行き来する。選んだタブは章ごとに保存する。
 function showChapter(id, tab){
+  setCompactHeader(true);
   const ch = CHAPTERS.find(c=>c.id===id);
   if(!ch.free && !unlocked){ showLocked(ch); return; }
   tab = tab === "questions" ? "questions" : "lesson";
@@ -236,6 +246,7 @@ function renderLessonBody(body){
 }
 function showLesson(id){ showChapter(id, "lesson"); }
 function showLocked(ch){
+  setCompactHeader(false);
   document.getElementById("app").innerHTML = '<div class="card">'
     + '<span class="badge">有料パック</span>'
     + '<h2 style="font-size:19px">' + esc(ch.name) + '</h2>'
@@ -508,6 +519,7 @@ function finishQuestion(ok, extraHtml){
     + '<button class="primary" onclick="next()">' + (index+1<current.length?"次の問題へ":"結果を見る") + '</button>';
 }
 function showQuestion(){
+  setCompactHeader(true);
   answered = false;
   builder = null; stepState = null;
   const q = current[index];
@@ -539,6 +551,7 @@ function answer(i){
 }
 function next(){ index++; if(index < current.length) showQuestion(); else showResult(); }
 function showResult(){
+  setCompactHeader(true);
   const s = stats(currentChapter);
   document.getElementById("app").innerHTML = '<div class="card">'
     + '<h2>おつかれさまでした</h2>'
