@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>連結会計が苦手な人の対策｜投資と資本の相殺・のれん・未実現利益を場面で整理【こげの学び図解】</title>
+<meta name="description" content="連結会計が苦手になる原因と対策を、グループを1つの会社として見る考え方、投資と資本の相殺消去とのれん・非支配株主持分の具体例、論点の勉強順序で解説。無料診断への入口付き。">
+<!-- seo:start -->
+<link rel="canonical" href="https://koge-manabi.github.io/renketsu-kaikei.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="こげの学び図解">
+<meta property="og:title" content="連結会計が苦手な人の対策｜投資と資本の相殺・のれん・未実現利益を場面で整理【こげの学び図解】">
+<meta property="og:description" content="連結会計が苦手になる原因と対策を、グループを1つの会社として見る考え方、投資と資本の相殺消去とのれん・非支配株主持分の具体例、論点の勉強順序で解説。無料診断への入口付き。">
+<meta property="og:url" content="https://koge-manabi.github.io/renketsu-kaikei.html">
+<meta property="og:image" content="https://koge-manabi.github.io/koge-profile.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="連結会計が苦手な人の対策｜投資と資本の相殺・のれん・未実現利益を場面で整理【こげの学び図解】">
+<meta name="twitter:description" content="連結会計が苦手になる原因と対策を、グループを1つの会社として見る考え方、投資と資本の相殺消去とのれん・非支配株主持分の具体例、論点の勉強順序で解説。無料診断への入口付き。">
+<meta name="twitter:image" content="https://koge-manabi.github.io/koge-profile.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "連結会計が苦手な人の対策 ― 「グループを1つの会社として見る」",
+   "description": "連結会計が苦手になる原因と対策を、グループを1つの会社として見る考え方、投資と資本の相殺消去とのれん・非支配株主持分の具体例、論点の勉強順序で解説。無料診断への入口付き。",
+   "url": "https://koge-manabi.github.io/renketsu-kaikei.html",
+   "inLanguage": "ja",
+   "datePublished": "2026-12-29",
+   "dateModified": "2026-12-29",
+   "author": {
+    "@type": "Organization",
+    "name": "こげの学び図解"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "こげの学び図解",
+    "logo": "https://koge-manabi.github.io/koge-profile.png"
+   },
+   "image": "https://koge-manabi.github.io/koge-profile.png",
+   "mainEntityOfPage": "https://koge-manabi.github.io/renketsu-kaikei.html"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "連結会計はどこから勉強すればいいですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "投資と資本の相殺消去とのれんから始めるのがおすすめです。取得時の資本と持分比率から、のれんと非支配株主持分を求める型が土台になります。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "のれんの計算でよく間違えます",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "比較するのは純資産の親会社持分です。純資産全体と取得対価の差額にすると、非支配株主の分まで引いてしまいます。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "連結の弱点を確認するには？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "無料実力診断の2級タブには連結会計の問題が含まれ、分野別の状況を確認できます。"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "こげの学び図解ポータル",
+     "item": "https://koge-manabi.github.io/portal.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "連結会計が苦手な人の対策 ― 「グループを1つの会社として見る」",
+     "item": "https://koge-manabi.github.io/renketsu-kaikei.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- seo:end -->
+<style>
+:root{--indigo:#3730a3;--indigo-dark:#2a2578;--indigo-light:#eef2ff;--cream:#fdf8ee;--enji:#8b2635;--gold:#c9a227;--ink:#1f2430;--muted:#6b7280;--line:#e5e7eb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;background:var(--cream);color:var(--ink);line-height:1.85;font-size:16px}
+a{color:var(--indigo);text-decoration:none}a:hover{text-decoration:underline}
+header{background:rgba(253,248,238,.94);border-bottom:1px solid var(--line)}
+.header-inner{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--ink)}
+.brand img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:2px solid var(--gold)}
+main{max-width:860px;margin:0 auto;padding:40px 20px 64px}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--indigo);background:var(--indigo-light);border-radius:999px;padding:3px 12px;margin-bottom:12px}
+h1{font-size:30px;line-height:1.45;margin-bottom:16px}
+.lead{color:#3c4356;margin-bottom:28px}
+h2{font-size:23px;line-height:1.45;margin:40px 0 12px;padding-bottom:8px;border-bottom:3px solid var(--gold)}
+h3{font-size:18px;margin:26px 0 8px;color:var(--indigo-dark)}
+p{margin-bottom:14px}
+ul,ol{margin:0 0 16px 24px}li{margin-bottom:6px}
+table{width:100%;border-collapse:collapse;background:#fff;margin:16px 0 22px;font-size:15px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--indigo-light)}
+.journal{background:#fff;border:1px solid var(--line);border-left:5px solid var(--enji);border-radius:12px;padding:18px 20px;margin:16px 0 22px}
+.journal .entry{font-weight:800;font-size:17px;color:var(--indigo-dark)}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:10px 0 22px}
+summary{cursor:pointer;font-weight:700;color:var(--indigo)}
+.warn{background:#fbeef0;border:1px solid #e5b4bc;border-radius:12px;padding:14px 18px}
+.cta{background:linear-gradient(160deg,var(--indigo),var(--indigo-dark));color:#fff;border-radius:16px;padding:28px 24px;margin:44px 0 8px}
+.cta h2{border:none;color:#fff;margin-top:0}
+.cta p{color:#e0e4ff}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.btn{display:inline-block;font-weight:700;border-radius:12px;padding:13px 22px;text-align:center}
+.btn:hover{text-decoration:none;opacity:.92}
+.btn-gold{background:var(--gold);color:#2a2103}
+.btn-white{background:#fff;color:var(--indigo)}
+.related{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-top:28px}
+.related ul{margin-bottom:0}
+footer{border-top:1px solid var(--line);padding:28px 20px 40px}
+.footer-inner{max-width:860px;margin:0 auto}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:14px;font-size:14px}
+.small{font-size:13px;color:var(--muted)}
+@media(max-width:720px){h1{font-size:24px}.btn{width:100%}table{font-size:14px}}
+</style>
+<script defer src="analytics.js"></script>
+</head>
+<body>
+<header><div class="header-inner">
+<a class="brand" href="https://koge-manabi.github.io/portal.html"><img src="koge-profile.png" alt="こげ">こげの学び図解</a>
+</div></header>
+<main>
+<span class="eyebrow">簿記3級・2級 学習ガイド</span>
+<h1>連結会計が苦手な人の対策 ― 「グループを1つの会社として見る」</h1>
+<p class="lead">連結は消去仕訳の暗記ではなく、「グループ内部のやり取りをなかったことにする」作業です。その視点が入ると、仕訳の向きで迷う場面が減ります。</p>
+
+<h2>苦手になる原因：「足すはずなのに消す」</h2>
+<p>連結会計で最初につまずくのは、「親会社と子会社を足すだけなのに、なぜ消す仕訳ばかり出てくるのか」という点です。子会社株式を消し、子会社の資本を消し、売上まで消す。</p>
+<p>整理すると、連結財務諸表は親会社と子会社を「グループ全体で1つの会社」として見るためのものです。1つの会社として見れば、自分から自分へ売った売上は売上ではなく、自分への投資も資産ではありません。消去は、グループ内部のやり取りをなかったことにする作業です。</p>
+
+<h2>具体例：投資と資本の相殺、のれん、非支配株主持分</h2>
+<div class="journal">
+<p>P社がS社の株式80％を8,000,000円で取得して子会社にした。取得時のS社の資本は、資本金5,000,000円、資本剰余金1,000,000円、利益剰余金2,000,000円（合計8,000,000円）。</p>
+<p class="entry">借方 資本金 5,000,000円 ／ 貸方 子会社株式 8,000,000円</p>
+<p class="entry">借方 資本剰余金 1,000,000円 ／ 貸方 非支配株主持分 1,600,000円</p>
+<p class="entry">借方 利益剰余金 2,000,000円</p>
+<p class="entry">借方 のれん 1,600,000円</p>
+<p>読み方：子会社の資本8,000,000円は全額消します。親会社が払った8,000,000円は子会社株式と相殺し、純資産の親会社持分（8,000,000円×80％＝6,400,000円）を超える1,600,000円がのれん（将来の収益力などへの対価）です。残り20％の株主はグループの外の人なので、その持分1,600,000円は非支配株主持分として貸方に残します。借方合計9,600,000円＝貸方合計9,600,000円で一致します。</p></div>
+
+<h2>論点の地図と勉強順序</h2>
+<ol>
+<li>投資と資本の相殺消去とのれん（取得対価と純資産の親会社持分の差額）</li>
+<li>非支配株主持分と、子会社利益の按分（利益が増えれば貸方、配当で減れば借方）</li>
+<li>配当の消去（親会社の受取配当金はグループ内部の移動）</li>
+<li>内部売上と債権・債務の消去（自分への売上・債権は存在しない）</li>
+<li>未実現利益の消去（期末在庫の中の内部利益だけを消す。アップストリームでは非支配株主の負担分も調整）</li>
+<li>連結精算表の流れ（開始仕訳→当期の按分・配当・のれん償却→内部取引の消去→集計）</li>
+</ol>
+<p>各仕訳で借方と貸方の合計が一致するか、その都度確かめるのが、連結で正答率を上げる一番の近道です。修正仕訳は各社の帳簿には記録せず、連結精算表の上だけの作業であることも、最初に固定してください。</p>
+
+<h2>間違えやすいポイント</h2>
+<ul>
+<li>のれんを「取得対価と純資産全体の差額」で計算してしまう（比較するのは純資産の親会社持分）</li>
+<li>子会社利益の按分で非支配株主持分を借方に書いてしまう（持分が増えるので貸方）</li>
+<li>受取配当金の消去を忘れる（グループ内部のお金の移動は収益ではない）</li>
+<li>未実現利益で商品の販売価格そのものを消してしまう（消すのは内部利益の部分だけ）</li>
+</ul>
+<p>こげの学び図解では、note教材21番「連結会計」（500円）で例題・練習問題つきで整理し、問題集アプリの連結の章で演習できます。アプリ全章セットは現在全1,090問（無料100問含む）で1,500円（税込・買い切り）です。</p>
+<p class="warn"><strong>重複購入にご注意ください。</strong>アプリにはnote教材の内容はすべて含まれていますので、重複購入にご注意ください。</p>
+
+<h2>よくある質問</h2>
+<h3>連結会計はどこから勉強すればいいですか？</h3>
+<p>投資と資本の相殺消去とのれんから始めるのがおすすめです。取得時の資本と持分比率から、のれんと非支配株主持分を求める型が土台になります。</p>
+<h3>のれんの計算でよく間違えます</h3>
+<p>比較するのは純資産の親会社持分です。純資産全体と取得対価の差額にすると、非支配株主の分まで引いてしまいます。</p>
+<h3>連結の弱点を確認するには？</h3>
+<p>無料実力診断の2級タブには連結会計の問題が含まれ、分野別の状況を確認できます。</p>
+
+<div class="cta">
+<h2>まずは無料診断と基礎編から</h2>
+<p>簿記2級の無料実力診断（10問）で弱点を確認し、基礎編100問（無料）から始められます。</p>
+<div class="cta-row"><a class="btn btn-gold" href="https://koge-manabi.github.io/diagnosis.html?level=2kyu">無料実力診断を受ける（2級）</a><a class="btn btn-white" href="https://koge-manabi.github.io/">基礎編100問を無料で解く</a><a class="btn btn-white" href="https://note.com/koge_manabi/n/n8fe0ab58ace2">note教材21番「連結会計」</a></div>
+</div>
+<div class="related">
+<h3>関連ガイド</h3>
+<ul><li><a href="https://koge-manabi.github.io/boki3-study.html">簿記3級の勉強法</a></li><li><a href="https://koge-manabi.github.io/boki2-study.html">簿記2級の勉強法</a></li><li><a href="https://koge-manabi.github.io/boki2-roadmap.html">簿記2級 独学ロードマップ</a></li><li><a href="https://koge-manabi.github.io/shiwake-oboekata.html">仕訳の覚え方（借方・貸方）</a></li><li><a href="https://koge-manabi.github.io/shiwake-practice.html">仕訳問題 無料練習（8問）</a></li><li><a href="https://koge-manabi.github.io/kogyo-boki.html">工業簿記が苦手な人の対策</a></li><li><a href="https://koge-manabi.github.io/diagnosis-guide.html">無料実力診断の案内</a></li>
+<li><a href="https://koge-manabi.github.io/portal.html">こげの学び図解ポータル（教材・問題集・動画の一覧）</a></li>
+<li><a href="https://note.com/koge_manabi">note教材「こげの学び図解」</a></li>
+<li><a href="https://www.youtube.com/channel/UCD0-5NC5da5bxJit6p1VXHg">YouTube「こげの学び図解」</a></li>
+</ul>
+</div>
+</main>
+<footer><div class="footer-inner">
+<nav>
+<a href="https://koge-manabi.github.io/portal.html">ポータル</a>
+<a href="https://koge-manabi.github.io/diagnosis.html">無料実力診断</a>
+<a href="https://koge-manabi.github.io/">問題集アプリ</a>
+<a href="https://koge-manabi.github.io/sales-page.html">販売ページ</a>
+<a href="https://note.com/koge_manabi">note</a>
+<a href="https://www.youtube.com/channel/UCD0-5NC5da5bxJit6p1VXHg">YouTube</a>
+<a href="https://koge-manabi.github.io/tokushoho.html">特定商取引法に基づく表記</a>
+<a href="https://koge-manabi.github.io/privacy.html">プライバシーポリシー</a>
+</nav>
+<p class="small">本サイトの教材・問題は学習支援を目的としたもので、試験の合格を保証するものではありません。</p>
+<p class="small">本サイトでは利用状況の把握のためアクセス解析（Cookie不使用）を利用しています。送信される情報・送信先・利用目的は<a href="https://koge-manabi.github.io/privacy.html">プライバシーポリシー</a>に記載しています。</p>
+</div></footer>
+</body>
+</html>
