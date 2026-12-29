@@ -53,11 +53,19 @@
   .mark-ng{color:var(--ng);font-weight:700}
   .expl{font-size:15px}
   .note{font-size:13px;color:var(--muted)}
+  .plan-item{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
+  .plan-item h3{margin:0 0 4px}
+  .plan-item ol{padding-left:1.4em;margin:6px 0}
+  .plan-item li{margin:4px 0}
+  .plan-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .plan-links a{flex:1 1 200px;text-align:center;padding:10px 12px;border-radius:10px;font-weight:700;text-decoration:none;font-size:15px;border:1.5px solid var(--indigo);color:var(--indigo);background:#fff}
+  .plan-links a.main{background:var(--indigo);color:#fff}
   footer{max-width:760px;margin:0 auto;padding:8px 16px 32px;font-size:13px;color:var(--muted)}
   footer a{color:var(--muted);display:inline-block;padding:8px 2px}
   [hidden]{display:none !important}
   @media (max-width:600px){ .field-row{grid-template-columns:92px 1fr 56px} .field-row.wide{grid-template-columns:104px 1fr 92px} }
 </style>
+<script defer src="analytics.js"></script>
 </head>
 <body>
 <header>
@@ -116,6 +124,13 @@
       <div id="result-detail"></div>
     </div>
 
+    <div class="card" id="study-plan">
+      <h2>あなたの学習プラン：おすすめの次の一手</h2>
+      <p class="note">今回間違えた分野を優先順に並べました。上から順に進めるのがおすすめです（10問の簡易チェックに基づく目安です）。</p>
+      <div id="study-plan-body"></div>
+      <p class="note"><strong>アプリにはnote教材の内容はすべて含まれていますので、重複購入にご注意ください。</strong>有料のnote記事とアプリ全章セットは、どちらか一方で大丈夫です。</p>
+    </div>
+
     <div class="card" id="guide-3kyu">
       <h2>苦手分野の復習に</h2>
       <p id="guide-text-3kyu"></p>
@@ -147,7 +162,8 @@
 
 <footer>
   <p>こげの学び図解</p>
-  <p><a href="portal.html">ポータルサイト</a> ／ <a href="index.html">問題集アプリ（基礎編無料）</a> ／ <a href="sales-page.html">アプリ紹介・料金</a> ／ <a href="tokushoho.html">特定商取引法に基づく表記</a> ／ <a href="https://note.com/koge_manabi" target="_blank" rel="noopener">note</a> ／ <a href="https://www.youtube.com/channel/UCD0-5NC5da5bxJit6p1VXHg" target="_blank" rel="noopener">YouTube</a></p>
+  <p><a href="portal.html">ポータルサイト</a> ／ <a href="index.html">問題集アプリ（基礎編無料）</a> ／ <a href="sales-page.html">アプリ紹介・料金</a> ／ <a href="tokushoho.html">特定商取引法に基づく表記</a> ／ <a href="privacy.html">プライバシーポリシー</a> ／ <a href="https://note.com/koge_manabi" target="_blank" rel="noopener">note</a> ／ <a href="https://www.youtube.com/channel/UCD0-5NC5da5bxJit6p1VXHg" target="_blank" rel="noopener">YouTube</a></p>
+<p>本サイトでは利用状況の把握のためアクセス解析（Cookie不使用）を利用しています。送信される情報・送信先・利用目的は<a href="privacy.html">プライバシーポリシー</a>に記載しています。</p>
 </footer>
 
 <script>
@@ -496,6 +512,101 @@ function guideText2(result) {
   return text;
 }
 
+
+/* ===== 学習プラン（弱点分野ごとの次の一手） =====
+   診断問題・採点には関与しない表示専用データ。
+   note記事URLはポータル掲載の実在記事のみ。該当記事がない分野はnote一覧へ。 */
+var NEXT_STEPS = {
+  "3kyu": {
+    "仕訳基礎": { action: "借方・貸方の向きを「場面」で確認してから、基礎編で仕訳の型を反復しましょう。",
+      steps: ["無料note記事で借方・貸方の考え方を読む", "無料の基礎編100問で仕訳の型を固める"],
+      links: [ {label:"note 00 基礎・仕訳の型（無料）", href:"https://note.com/koge_manabi/n/n7d22bf072424"},
+               {label:"基礎編100問を無料で解く", href:"index.html?chapter=basic", main:true} ] },
+    "商品売買": { action: "掛け仕入・掛け売上の型（仕入／買掛金、売掛金／売上）を基礎編で固め、次に商品売買の章で演習しましょう。",
+      steps: ["無料の基礎編で掛け仕入・掛け売上を反復する", "商品売買・棚卸資産の論点を教材で確認して演習する"],
+      links: [ {label:"基礎編100問を無料で解く", href:"index.html?chapter=basic", main:true},
+               {label:"note 06 商品売買（500円）", href:"https://note.com/koge_manabi/n/ne93955b51b90"},
+               {label:"アプリ第1章 商品売買・棚卸資産（有料）", href:"index.html?chapter=c01"} ] },
+    "現金預金": { action: "現金・当座預金は「資産同士の増減」として整理すると向きが安定します。基礎編のあと現金・預金の章へ進みましょう。",
+      steps: ["無料の基礎編で現金の増減の仕訳を反復する", "現金過不足・当座預金の論点を教材で確認して演習する"],
+      links: [ {label:"基礎編100問を無料で解く", href:"index.html?chapter=basic", main:true},
+               {label:"note 07 現金・預金（300円）", href:"https://note.com/koge_manabi/n/ne8deb84cdd77"},
+               {label:"アプリ第2章 現金・預金（有料）", href:"index.html?chapter=c02"} ] },
+    "債権債務": { action: "売掛金回収・買掛金支払い・手形は「債権・債務の増減」で整理しましょう。基礎編で型を確認してから債権・手形の章へ。",
+      steps: ["無料の基礎編で売掛金回収・買掛金支払いを反復する", "手形・電子記録と債権・債務の論点を教材で確認して演習する"],
+      links: [ {label:"基礎編100問を無料で解く", href:"index.html?chapter=basic", main:true},
+               {label:"note 12 債権・債務（400円）", href:"https://note.com/koge_manabi/n/n527ad7945d0b"},
+               {label:"note 01 手形・電子記録（300円）", href:"https://note.com/koge_manabi/n/n0ba795b60c9f"},
+               {label:"アプリ第3章 債権・手形・電子記録（有料）", href:"index.html?chapter=c03"} ] },
+    "決算整理": { action: "売上原価（期首＋当期仕入−期末）と減価償却の計算手順を、教材で確認してから演習で定着させましょう。",
+      steps: ["経過勘定・減価償却の考え方を教材で確認する", "決算・経過勘定の章で計算問題を演習する"],
+      links: [ {label:"note 05 経過勘定（300円）", href:"https://note.com/koge_manabi/n/n88b9ccf4178b"},
+               {label:"note 03 固定資産・減価償却（300円）", href:"https://note.com/koge_manabi/n/n5de41f49f76e"},
+               {label:"アプリ第10章 決算・経過勘定・財務諸表（有料）", href:"index.html?chapter=c10", main:true} ] }
+  },
+  "2kyu": {
+    "有価証券": { action: "取得原価（手数料込み）と時価評価の区別を教材で確認し、有価証券の章で演習しましょう。",
+      steps: ["有価証券の教材で取得・評価・売却の流れを確認する", "アプリ第4章で演習し、間違えた問題を優先復習する"],
+      links: [ {label:"note 02 有価証券（500円）", href:"https://note.com/koge_manabi/n/nf1db13d45dfc"},
+               {label:"アプリ第4章 有価証券（有料）", href:"index.html?chapter=c04", main:true} ] },
+    "固定資産": { action: "減価償却の計算と、売却時の帳簿価額の求め方をセットで固めましょう。",
+      steps: ["固定資産・減価償却の教材で計算手順を確認する", "アプリ第5章で演習し、間違えた問題を優先復習する"],
+      links: [ {label:"note 03 固定資産・減価償却（300円）", href:"https://note.com/koge_manabi/n/n5de41f49f76e"},
+               {label:"アプリ第5章 固定資産・減価償却（有料）", href:"index.html?chapter=c05", main:true} ] },
+    "連結会計": { action: "のれんの計算と、グループ内債権・債務の相殺消去から固めましょう。アプリの連結会計の章に教材と問題があります。",
+      steps: ["アプリ第12章の教材で連結の基本手順を確認する", "同じ章の問題で演習し、間違えた問題を優先復習する"],
+      links: [ {label:"アプリ第12章 連結会計（有料）", href:"index.html?chapter=c12", main:true},
+               {label:"販売ページを見る（全章セット1,500円）", href:"sales-page.html"} ] },
+    "工業簿記の基礎": { action: "材料消費額と個別原価計算の基本（直接費＋製造間接費配賦）から固めましょう。",
+      steps: ["材料費の教材・問題で消費額の計算を確認する", "個別原価計算の章で製造原価の集計を演習する"],
+      links: [ {label:"note 16 工業簿記・材料費・労務費・経費（400円）", href:"https://note.com/koge_manabi/n/nee2ef05744b8"},
+               {label:"note 17 個別原価計算（400円）", href:"https://note.com/koge_manabi/n/n8d9d45ab0264"},
+               {label:"アプリ工業簿記 第1章 材料費（有料）", href:"index.html?chapter=i01", main:true},
+               {label:"アプリ工業簿記 第3章 部門別・個別原価計算（有料）", href:"index.html?chapter=i03"} ] },
+    "原価管理・利益計画": { action: "標準原価（標準消費量×標準価格）と損益分岐点（固定費÷単位限界利益）の型を固めましょう。",
+      steps: ["標準原価計算の章で標準原価の求め方を確認する", "直接原価計算・CVPの章で損益分岐点を演習する"],
+      links: [ {label:"note 19 標準原価計算（500円）", href:"https://note.com/koge_manabi/n/n494087404f30"},
+               {label:"アプリ工業簿記 第5章 標準原価計算（有料）", href:"index.html?chapter=i05", main:true},
+               {label:"アプリ工業簿記 第6章 直接原価計算・CVP（有料）", href:"index.html?chapter=i06"} ] }
+  }
+};
+function renderStudyPlan(result) {
+  var c = cfg(), map = NEXT_STEPS[currentLevel] || {};
+  /* 0問正解を先に、次に1問正解。分野の並びは出題順を維持 */
+  var ordered = c.fields.filter(function (f) { return result.perField[f].correct === 0; })
+    .concat(c.fields.filter(function (f) {
+      return result.perField[f].correct > 0 && result.perField[f].correct < result.perField[f].total;
+    }));
+  var body = document.getElementById("study-plan-body");
+  if (!ordered.length) {
+    body.innerHTML = '<div class="plan-item"><h3>今回の10問は全分野正解でした</h3>'
+      + "<p>次の一手は演習量を増やすことです。無料の基礎編で型をさらに固めるか、全章セット（1,500円・税込・買い切り、全1,090問）で全論点を体系的に演習しましょう。</p>"
+      + '<div class="plan-links"><a href="index.html?chapter=basic">基礎編100問を無料で解く</a>'
+      + '<a class="main" href="sales-page.html">販売ページを見る（全章セット1,500円）</a></div></div>';
+    return;
+  }
+  body.innerHTML = ordered.map(function (f, i) {
+    var s = result.perField[f], step = map[f];
+    if (!step) return "";
+    var tag = s.correct === 0 ? "優先復習" : "要復習";
+    return '<div class="plan-item"><h3>' + (i + 1) + ". " + esc(f)
+      + ' <span class="badge">' + tag + "（" + s.correct + " / " + s.total + '問）</span></h3>'
+      + "<p>" + esc(step.action) + "</p>"
+      + "<ol>" + step.steps.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ol>"
+      + '<div class="plan-links">' + step.links.map(function (l) {
+          var ext = l.href.indexOf("http") === 0;
+          return '<a class="' + (l.main ? "main" : "") + '" href="' + esc(l.href) + '"'
+            + (ext ? ' target="_blank" rel="noopener"' : "")
+            + ' data-plan-field="' + esc(f) + '">' + esc(l.label) + "</a>";
+        }).join("") + "</div></div>";
+  }).join("");
+  body.querySelectorAll("a[data-plan-field]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      track("diagnosis_plan_click", { field: a.getAttribute("data-plan-field"), href: a.getAttribute("href") });
+    });
+  });
+}
+
 function renderResult(silent) {
   var c = cfg(), st = state();
   var result = scoreAnswers(currentLevel, st.answers);
@@ -560,6 +671,7 @@ function renderResult(silent) {
     document.getElementById("guide-text-3kyu").textContent = guideText3(result);
   }
 
+  renderStudyPlan(result);
   document.getElementById("guide-3kyu").hidden = currentLevel !== "3kyu";
   document.getElementById("guide-2kyu").hidden = currentLevel !== "2kyu";
 

@@ -129,6 +129,16 @@
         font-size:15px; color:#7c2d12;}
   .warn strong{color:var(--enji);}
 
+  /* compare table */
+  .table-scroll{overflow-x:auto; -webkit-overflow-scrolling:touch; margin-top:26px; background:#fff;
+                border:1px solid var(--line); border-radius:16px;}
+  table.compare{width:100%; min-width:540px; border-collapse:collapse; font-size:15px;}
+  table.compare th, table.compare td{padding:12px 16px; text-align:left; vertical-align:top;
+                                     border-bottom:1px solid var(--line);}
+  table.compare thead th{background:var(--indigo); color:#fff; font-size:16px;}
+  table.compare tbody th{width:110px; color:var(--indigo-dark); white-space:nowrap;}
+  table.compare tr:last-child th, table.compare tr:last-child td{border-bottom:none;}
+
   /* faq */
   .faq details{background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin-bottom:12px;}
   .faq summary{font-weight:700; cursor:pointer; font-size:16px;}
@@ -140,6 +150,7 @@
   footer nav a{color:#e0e4ff;display:inline-block;padding:8px 2px;}
   footer .small{color:#9aa3e8; font-size:12px;}
 </style>
+<script defer src="analytics.js"></script>
 </head>
 <body>
 
@@ -228,7 +239,7 @@
       <div class="card">
         <span class="tag">読みもの教材</span>
         <h3>note教材</h3>
-        <p>論点ごとに「つまずいた順」に整理した読みもの教材です。00番の基礎記事は無料、01番以降は章ごとの有料記事です（工業簿記の16〜20番は近日公開）。</p>
+        <p>論点ごとに「つまずいた順」に整理した読みもの教材です。00番の基礎記事は無料、01番以降は章ごとの有料記事です（工業簿記の20番は近日公開）。</p>
         <div class="links">
           <a class="btn btn-indigo" href="https://note.com/koge_manabi">note「こげの学び図解」へ</a>
           <a class="btn btn-outline" href="#note">記事一覧を見る</a>
@@ -328,7 +339,7 @@
   <div class="wrap">
     <span class="eyebrow">NOTE</span>
     <h2>note教材<span class="accent">記事一覧</span></h2>
-    <p class="lead">番号順に読むと学習の流れに沿っています。00番は無料、01〜15番は有料記事、16〜20番（工業簿記）は近日公開です。</p>
+    <p class="lead">番号順に読むと学習の流れに沿っています。00番は無料、01〜19番は有料記事、20番（工業簿記）は近日公開です。</p>
     <div class="note-list">
       <a class="row" href="https://note.com/koge_manabi/n/n7d22bf072424"><span class="no">00</span>基礎・仕訳の型<span class="price free">無料</span></a>
       <a class="row" href="https://note.com/koge_manabi/n/n0ba795b60c9f"><span class="no">01</span>手形・電子記録<span class="price">300円</span></a>
@@ -346,10 +357,10 @@
       <a class="row" href="https://note.com/koge_manabi/n/nf4e96a67f23c"><span class="no">13</span>棚卸資産<span class="price">400円</span></a>
       <a class="row" href="https://note.com/koge_manabi/n/nc09de3a02f08"><span class="no">14</span>無形固定資産<span class="price">300円</span></a>
       <a class="row" href="https://note.com/koge_manabi/n/n89845d823ba7"><span class="no">15</span>社債<span class="price">500円</span></a>
-      <div class="row soon"><span class="no">16</span>工業簿記・材料費・労務費・経費<span class="price">近日公開</span></div>
-      <div class="row soon"><span class="no">17</span>個別原価計算<span class="price">近日公開</span></div>
-      <div class="row soon"><span class="no">18</span>総合原価計算<span class="price">近日公開</span></div>
-      <div class="row soon"><span class="no">19</span>標準原価計算<span class="price">近日公開</span></div>
+      <a class="row" href="https://note.com/koge_manabi/n/nee2ef05744b8"><span class="no">16</span>工業簿記・材料費・労務費・経費<span class="price">400円</span></a>
+      <a class="row" href="https://note.com/koge_manabi/n/n8d9d45ab0264"><span class="no">17</span>個別原価計算<span class="price">400円</span></a>
+      <a class="row" href="https://note.com/koge_manabi/n/ncbff273fd330"><span class="no">18</span>総合原価計算<span class="price">500円</span></a>
+      <a class="row" href="https://note.com/koge_manabi/n/n494087404f30"><span class="no">19</span>標準原価計算<span class="price">500円</span></a>
       <div class="row soon"><span class="no">20</span>CVP・直接原価計算<span class="price">近日公開</span></div>
     </div>
   </div>
@@ -395,6 +406,9 @@
         <a class="btn btn-outline" href="https://note.com/koge_manabi">noteで記事を見る</a>
       </div>
     </div>
+    <h3 style="margin-top:36px; font-size:20px;">無料と有料の違い</h3>
+    <p style="color:var(--muted); margin-top:6px;">無料の基礎編は「体験・弱点発見」、有料の全章セットは「全論点の体系演習」です。</p>
+    <div class="table-scroll"><table class="compare "><thead><tr><th></th><th>無料（基礎編100問）</th><th>有料（全章セット1,500円）</th></tr></thead><tbody><tr><th>役割</th><td>体験・弱点発見（診断10問＋基礎編）</td><td>全論点を体系的に演習</td></tr><tr><th>問題数</th><td>基礎編100問</td><td>有料990問を追加（無料100問を含む全1,090問）。5,000問目標の追加分も含む</td></tr><tr><th>範囲</th><td>基礎編のみ（借方・貸方、5要素、仕訳の型）</td><td>商業簿記16章＋工業簿記7章の全章</td></tr><tr><th>教材</th><td>基礎編の教材</td><td>全章の教材（論点解説・仕訳の型・間違えやすいポイント）。note教材の内容をすべて収録</td></tr><tr><th>復習の仕組み</th><td>未回答・間違えた問題を優先出題、回答履歴と正答率を保存</td><td>同じ仕組みを全章で利用可能</td></tr><tr><th>料金</th><td>無料・登録不要</td><td>1,500円（税込・買い切り、自動更新なし・追加料金なし）</td></tr><tr><th>利用開始</th><td>そのまま解けます</td><td>決済完了後、アクセスコードをメールで送付。コード入力で解放</td></tr></tbody></table></div>
     <div class="warn">
       <strong>重複購入にご注意ください。</strong>アプリにはnote教材の内容はすべて含まれていますので、重複購入にご注意ください。アプリ全章セットを購入される方は、noteの有料記事を別途購入する必要はありません。
     </div>
@@ -447,9 +461,11 @@
       <a href="https://note.com/koge_manabi">note</a>
       <a href="https://www.youtube.com/channel/UCD0-5NC5da5bxJit6p1VXHg">YouTube</a>
       <a href="https://koge-manabi.github.io/tokushoho.html">特定商取引法に基づく表記</a>
+      <a href="https://koge-manabi.github.io/privacy.html">プライバシーポリシー</a>
     </nav>
     <p class="small">本サイトの教材・問題は学習支援を目的としたもので、試験の合格を保証するものではありません。</p>
   </div>
+<p class="small">本サイトでは利用状況の把握のためアクセス解析（Cookie不使用）を利用しています。送信される情報・送信先・利用目的は<a href="https://koge-manabi.github.io/privacy.html">プライバシーポリシー</a>に記載しています。</p>
 </footer>
 
 </body>

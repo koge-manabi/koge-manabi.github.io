@@ -58,12 +58,23 @@
   .links a:hover{border-color:var(--indigo); color:var(--indigo);}
   footer{border-top:1px solid var(--line); padding:28px 0 40px; font-size:14px; color:var(--muted);}
   footer a{color:var(--muted);display:inline-block;padding:8px 2px;}
+  .screens{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px; margin-top:8px;}
+  .screens figure{margin:0; text-align:center;}
+  .screens img{width:100%; max-width:300px; height:auto; border:1px solid var(--line); border-radius:16px;}
+  .screens figcaption{font-size:14px; color:var(--muted); margin-top:10px; text-align:left;}
+  .table-scroll{overflow-x:auto; -webkit-overflow-scrolling:touch;}
+  table.compare{min-width:540px;}
+  @media (max-width:600px){ table.compare{font-size:14px;} table.compare tbody th{width:96px;} th,td{padding:9px 6px;} }
+  table.compare th{width:auto; white-space:normal;}
+  table.compare thead th{background:var(--soft); font-size:16px;}
+  table.compare tbody th{width:130px; white-space:nowrap;}
   @media (max-width:600px){
     .hero h1{font-size:27px;}
     th{width:120px;}
     header nav{display:none;}
   }
 </style>
+<script defer src="analytics.js"></script>
 </head>
 <body>
 
@@ -98,6 +109,23 @@
     </div>
     <p class="note">※ 問題数は順次追加します。全章セット購入者は、追加分もそのまま利用できます。</p>
   </div>
+
+  <section id="screens">
+    <h2>アプリ画面</h2>
+    <p>スマートフォンでの実際の画面です。章一覧から教材と問題を行き来し、仕訳は科目と金額をタップして組み立てます。</p>
+    <div class="screens">
+      <figure>
+        <img src="app-screen-home.png" alt="問題集アプリのトップ画面。全体の進捗、無料の基礎編、購入済み向けアクセスコード入力欄、商業簿記の章一覧が表示されている" loading="lazy">
+        <figcaption><strong>トップ画面</strong>：全体の進捗と章一覧。基礎編100問は無料で、購入済みの方はアクセスコードを入力して有料パック（現在990問）を解放します。</figcaption>
+      </figure>
+      <figure>
+        <img src="app-screen-question.png" alt="仕訳問題の画面。場面の説明の下に借方・貸方の枠があり、科目と金額をタップして選ぶ" loading="lazy">
+        <figcaption><strong>仕訳問題</strong>：具体的な場面を見ながら、借方・貸方の科目と金額をタップして組み立てます。複合仕訳は行を追加できます。</figcaption>
+      </figure>
+    </div>
+    <p class="note">まずは無料の基礎編100問で、実際の操作感をお試しください。</p>
+    <div class="links"><a href="index.html">基礎編100問を無料で解く</a><a href="diagnosis.html">無料実力診断（3級・2級、各10問）</a></div>
+  </section>
 
   <section id="pricing">
     <h2>料金</h2>
@@ -140,6 +168,13 @@
     </div>
   </section>
 
+  <section id="compare">
+    <h2>無料と有料の違い</h2>
+    <p>無料の基礎編は「体験・弱点発見」、有料の全章セットは「全論点の体系演習」です。まず無料で試して、必要になったら全章セットへ進めます。</p>
+    <div class="table-scroll"><table class="compare "><thead><tr><th></th><th>無料（基礎編100問）</th><th>有料（全章セット1,500円）</th></tr></thead><tbody><tr><th>役割</th><td>体験・弱点発見（診断10問＋基礎編）</td><td>全論点を体系的に演習</td></tr><tr><th>問題数</th><td>基礎編100問</td><td>有料990問を追加（無料100問を含む全1,090問）。5,000問目標の追加分も含む</td></tr><tr><th>範囲</th><td>基礎編のみ（借方・貸方、5要素、仕訳の型）</td><td>商業簿記16章＋工業簿記7章の全章</td></tr><tr><th>教材</th><td>基礎編の教材</td><td>全章の教材（論点解説・仕訳の型・間違えやすいポイント）。note教材の内容をすべて収録</td></tr><tr><th>復習の仕組み</th><td>未回答・間違えた問題を優先出題、回答履歴と正答率を保存</td><td>同じ仕組みを全章で利用可能</td></tr><tr><th>料金</th><td>無料・登録不要</td><td>1,500円（税込・買い切り、自動更新なし・追加料金なし）</td></tr><tr><th>利用開始</th><td>そのまま解けます</td><td>決済完了後、アクセスコードをメールで送付。コード入力で解放</td></tr></tbody></table></div>
+    <p class="note"><strong>アプリにはnote教材の内容はすべて含まれていますので、重複購入にご注意ください。</strong>アプリを購入される方は、noteの有料記事を別途購入する必要はありません。</p>
+  </section>
+
   <section id="contents">
     <h2>収録内容</h2>
     <table>
@@ -168,13 +203,21 @@
   <section id="faq">
     <h2>よくある質問</h2>
     <h3>支払い方法は？</h3>
-    <p>クレジットカード決済（Stripe）です。お申し込み時に即時決済され、決済完了後、アクセスコードをメールでお送りします。コードを入力すると有料コンテンツを利用できます。買い切りのため自動更新はありません。</p>
+    <p>クレジットカード決済（Stripe）です。お申し込み時に即時決済されます。全章セットは1,500円（税込・買い切り）で、自動更新や追加料金はありません。</p>
+    <h3>購入後、どうやって使えるようになりますか？</h3>
+    <p>決済完了後、アクセスコードをメールでお送りします。アプリのトップ画面にある「購入済みの方へ」の欄にコードを入力すると、有料パック（現在990問、全章の教材と問題）が解放されます。コードは大切に保管してください。</p>
+    <h3>アクセスコードのメールが届きません</h3>
+    <p>迷惑メールフォルダや、決済時に入力したメールアドレスに誤りがないかご確認ください。それでも届かない場合は、<a href="tokushoho.html">特定商取引法に基づく表記</a>のお問い合わせ先（hantama.apex@gmail.com）まで、購入時のメールアドレスと購入日時を添えてご連絡ください。</p>
+    <h3>noteの有料記事とアプリ、両方買う必要がありますか？</h3>
+    <p>いいえ。<strong>アプリにはnote教材の内容はすべて含まれていますので、重複購入にご注意ください。</strong>アプリ全章セットを購入される方は、noteの有料記事を別途購入する必要はありません。読みものだけ欲しい章がある場合は、note単品記事の購入も選べます。</p>
     <h3>返金できますか？</h3>
-    <p>デジタルコンテンツの性質上、決済完了後の返品・キャンセル・返金は原則としてお受けしておりません。ただし、当方の不備でコンテンツが利用できない場合は、購入日から8日以内にご連絡いただければ返金いたします。詳しくは<a href="tokushoho.html">特定商取引法に基づく表記</a>をご覧ください。</p>
+    <p>デジタルコンテンツの性質上、決済完了後の返品・キャンセル・返金は原則としてお受けしておりません。ただし、当方の不備によりコンテンツが利用できない場合は、購入日から8日以内にお問い合わせいただければ、状況を確認のうえ返金いたします。誤購入等のご相談もお問い合わせ先までご連絡ください。詳しくは<a href="tokushoho.html">特定商取引法に基づく表記</a>をご覧ください。</p>
     <h3>問題数は増えますか？</h3>
-    <p>はい。現在1,090問から、全章合計5,000問を目標に順次追加します。全章セット購入者は追加分もそのまま利用できます。</p>
-    <h3>動作環境は？</h3>
-    <p>最新版のWebブラウザ（Google Chrome、Safari、Microsoft Edge等）で、スマートフォン・PCの両方から利用できます。インターネット接続が必要です。</p>
+    <p>はい。現在1,090問（無料100問＋有料990問）から、全章合計5,000問を目標に順次追加します。全章セット購入者は、追加された問題もそのまま利用できます。</p>
+    <h3>対応端末・動作環境は？</h3>
+    <p>最新版のWebブラウザ（Google Chrome、Safari、Microsoft Edge等）で、スマートフォン・PCの両方から利用できます。アプリのインストールは不要で、インターネット接続が必要です。回答履歴・正答率はお使いの端末のブラウザ内に保存されるため、端末やブラウザを変えると進捗は引き継がれません。</p>
+    <h3>無料の基礎編だけでも使えますか？</h3>
+    <p>はい。基礎編100問とその教材は登録不要で無料です。まずは<a href="diagnosis.html">無料実力診断（3級・2級、各10問）</a>と基礎編で弱点を確認し、全論点を演習したくなったら全章セットをご検討ください。</p>
   </section>
 </div>
 
@@ -182,12 +225,13 @@
   <div class="wrap">
     <p>こげの学び図解</p>
     <p>
-      <a href="portal.html">ポータルサイト</a> ／ <a href="index.html">問題集アプリ</a> ／ <a href="diagnosis.html">無料実力診断</a> ／ <a href="tokushoho.html">特定商取引法に基づく表記</a> ／
+      <a href="portal.html">ポータルサイト</a> ／ <a href="index.html">問題集アプリ</a> ／ <a href="diagnosis.html">無料実力診断</a> ／ <a href="tokushoho.html">特定商取引法に基づく表記</a> ／ <a href="privacy.html">プライバシーポリシー</a> ／
       <a href="https://note.com/koge_manabi" target="_blank" rel="noopener">note</a> ／
       <a href="https://www.youtube.com/channel/UCD0-5NC5da5bxJit6p1VXHg" target="_blank" rel="noopener">YouTube</a>
     </p>
     <p class="note">※ 決済はStripeの決済ページで行います。決済完了後、アクセスコードをメールでお送りします。</p>
   </div>
+<p>本サイトでは利用状況の把握のためアクセス解析（Cookie不使用）を利用しています。送信される情報・送信先・利用目的は<a href="privacy.html">プライバシーポリシー</a>に記載しています。</p>
 </footer>
 
 </body>
