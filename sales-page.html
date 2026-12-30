@@ -37,7 +37,40 @@
     "price": "1500",
     "priceCurrency": "JPY",
     "availability": "https://schema.org/InStock",
-    "url": "https://koge-manabi.github.io/sales-page.html"
+    "url": "https://koge-manabi.github.io/sales-page.html",
+    "shippingDetails": {
+     "@type": "OfferShippingDetails",
+     "shippingRate": {
+      "@type": "MonetaryAmount",
+      "value": "0",
+      "currency": "JPY"
+     },
+     "shippingDestination": {
+      "@type": "DefinedRegion",
+      "addressCountry": "JP"
+     },
+     "deliveryTime": {
+      "@type": "ShippingDeliveryTime",
+      "handlingTime": {
+       "@type": "QuantitativeValue",
+       "minValue": 0,
+       "maxValue": 1,
+       "unitCode": "DAY"
+      },
+      "transitTime": {
+       "@type": "QuantitativeValue",
+       "minValue": 0,
+       "maxValue": 1,
+       "unitCode": "DAY"
+      }
+     }
+    },
+    "hasMerchantReturnPolicy": {
+     "@type": "MerchantReturnPolicy",
+     "applicableCountry": "JP",
+     "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+     "description": "デジタルコンテンツの性質上、決済完了後の返品・キャンセル・返金は原則としてお受けしておりません。ただし、当方の不備によりコンテンツが利用できない場合は、購入日から8日以内にお問い合わせいただければ、状況を確認のうえ返金いたします。"
+    }
    }
   }
  ]
