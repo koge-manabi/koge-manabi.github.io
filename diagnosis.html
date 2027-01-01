@@ -93,6 +93,9 @@
   .plan-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
   .plan-links a{flex:1 1 200px;text-align:center;padding:10px 12px;border-radius:10px;font-weight:700;text-decoration:none;font-size:15px;border:1.5px solid var(--indigo);color:var(--indigo);background:#fff}
   .plan-links a.main{background:var(--indigo);color:#fff}
+  .bridge{border:2px solid var(--indigo);background:#eef2ff}
+  .bridge .value{font-size:14px;margin:6px 0}
+  .plan-bridge{font-size:14px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
   .share-row{display:flex;flex-wrap:wrap;gap:8px}
   .share-row a{flex:1 1 160px;text-align:center;padding:12px 16px;border-radius:10px;font-weight:700;text-decoration:none;font-size:16px;border:1.5px solid var(--indigo);color:var(--indigo);background:#fff}
   footer{max-width:760px;margin:0 auto;padding:8px 16px 32px;font-size:13px;color:var(--muted)}
@@ -159,6 +162,14 @@
       <div id="result-detail"></div>
     </div>
 
+    <div class="card bridge" id="bridge-card">
+      <h2>次の10問より、まず1章を固めませんか</h2>
+      <p class="value">無料の基礎編100問で操作感を確かめてから、全章セット（商業16章＋工業7章の教材＋全1,590問、1,500円・税込・買い切り、自動更新なし）で苦手分野を繰り返し解けます。今後の追加分（5,000問目標）も含まれます。</p>
+      <a class="btn btn-ghost" href="index.html?chapter=basic" data-cta="diagnosis_result_free">基礎編100問を無料で解く</a>
+      <a class="btn btn-primary" href="sales-page.html" data-cta="diagnosis_result_sales">全章セットの内容と料金を見る</a>
+      <p class="note"><strong>アプリにはnote教材の内容はすべて含まれていますので、重複購入にご注意ください。</strong></p>
+    </div>
+
     <div class="card" id="study-plan">
       <h2>あなたの学習プラン：おすすめの次の一手</h2>
       <p class="note">今回間違えた分野を優先順に並べました。上から順に進めるのがおすすめです（10問の簡易チェックに基づく目安です）。</p>
@@ -170,8 +181,8 @@
       <h2>苦手分野の復習に</h2>
       <p id="guide-text-3kyu"></p>
       <p>「こげの学び図解」の問題集アプリは日商簿記2級向けです。3級の基礎固めには、まず無料の基礎編（借方・貸方、5要素、仕訳の型を扱う100問）から始めるのがおすすめです。さらに進む場合は、全章セット（1,500円・税込・買い切り）で商業簿記・工業簿記の全章の教材と問題を利用できます。</p>
-      <a class="btn btn-ghost" href="index.html" data-event="app_intro_click" data-target="free_basic">基礎編100問を無料で解く</a>
-      <a class="btn btn-primary" href="sales-page.html" data-event="app_intro_click" data-target="sales_page">アプリ紹介・料金を見る（全章セット1,500円）</a>
+      <a class="btn btn-ghost" href="index.html?chapter=basic" data-event="app_intro_click" data-target="free_basic" data-cta="diagnosis_guide3_free">基礎編100問を無料で解く</a>
+      <a class="btn btn-primary" href="sales-page.html" data-event="app_intro_click" data-target="sales_page" data-cta="diagnosis_guide3_sales">アプリ紹介・料金を見る（全章セット1,500円）</a>
       <p class="note"><strong>アプリにはnote教材の内容はすべて含まれていますので、重複購入にご注意ください。</strong>アプリを購入される方は、noteの有料記事を別途購入する必要はありません。</p>
     </div>
 
@@ -179,8 +190,8 @@
       <h2>苦手分野の復習に</h2>
       <p id="guide-text-2kyu"></p>
       <p><strong>こげの学び図解 簿記2級問題集アプリ</strong>は、商業簿記・工業簿記の教材と問題を収録した問題集です。全章セットは1,500円（税込・買い切り）で、無料100問を含む全1,590問を利用できます。まずは無料の基礎編から試すこともできます。</p>
-      <a class="btn btn-ghost" href="https://koge-manabi.github.io/" data-event="free_app_click" data-target="free_app">無料アプリ（基礎編100問）を開く</a>
-      <a class="btn btn-primary" href="https://koge-manabi.github.io/sales-page.html" data-event="sales_page_click" data-target="sales_page">販売ページを見る（全章セット1,500円・税込・買い切り）</a>
+      <a class="btn btn-primary" href="sales-page.html" data-event="sales_page_click" data-target="sales_page" data-cta="diagnosis_guide2_sales">販売ページを見る（全章セット1,500円・税込・買い切り）</a>
+      <a class="btn btn-ghost" href="index.html?chapter=basic" data-event="free_app_click" data-target="free_app" data-cta="diagnosis_guide2_free">まず無料アプリ（基礎編100問）を開く</a>
       <p class="note"><strong>アプリにはnote教材の内容はすべて含まれていますので、重複購入にご注意ください。</strong></p>
     </div>
 
@@ -625,8 +636,8 @@ function renderStudyPlan(result) {
   if (!ordered.length) {
     body.innerHTML = '<div class="plan-item"><h3>今回の10問は全分野正解でした</h3>'
       + "<p>次の一手は演習量を増やすことです。無料の基礎編で型をさらに固めるか、全章セット（1,500円・税込・買い切り、全1,590問）で全論点を体系的に演習しましょう。</p>"
-      + '<div class="plan-links"><a href="index.html?chapter=basic">基礎編100問を無料で解く</a>'
-      + '<a class="main" href="sales-page.html">販売ページを見る（全章セット1,500円）</a></div></div>';
+      + '<div class="plan-links"><a href="index.html?chapter=basic" data-cta="diagnosis_plan_free">基礎編100問を無料で解く</a>'
+      + '<a class="main" href="sales-page.html" data-cta="diagnosis_plan_sales">販売ページを見る（全章セット1,500円）</a></div></div>';
     return;
   }
   body.innerHTML = ordered.map(function (f, i) {
@@ -642,7 +653,10 @@ function renderStudyPlan(result) {
           return '<a class="' + (l.main ? "main" : "") + '" href="' + esc(l.href) + '"'
             + (ext ? ' target="_blank" rel="noopener"' : "")
             + ' data-plan-field="' + esc(f) + '">' + esc(l.label) + "</a>";
-        }).join("") + "</div></div>";
+        }).join("") + "</div>"
+      + '<p class="plan-bridge">この分野を含む全章をまとめて演習するなら、全章セット（1,500円・税込・買い切り、全1,590問）があります。'
+      + '<a href="sales-page.html" data-cta="diagnosis_plan_sales">内容と料金を見る</a>'
+      + '（アプリにはnote教材の内容はすべて含まれていますので、重複購入にご注意ください）</p></div>';
   }).join("");
   body.querySelectorAll("a[data-plan-field]").forEach(function (a) {
     a.addEventListener("click", function () {

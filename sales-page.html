@@ -140,7 +140,18 @@
   table.compare th{width:auto; white-space:normal;}
   table.compare thead th{background:var(--soft); font-size:16px;}
   table.compare tbody th{width:130px; white-space:nowrap;}
+  .voices{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-top:8px;}
+  .voice{border:1px solid var(--line); border-radius:12px; padding:20px; background:var(--soft);}
+  .voice blockquote{font-size:15px; margin-bottom:10px;}
+  .voice .who{font-size:13px; color:var(--muted);}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .hero-cta .btn{width:auto;flex:1 1 240px}
+  .sticky-cta{display:none}
   @media (max-width:600px){
+    body{padding-bottom:76px}
+    .sticky-cta{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:20;
+      background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+    .sticky-cta .btn{flex:1;padding:12px 8px;font-size:15px}
     .hero h1{font-size:27px;}
     th{width:120px;}
     header nav{display:none;}
@@ -180,6 +191,11 @@
       <div class="stat"><div class="num">1,500円</div><div class="label">全章セット（買い切り・税込）</div></div>
     </div>
     <p class="note">※ 問題数は順次追加します。全章セット購入者は、追加分もそのまま利用できます。</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="index.html?chapter=basic" data-cta="sales_hero_free">基礎編100問を無料で解く</a>
+      <a class="btn btn-ghost" href="#pricing" data-cta="sales_hero_pricing">料金と購入方法を見る</a>
+    </div>
+    <p class="note">アプリにはnote教材の内容はすべて含まれていますので、重複購入にご注意ください。</p>
   </div>
 
   <section id="screens">
@@ -272,6 +288,32 @@
     <p class="note"><strong>アプリにはnote教材の内容はすべて含まれていますので、重複購入にご注意ください。</strong>アプリを購入される方は、noteの有料記事を別途購入する必要はありません。</p>
   </section>
 
+  <!-- 利用者の声: 実感想が入るまで非表示。差し込み方法は同フォルダの voices-README.md 参照 -->
+  <section id="voices" hidden>
+    <h2>利用者の声</h2>
+    <div class="voices" id="voices-list"></div>
+    <p class="note">※ 掲載はご本人の許可を得た感想のみです。テスターの方の感想にはその旨を明記します。</p>
+  </section>
+  <script type="application/json" id="voices-data">[]</script>
+  <script>
+  (function(){
+    try{
+      var data=JSON.parse(document.getElementById('voices-data').textContent);
+      if(!Array.isArray(data)||data.length===0) return;
+      var list=document.getElementById('voices-list');
+      data.forEach(function(v){
+        if(!v||!v.text) return;
+        var card=document.createElement('div'); card.className='voice';
+        var q=document.createElement('blockquote'); q.textContent='「'+v.text+'」';
+        var who=document.createElement('p'); who.className='who';
+        who.textContent=(v.who||'')+(v.tester?'（テスター）':'')+(v.date?'・'+v.date:'');
+        card.appendChild(q); card.appendChild(who); list.appendChild(card);
+      });
+      if(list.children.length>0) document.getElementById('voices').hidden=false;
+    }catch(e){}
+  })();
+  </script>
+
   <section id="faq">
     <h2>よくある質問</h2>
     <h3>支払い方法は？</h3>
@@ -306,5 +348,9 @@
 <p>本サイトでは利用状況の把握のためアクセス解析（Cookie不使用）を利用しています。送信される情報・送信先・利用目的は<a href="privacy.html">プライバシーポリシー</a>に記載しています。</p>
 </footer>
 
+<div class="sticky-cta" aria-label="購入と無料体験">
+  <a class="btn btn-ghost" href="index.html?chapter=basic" data-cta="sales_sticky_free">無料100問</a>
+  <a class="btn btn-primary" href="https://buy.stripe.com/dRm14ge6G2H91OEdyNasg00" data-cta="sales_sticky_purchase">全章セット 1,500円</a>
+</div>
 </body>
 </html>

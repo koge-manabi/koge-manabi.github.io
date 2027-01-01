@@ -15,6 +15,8 @@
  *   free_app_start   無料基礎編を開いた（1ページ表示につき1回）
  *   paid_page_view   販売ページ表示
  *   purchase_click   購入ボタン（Stripe決済ページへのリンク）クリック
+ *   cta_<場所>       無料→有料の橋CTAクリック（data-cta属性。例 cta_diagnosis_plan）
+ *   share_click_x / share_click_line 診断結果の共有クリック
  *
  * 重要: purchase_click は「決済ページへ進んだ」ことだけを示す。
  * 購入完了・売上は Stripe の実績が正であり、クリック数を購入数として扱わない。
@@ -200,9 +202,15 @@
       document.addEventListener("click", function (ev) {
         try {
           var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
-          if (a && /(^|\.)buy\.stripe\.com$/.test(new URL(a.href).hostname)) {
+          if (!a) return;
+          if (/(^|\.)buy\.stripe\.com$/.test(new URL(a.href).hostname)) {
             track("purchase_click");
           }
+          /* 無料→有料の橋CTA（場所だけ記録。回答・スコア等は送らない） */
+          var cta = a.getAttribute("data-cta");
+          if (cta && /^[a-z0-9_]+$/.test(cta)) track("cta_" + cta);
+          var evName = a.getAttribute("data-event");
+          if (evName === "share_click_x" || evName === "share_click_line") track(evName);
         } catch (e) { /* noop */ }
       }, true);
     } catch (e) { /* noop */ }
